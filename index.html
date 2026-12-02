@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
   :root {
     --bg: #03050a;
@@ -14,10 +15,11 @@
     --gold: #d4af37;
     --gold-light: #f3e5ab;
     --emerald: #10b981;
+    --amber: #f59e0b;
     --danger: #ef4444;
     --text: #f8fafc;
     --muted: #8b9bb4;
-    --border: rgba(212, 175, 55, 0.2);
+    --border: rgba(212, 175, 55, 0.22);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,156 +27,157 @@
   body { overflow-x: hidden; background: var(--bg); }
 
   .cursor-ring {
-    position: fixed; width: 38px; height: 38px; border: 1px solid rgba(212, 175, 55, 0.6);
+    position: fixed; width: 36px; height: 36px; border: 1px solid rgba(212, 175, 55, 0.6);
     border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
-    transition: width 0.25s, height 0.25s; mix-blend-mode: difference;
+    transition: width 0.2s, height 0.2s; mix-blend-mode: difference;
   }
   @media (max-width: 860px) { .cursor-ring { display: none; } }
 
   #luxuryCanvas {
-    position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.6;
+    position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.55;
   }
 
   /* Header */
   header {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    padding: 18px 36px; display: flex; justify-content: space-between; align-items: center;
-    background: linear-gradient(to bottom, rgba(3,5,10,0.95), rgba(3,5,10,0.65));
-    backdrop-filter: blur(14px); border-bottom: 1px solid rgba(212,175,55,0.12);
+    padding: 16px 32px; display: flex; justify-content: space-between; align-items: center;
+    background: rgba(3, 5, 10, 0.88); backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.14);
   }
   .logo {
-    display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff;
-    font-weight: 800; font-size: 17px; letter-spacing: 1px; text-transform: uppercase;
+    display: flex; align-items: center; gap: 11px; text-decoration: none; color: #fff;
+    font-weight: 800; font-size: 16px; letter-spacing: 1px; text-transform: uppercase;
   }
   .logo-monogram {
-    width: 36px; height: 36px; border: 1px solid var(--gold); border-radius: 50%;
+    width: 35px; height: 35px; border: 1px solid var(--gold); border-radius: 50%;
     display: grid; place-items: center; font-family: 'Cormorant Garamond', serif;
     font-size: 17px; font-weight: 700; color: var(--gold);
   }
   .logo span { color: var(--gold); font-weight: 400; }
-  .nav-links { display: flex; gap: 26px; align-items: center; }
+  .nav-links { display: flex; gap: 24px; align-items: center; }
   .nav-links a {
     color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 600;
-    letter-spacing: 1.4px; text-transform: uppercase; transition: 0.3s;
+    letter-spacing: 1.3px; text-transform: uppercase; transition: 0.3s;
   }
   .nav-links a:hover { color: var(--gold-light); }
 
   .btn-luxury {
-    padding: 11px 24px; border: 1px solid var(--gold); border-radius: 99px;
-    background: linear-gradient(135deg, rgba(212,175,55,0.22), rgba(212,175,55,0.05));
+    padding: 11px 22px; border: 1px solid var(--gold); border-radius: 99px;
+    background: linear-gradient(135deg, rgba(212,175,55,0.22), rgba(212,175,55,0.06));
     color: var(--gold-light) !important; font-size: 12px !important; font-weight: 700 !important;
-    letter-spacing: 1.4px; text-transform: uppercase; text-decoration: none; cursor: pointer;
+    letter-spacing: 1.3px; text-transform: uppercase; text-decoration: none; cursor: pointer;
     transition: 0.3s; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   }
-  .btn-luxury:hover { background: var(--gold); color: #03050a !important; box-shadow: 0 0 30px rgba(212, 175, 55, 0.5); }
-  .btn-luxury:disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+  .btn-luxury:hover { background: var(--gold); color: #03050a !important; box-shadow: 0 0 28px rgba(212, 175, 55, 0.45); }
+  .btn-luxury:disabled { opacity: 0.38; cursor: not-allowed; pointer-events: none; }
 
   .cart-pill {
     background: var(--gold); color: #03050a; border: none; padding: 10px 18px;
     border-radius: 99px; font-weight: 800; font-size: 12px; cursor: pointer;
-    display: flex; align-items: center; gap: 6px; letter-spacing: 0.5px;
+    display: flex; align-items: center; gap: 6px;
   }
 
   /* 1. HERO PORTAL */
-  .hero-portal { position: relative; height: 200vh; z-index: 2; }
+  .hero-portal { position: relative; height: 185vh; z-index: 2; }
   .sticky-stage {
     position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
+    display: flex; align-items: center; justify-content: center; padding-top: 50px;
   }
   .portal-frame {
-    position: relative; width: 80vw; height: 75vh; border-radius: 28px; overflow: hidden;
-    border: 1px solid rgba(212, 175, 55, 0.35); box-shadow: 0 40px 100px rgba(0,0,0,0.9);
+    position: relative; width: 82vw; height: 76vh; border-radius: 26px; overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.35); box-shadow: 0 35px 90px rgba(0,0,0,0.9);
   }
   .portal-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .portal-img.night { opacity: 0; filter: brightness(0.75); }
   .portal-overlay {
     position: absolute; inset: 0;
-    background: radial-gradient(circle at center, rgba(3,5,10,0.38) 0%, rgba(3,5,10,0.9) 100%);
+    background: radial-gradient(circle at center, rgba(3,5,10,0.4) 0%, rgba(3,5,10,0.9) 100%);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center; padding: 24px;
   }
   .eyebrow {
-    font-size: 11px; letter-spacing: 3.5px; text-transform: uppercase; color: var(--gold);
-    margin-bottom: 16px; font-weight: 700;
+    font-size: 11px; letter-spacing: 3.2px; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 14px; font-weight: 700;
   }
   .hero-title {
-    font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 6vw, 80px);
-    font-weight: 700; line-height: 1.04; max-width: 960px; margin-bottom: 20px;
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 5.8vw, 76px);
+    font-weight: 700; line-height: 1.05; max-width: 940px; margin-bottom: 18px;
     background: linear-gradient(180deg, #ffffff 20%, #d4af37 100%);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
-  .hero-sub { max-width: 580px; color: #cbd5e1; font-size: 15px; margin-bottom: 30px; }
+  .hero-sub { max-width: 560px; color: #cbd5e1; font-size: 15px; margin-bottom: 28px; line-height: 1.6; }
 
   /* 2. MANIFESTO */
-  .manifesto-sec { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 120px 28px; }
+  .manifesto-sec { position: relative; z-index: 2; max-width: 1080px; margin: 0 auto; padding: 110px 28px; }
   .manifesto-text {
-    font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4.4vw, 56px);
-    line-height: 1.24; font-weight: 600; color: rgba(255,255,255,0.16);
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4.3vw, 54px);
+    line-height: 1.25; font-weight: 600; color: rgba(255,255,255,0.18);
   }
+  .manifesto-text span { transition: color 0.25s ease; }
   .manifesto-text span.lit { color: #ffffff; }
-  .manifesto-text span.gold-word { color: var(--gold); }
+  .manifesto-text span.gold-word.lit { color: var(--gold); }
 
-  /* 3. DIGITAL STORE SECTION */
-  .store-sec { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 90px 24px; }
-  .sec-header { text-align: center; max-width: 700px; margin: 0 auto 44px; }
-  .sec-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 4.5vw, 54px); margin-bottom: 12px; }
+  /* 3. DIGITAL STORE */
+  .store-sec { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 80px 24px; }
+  .sec-header { text-align: center; max-width: 680px; margin: 0 auto 40px; }
+  .sec-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4.5vw, 52px); margin-bottom: 12px; }
   .sec-header p { color: var(--muted); font-size: 15px; }
 
-  .store-filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+  .store-filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 34px; }
   .s-filter {
     padding: 9px 20px; border-radius: 99px; border: 1px solid var(--border);
-    background: rgba(9,13,22,0.85); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    background: rgba(9,13,22,0.85); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: 0.25s;
   }
   .s-filter.active, .s-filter:hover { background: var(--gold); color: #03050a; border-color: var(--gold); }
 
-  .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 24px; }
+  .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
   .prod-card {
-    background: linear-gradient(160deg, rgba(13,19,34,0.92), rgba(6,9,17,0.96));
+    background: linear-gradient(160deg, rgba(13,19,34,0.94), rgba(6,9,17,0.98));
     border: 1px solid var(--border); border-radius: 22px; overflow: hidden;
-    display: flex; flex-direction: column; justify-content: space-between; transition: 0.35s; position: relative;
+    display: flex; flex-direction: column; justify-content: space-between; transition: 0.35s;
   }
   .prod-card:hover { border-color: var(--gold); transform: translateY(-5px); }
-  .prod-img-wrap { position: relative; height: 205px; overflow: hidden; }
+  .prod-img-wrap { position: relative; height: 200px; overflow: hidden; background: #0b1120; }
   .prod-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
   .prod-card:hover .prod-img-wrap img { transform: scale(1.06); }
   .stock-badge {
     position: absolute; top: 14px; right: 14px; padding: 5px 12px; border-radius: 99px;
     font-size: 11px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
   }
-  .in-stock { background: rgba(16, 185, 129, 0.2); border: 1px solid var(--emerald); color: #34d399; backdrop-filter: blur(8px); }
+  .in-stock { background: rgba(16, 185, 129, 0.22); border: 1px solid var(--emerald); color: #34d399; backdrop-filter: blur(8px); }
   .out-stock { background: rgba(239, 68, 68, 0.25); border: 1px solid var(--danger); color: #fca5a5; backdrop-filter: blur(8px); }
-  .prod-body { padding: 24px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .prod-body { padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
   .prod-cat { font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
-  .prod-body h3 { font-size: 20px; margin: 6px 0 10px; font-weight: 700; }
+  .prod-body h3 { font-size: 19px; margin: 6px 0 10px; font-weight: 700; }
   .prod-body p { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; line-height: 1.55; }
   .prod-footer {
-    display: flex; justify-content: space-between; align-items: center; padding-top: 16px;
+    display: flex; justify-content: space-between; align-items: center; padding-top: 15px;
     border-top: 1px solid rgba(255,255,255,0.08);
   }
-  .price-tag strong { font-size: 22px; color: #fff; font-weight: 800; }
+  .price-tag strong { font-size: 21px; color: #fff; font-weight: 800; }
   .price-tag s { font-size: 13px; color: var(--muted); margin-left: 6px; }
 
-  /* 4. HORIZONTAL SHOWCASE */
-  .horizontal-wrap {
-    position: relative; z-index: 2; overflow: hidden; background: rgba(7, 11, 20, 0.9);
+  /* 4. SELECTED DEPLOYMENTS SHOWCASE */
+  .showcase-sec {
+    position: relative; z-index: 2; max-width: 1200px; margin: 40px auto; padding: 70px 24px;
     border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
   }
-  .horizontal-track { display: flex; width: max-content; padding: 80px 8vw; gap: 40px; align-items: center; }
-  .h-intro { width: 340px; flex-shrink: 0; }
-  .h-intro h2 { font-family: 'Cormorant Garamond', serif; font-size: 42px; line-height: 1.1; margin: 10px 0 14px; }
+  .deploy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
   .h-card {
-    width: 400px; height: 470px; border-radius: 22px; overflow: hidden; position: relative;
-    border: 1px solid var(--border); background: var(--surface); flex-shrink: 0;
-    display: flex; flex-direction: column; justify-content: flex-end; padding: 28px;
+    height: 400px; border-radius: 22px; overflow: hidden; position: relative;
+    border: 1px solid var(--border); background: var(--surface);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 26px; transition: 0.35s;
   }
-  .h-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; }
-  .h-card-grad { position: absolute; inset: 0; background: linear-gradient(to top, #03050a 20%, transparent 75%); }
-  .h-num { position: absolute; top: 22px; right: 24px; font-family: 'Cormorant Garamond', serif; font-size: 38px; color: rgba(212,175,55,0.5); z-index: 2; }
+  .h-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+  .h-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; transition: 0.5s; }
+  .h-card:hover img { transform: scale(1.06); opacity: 0.6; }
+  .h-card-grad { position: absolute; inset: 0; background: linear-gradient(to top, #03050a 22%, rgba(3,5,10,0.15) 75%); }
+  .h-num { position: absolute; top: 20px; right: 24px; font-family: 'Cormorant Garamond', serif; font-size: 38px; color: rgba(212,175,55,0.55); z-index: 2; }
   .h-content { position: relative; z-index: 2; }
 
   /* 5. CONCIERGE INQUIRY */
   .concierge-sec {
-    position: relative; z-index: 2; max-width: 1160px; margin: 90px auto; padding: 48px;
+    position: relative; z-index: 2; max-width: 1160px; margin: 80px auto; padding: 46px;
     border-radius: 28px; background: linear-gradient(145deg, rgba(12,18,32,0.92), rgba(5,8,16,0.96));
     border: 1px solid var(--border); display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 44px;
   }
@@ -186,38 +189,55 @@
   .lux-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .lux-input {
     width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14);
-    background: rgba(3,5,10,0.85); color: #fff; font-size: 14px; outline: none;
+    background: rgba(3,5,10,0.88); color: #fff; font-size: 14px; outline: none;
   }
   .lux-input:focus { border-color: var(--gold); }
   .full { grid-column: 1 / -1; }
 
-  /* CART DRAWER & MODALS */
+  /* CART DRAWER */
   .drawer-backdrop {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 500;
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.84); z-index: 500;
     justify-content: flex-end; backdrop-filter: blur(6px);
   }
   .drawer-panel {
     width: 100%; max-width: 450px; background: #080c16; height: 100%; border-left: 1px solid var(--gold);
-    padding: 28px; overflow-y: auto; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 26px; overflow-y: auto; display: flex; flex-direction: column; justify-content: space-between;
   }
   .cart-item-row {
     display: flex; justify-content: space-between; align-items: center; padding: 12px 0;
     border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13.5px;
   }
 
-  /* OWNER ADMIN CONSOLE (?admin=1) */
+  /* OWNER ADMIN CONSOLE & PRODUCTION LOGIN (?admin=1) */
   #ownerAdminModal {
-    display: none; position: fixed; inset: 0; background: rgba(3,5,10,0.96); z-index: 900;
-    overflow-y: auto; padding: 28px;
+    display: none; position: fixed; inset: 0; background: rgba(3,5,10,0.98); z-index: 900;
+    overflow-y: auto; padding: 24px;
+  }
+  .login-card {
+    max-width: 420px; margin: 8vh auto; background: #0b1120; border: 1px solid var(--gold);
+    border-radius: 22px; padding: 34px; box-shadow: 0 30px 80px rgba(0,0,0,0.85);
   }
   .admin-box {
-    max-width: 1100px; margin: 0 auto; background: #0b1120; border: 1px solid var(--gold);
-    border-radius: 22px; padding: 30px;
+    display: none; max-width: 1120px; margin: 0 auto; background: #0b1120; border: 1px solid var(--gold);
+    border-radius: 22px; padding: 28px;
   }
+  .stats-bar {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 26px;
+  }
+  .stat-card {
+    background: #040711; border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px;
+  }
+  .stat-card small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 6px; }
+  .stat-card strong { font-size: 30px; font-weight: 800; }
   .admin-row {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-    padding: 14px; background: #040711; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; margin-bottom: 10px;
+    padding: 15px; background: #040711; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; margin-bottom: 10px;
   }
+  .status-pill {
+    padding: 4px 12px; border-radius: 99px; font-size: 11px; font-weight: 800; text-transform: uppercase;
+  }
+  .st-pending { background: rgba(245, 158, 11, 0.18); border: 1px solid var(--amber); color: #fbbf24; }
+  .st-delivered { background: rgba(16, 185, 129, 0.18); border: 1px solid var(--emerald); color: #34d399; }
 
   footer {
     position: relative; z-index: 2; border-top: 1px solid var(--border);
@@ -260,7 +280,7 @@
       <div class="portal-overlay">
         <div class="eyebrow">Dubai, UAE • Bespoke Web Architecture & Digital Store</div>
         <h1 class="hero-title">Luxury Web Systems & Ready-to-Launch Digital Solutions.</h1>
-        <p class="hero-sub">Commission a bespoke interactive flagship or purchase turnkey websites, POS engines, and cloud setups directly from our store.</p>
+        <p class="hero-sub">Commission a bespoke interactive flagship or order turnkey websites, POS engines, and cloud setups directly from our store.</p>
         <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
           <a href="#store" class="btn-luxury">Explore Digital Store</a>
           <a href="#contact" class="btn-luxury" style="background:rgba(255,255,255,0.06);">Custom Inquiry</a>
@@ -300,23 +320,22 @@
   </div>
 </section>
 
-<!-- 4. HORIZONTAL SHOWCASE -->
-<section class="horizontal-wrap" id="showcase">
-  <div class="horizontal-track" id="horizontalTrack">
-    <div class="h-intro">
-      <div class="eyebrow">Selected Deployments</div>
-      <h2>Built for Real UAE Businesses.</h2>
-      <p style="color:var(--muted); font-size:14px;">Scroll down to glide through our live cloud applications and ordering engines.</p>
-    </div>
-
+<!-- 4. SELECTED DEPLOYMENTS -->
+<section class="showcase-sec" id="showcase">
+  <div class="sec-header">
+    <div class="eyebrow">Selected Deployments</div>
+    <h2>Built for Real UAE Businesses</h2>
+    <p>Custom cloud applications and zero-commission platforms engineered for speed and daily reliability.</p>
+  </div>
+  <div class="deploy-grid">
     <div class="h-card">
       <div class="h-num">01</div>
       <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" alt="Residential Directory">
       <div class="h-card-grad"></div>
       <div class="h-content">
         <span class="eyebrow">Cloud Portal</span>
-        <h3 style="font-size:22px; margin:6px 0 8px;">272-Unit Tower Directory</h3>
-        <p style="font-size:13px; color:#cbd5e1;">Real-time Firebase directory with role-based permissions and instant search.</p>
+        <h3 style="font-size:21px; margin:6px 0 8px;">272-Unit Tower Directory</h3>
+        <p style="font-size:13px; color:#cbd5e1;">Real-time Firebase directory with role-based permissions and instant search across 27 floors.</p>
       </div>
     </div>
 
@@ -326,8 +345,8 @@
       <div class="h-card-grad"></div>
       <div class="h-content">
         <span class="eyebrow">0% Commission POS</span>
-        <h3 style="font-size:22px; margin:6px 0 8px;">Direct Ordering & Kitchen Engine</h3>
-        <p style="font-size:13px; color:#cbd5e1;">Automated weekly timings, thermal receipt printing, and customer block controls.</p>
+        <h3 style="font-size:21px; margin:6px 0 8px;">Direct Ordering & Kitchen Engine</h3>
+        <p style="font-size:13px; color:#cbd5e1;">Automated weekly schedules, thermal receipt printing, and anti-prank security controls.</p>
       </div>
     </div>
 
@@ -337,7 +356,7 @@
       <div class="h-card-grad"></div>
       <div class="h-content">
         <span class="eyebrow">Luxury Real Estate</span>
-        <h3 style="font-size:22px; margin:6px 0 8px;">Interactive Property Flagships</h3>
+        <h3 style="font-size:21px; margin:6px 0 8px;">Interactive Property Flagships</h3>
         <p style="font-size:13px; color:#cbd5e1;">High-converting visual showcases for Dubai property brokers and developers.</p>
       </div>
     </div>
@@ -352,7 +371,7 @@
     <p style="color:var(--muted); font-size:14px;">Tell us your vision. Inquiries transmit directly to our official inbox for immediate consultation.</p>
 
     <div class="c-detail">
-      <small>Direct Dubai Line & Aani</small>
+      <small>Direct Dubai Line</small>
       <a href="tel:+971506745272"><strong>+971 50 674 5272</strong></a>
     </div>
     <div class="c-detail">
@@ -391,7 +410,7 @@
   © 2026 <strong>MS Prime Technologies</strong> • Dubai, UAE • <a href="mailto:shabanashfaq7@gmail.com" style="color:var(--gold); text-decoration:none;">shabanashfaq7@gmail.com</a> • +971 50 674 5272
 </footer>
 
-<!-- ================= SHOPPING CART & CHECKOUT DRAWER ================= -->
+<!-- ================= SHOPPING CART & ORDER DRAWER ================= -->
 <div class="drawer-backdrop" id="cartDrawer">
   <div class="drawer-panel">
     <div>
@@ -410,44 +429,76 @@
 
       <form id="checkoutForm" onsubmit="submitStoreOrder(event)" style="display:flex; flex-direction:column; gap:10px;">
         <input type="text" id="oName" class="lux-input" placeholder="Your Full Name *" required>
-        <input type="email" id="oEmail" class="lux-input" placeholder="Your Email (for delivery/files) *" required>
-        <input type="tel" id="oPhone" class="lux-input" placeholder="Phone / WhatsApp (+971...) *" required>
-        <select id="oPayMethod" class="lux-input" onchange="updatePayNote()">
-          <option value="Aani Instant Transfer (UAE)">Aani Instant Transfer (Mobile: +971 50 674 5272)</option>
-          <option value="UAE Bank Transfer (IBAN)">UAE Bank Transfer (IBAN)</option>
-          <option value="Cash / Face-to-Face Setup (Dubai)">Cash / Face-to-Face Setup (Dubai)</option>
-        </select>
-
-        <div id="payInstructionsBox" style="padding:12px; border-radius:10px; background:rgba(212,175,55,0.1); border:1px solid var(--border); font-size:12px; color:var(--gold-light); line-height:1.5;"></div>
+        <input type="email" id="oEmail" class="lux-input" placeholder="Your Email Address *" required>
+        <input type="tel" id="oPhone" class="lux-input" placeholder="Phone Number (+971...) *" required>
+        <textarea id="oNotes" class="lux-input" rows="2" placeholder="Any specific requirement (Optional)"></textarea>
 
         <button type="submit" id="orderSubmitBtn" class="btn-luxury" style="width:100%; padding:14px; margin-top:6px;">
-          Confirm & Place Order →
+          Place Order →
         </button>
       </form>
-      <div id="orderConfirmMsg" style="display:none; margin-top:12px; padding:12px; border-radius:10px; background:rgba(16,185,129,0.15); border:1px solid var(--emerald); color:#34d399; font-size:12.5px;"></div>
+
+      <div id="orderConfirmMsg" style="display:none; margin-top:14px; padding:14px; border-radius:12px; background:rgba(16,185,129,0.16); border:1px solid var(--emerald); color:#34d399; font-size:13px; line-height:1.55;"></div>
+      <button type="button" id="clientPdfBtn" class="btn-luxury" style="display:none; width:100%; margin-top:10px; padding:12px;" onclick="downloadLastClientInvoice()">
+        📄 Download Official PDF Invoice
+      </button>
     </div>
   </div>
 </div>
 
-<!-- ================= OWNER STORE & STOCK MANAGER (?admin=1) ================= -->
+<!-- ================= PRODUCTION OWNER PORTAL (?admin=1) ================= -->
 <div id="ownerAdminModal">
-  <div class="admin-box">
+  <!-- Clean Production Login Box -->
+  <div class="login-card" id="adminLoginBox">
+    <div style="text-align:center; margin-bottom:24px;">
+      <div class="logo-monogram" style="margin:0 auto 12px; width:46px; height:46px; font-size:20px;">MS</div>
+      <div class="eyebrow" style="margin-bottom:6px;">Restricted Access</div>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:30px;">Executive Control Portal</h2>
+    </div>
+    <form onsubmit="verifyAdminLogin(event)" style="display:flex; flex-direction:column; gap:14px;">
+      <input type="text" id="loginUser" class="lux-input" placeholder="Username" required autocomplete="off">
+      <input type="password" id="loginPass" class="lux-input" placeholder="Password" required>
+      <button type="submit" class="btn-luxury" style="width:100%; padding:14px;">Sign In →</button>
+    </form>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px; font-size:12.5px;">
+      <button type="button" onclick="sendForgotCredentials()" style="background:none; border:none; color:var(--gold); cursor:pointer; text-decoration:underline;">Forgot Username / Password?</button>
+      <a href="#" onclick="window.location.href=window.location.pathname; return false;" style="color:var(--muted); text-decoration:none;">← Back to Site</a>
+    </div>
+    <div id="loginFeedback" style="display:none; margin-top:14px; padding:11px; border-radius:10px; font-size:12.5px; line-height:1.5;"></div>
+  </div>
+
+  <!-- Authenticated Admin Dashboard -->
+  <div class="admin-box" id="adminDashboardBox">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--border);">
       <div>
-        <span class="eyebrow" style="margin:0;">MS Prime Live Cloud Control</span>
-        <h2 style="font-family:'Cormorant Garamond',serif; font-size:32px;">Store, Pricing & Stock Manager</h2>
+        <span class="eyebrow" style="margin:0;">MS Prime Technologies</span>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-size:32px;">Operations, Orders & Store Control</h2>
       </div>
-      <button class="btn-luxury" onclick="window.location.href=window.location.pathname">Exit Admin</button>
+      <button class="btn-luxury" onclick="window.location.href=window.location.pathname">Sign Out</button>
     </div>
 
-    <!-- Payment Details Editor -->
-    <div style="background:#040711; border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:24px;">
-      <h4 style="color:var(--gold); margin-bottom:10px;">UAE Payment Instructions (Shown at Checkout)</h4>
-      <div class="lux-form">
-        <input type="text" id="admAani" class="lux-input" placeholder="Aani Mobile Number (e.g. +971 50 674 5272)">
-        <input type="text" id="admIban" class="lux-input" placeholder="UAE Bank Name & IBAN (Optional)">
+    <!-- Live Order Statistics -->
+    <div class="stats-bar">
+      <div class="stat-card">
+        <small>Total Orders Received</small>
+        <strong style="color:#fff;" id="statTotalOrders">0</strong>
       </div>
-      <button class="btn-luxury" style="margin-top:12px;" onclick="savePaymentSettings()">Save Payment Details</button>
+      <div class="stat-card">
+        <small>Pending Orders</small>
+        <strong style="color:var(--amber);" id="statPendingOrders">0</strong>
+      </div>
+      <div class="stat-card">
+        <small>Delivered Orders</small>
+        <strong style="color:var(--emerald);" id="statDeliveredOrders">0</strong>
+      </div>
+    </div>
+
+    <!-- Client Orders Management & PDF Invoice -->
+    <div style="background:#040711; border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:24px;">
+      <h4 style="color:var(--gold); margin-bottom:12px;">Client Orders (Status Control & PDF Invoices)</h4>
+      <div id="adminOrdersList">
+        <p style="color:var(--muted); font-size:13px;">Loading orders...</p>
+      </div>
     </div>
 
     <!-- Add New Product -->
@@ -462,19 +513,27 @@
         </select>
         <input type="number" id="newPrice" class="lux-input" placeholder="Selling Price in AED (e.g. 599)">
         <input type="number" id="newOldPrice" class="lux-input" placeholder="Original Price in AED (Optional, e.g. 999)">
-        <input type="text" id="newImg" class="lux-input full" placeholder="Product Image URL (Unsplash or direct image link)">
+        <input type="text" id="newImg" class="lux-input full" placeholder="Product Image URL (Optional)">
         <input type="text" id="newDesc" class="lux-input full" placeholder="Short description of what client gets">
       </div>
       <button class="btn-luxury" style="margin-top:14px;" onclick="addCloudProduct()">Publish Product Live</button>
     </div>
 
     <!-- Live Product Inventory & Price Control -->
-    <h4 style="color:var(--gold); margin-bottom:12px;">Live Inventory (Change Prices or Toggle Out of Stock)</h4>
-    <div id="adminProductsList"></div>
+    <div style="background:#040711; border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:24px;">
+      <h4 style="color:var(--gold); margin-bottom:12px;">Live Store Inventory (Edit AED Price or Out of Stock)</h4>
+      <div id="adminProductsList"></div>
+    </div>
 
-    <!-- Recent Orders -->
-    <h4 style="color:var(--gold); margin:24px 0 12px;">Recent Client Orders</h4>
-    <div id="adminOrdersList"></div>
+    <!-- Admin Username & Password Settings -->
+    <div style="background:#040711; border:1px solid var(--border); border-radius:16px; padding:18px;">
+      <h4 style="color:var(--gold); margin-bottom:10px;">Security: Change Admin Username & Password</h4>
+      <div class="lux-form">
+        <input type="text" id="updAdminUser" class="lux-input" placeholder="New Username">
+        <input type="password" id="updAdminPass" class="lux-input" placeholder="New Password">
+      </div>
+      <button class="btn-luxury" style="margin-top:12px;" onclick="updateAdminCredentials()">Update Credentials</button>
+    </div>
   </div>
 </div>
 
@@ -482,8 +541,8 @@
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
-    getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc,
-    onSnapshot, query, orderBy, getDocs
+    getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc,
+    onSnapshot, getDocs
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -500,12 +559,11 @@
   const db = getFirestore(app);
 
   let products = [];
+  let allOrders = [];
   let cart = [];
   let activeStoreCat = 'All';
-  let paySettings = {
-    aani: "+971 50 674 5272 (Muhammad Shaban)",
-    iban: "Contact +971 50 674 5272 for UAE Bank IBAN"
-  };
+  let lastPlacedOrder = null;
+  let adminCreds = { username: "shaban", password: "msprime2026" };
 
   const defaultCatalog = [
     {
@@ -515,7 +573,8 @@
       oldPrice: 1299,
       inStock: true,
       img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80",
-      desc: "Complete online ordering website + live kitchen POS, thermal receipt printing, automated timings, and full admin control."
+      desc: "Complete online ordering website + live kitchen POS, thermal receipt printing, automated timings, and full admin control.",
+      createdAt: 1700000006
     },
     {
       title: "Ultra-Luxury Corporate & Agency Website",
@@ -524,7 +583,8 @@
       oldPrice: 1100,
       inStock: true,
       img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80",
-      desc: "High-speed scrollytelling website with interactive animations, custom domain setup, SSL security, and direct email inquiry."
+      desc: "High-speed scrollytelling website with interactive animations, custom domain setup, SSL security, and direct email inquiry.",
+      createdAt: 1700000005
     },
     {
       title: "Real Estate & Residential Directory Portal",
@@ -533,7 +593,8 @@
       oldPrice: 1500,
       inStock: true,
       img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
-      desc: "Cloud-powered property or building directory with instant apartment/unit search, staff access roles, and mobile PWA."
+      desc: "Cloud-powered property or building directory with instant apartment/unit search, staff access roles, and mobile PWA.",
+      createdAt: 1700000004
     },
     {
       title: "Salon, Clinic & Service Booking Website",
@@ -542,7 +603,8 @@
       oldPrice: 850,
       inStock: true,
       img: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80",
-      desc: "Sleek service showcase website with appointment booking form, service price list, and Google Maps integration."
+      desc: "Sleek service showcase website with appointment booking form, service price list, and Google Maps integration.",
+      createdAt: 1700000003
     },
     {
       title: "Custom Domain + SSL + Hosting Complete Setup",
@@ -551,7 +613,8 @@
       oldPrice: 350,
       inStock: true,
       img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80",
-      desc: "Full DNS configuration, HTTPS SSL certificate activation, and fast cloud hosting deployment within 24 hours."
+      desc: "Full DNS configuration, HTTPS SSL certificate activation, and fast cloud hosting deployment within 24 hours.",
+      createdAt: 1700000002
     },
     {
       title: "Firebase Real-Time Cloud & Admin Dashboard",
@@ -560,35 +623,152 @@
       oldPrice: 500,
       inStock: true,
       img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
-      desc: "Connect your website to a live cloud database so you can update prices, stock, and content from your phone anytime."
+      desc: "Connect your website to a live cloud database so you can update prices, stock, and content from your phone anytime.",
+      createdAt: 1700000001
     }
   ];
 
-  // Seed initial catalog if Firestore collection is empty
-  async function initStoreData() {
-    const prodCol = collection(db, "products");
-    const snap = await getDocs(prodCol);
-    if (snap.empty) {
-      for (const item of defaultCatalog) {
-        await addDoc(prodCol, { ...item, createdAt: Date.now() });
-      }
+  // ================= OFFICIAL BRANDED PDF INVOICE GENERATOR =================
+  window.generatePDFInvoice = (order) => {
+    const { jsPDF } = window.jspdf;
+    const docPdf = new jsPDF();
+
+    // Dark Luxury Header Banner
+    docPdf.setFillColor(11, 17, 32);
+    docPdf.rect(0, 0, 210, 44, "F");
+
+    docPdf.setTextColor(212, 175, 55);
+    docPdf.setFont("helvetica", "bold");
+    docPdf.setFontSize(20);
+    docPdf.text("MS PRIME TECHNOLOGIES", 16, 20);
+
+    docPdf.setTextColor(203, 213, 225);
+    docPdf.setFont("helvetica", "normal");
+    docPdf.setFontSize(9.5);
+    docPdf.text("Bespoke Web Architecture & Digital Systems • JLT, Dubai, UAE", 16, 28);
+    docPdf.text("Email: shabanashfaq7@gmail.com  |  Tel: +971 50 674 5272  |  msprime.online", 16, 35);
+
+    // Invoice Title & Metadata
+    docPdf.setTextColor(15, 23, 42);
+    docPdf.setFont("helvetica", "bold");
+    docPdf.setFontSize(16);
+    docPdf.text("OFFICIAL INVOICE", 16, 58);
+
+    const invNo = order.invoiceNo || ("MSP-" + String(order.createdAt || Date.now()).slice(-6));
+    const dateStr = new Date(order.createdAt || Date.now()).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    const statusText = (order.status || "Pending").toUpperCase();
+
+    docPdf.setFontSize(10);
+    docPdf.setFont("helvetica", "normal");
+    docPdf.text(`Invoice Number: ${invNo}`, 132, 54);
+    docPdf.text(`Issue Date: ${dateStr}`, 132, 60);
+    docPdf.setFont("helvetica", "bold");
+    docPdf.text(`Status: ${statusText}`, 132, 66);
+
+    // Billed To Box
+    docPdf.setDrawColor(212, 175, 55);
+    docPdf.setFillColor(248, 250, 252);
+    docPdf.roundedRect(16, 74, 178, 30, 3, 3, "FD");
+
+    docPdf.setTextColor(100, 116, 139);
+    docPdf.setFontSize(8.5);
+    docPdf.text("BILLED TO CLIENT", 22, 81);
+
+    docPdf.setTextColor(15, 23, 42);
+    docPdf.setFontSize(11);
+    docPdf.setFont("helvetica", "bold");
+    docPdf.text(order.customerName || "Client", 22, 88);
+
+    docPdf.setFont("helvetica", "normal");
+    docPdf.setFontSize(9.5);
+    docPdf.text(`Email: ${order.customerEmail || "-"}   |   Phone: ${order.customerPhone || "-"}`, 22, 95);
+    if (order.notes) {
+      docPdf.text(`Notes: ${String(order.notes).slice(0, 80)}`, 22, 101);
     }
 
-    // Listen to live payment settings
-    onSnapshot(doc(db, "settings", "payments"), (docSnap) => {
-      if (docSnap.exists()) {
-        paySettings = docSnap.data();
-        if (document.getElementById("admAani")) document.getElementById("admAani").value = paySettings.aani || "";
-        if (document.getElementById("admIban")) document.getElementById("admIban").value = paySettings.iban || "";
-      }
-      updatePayNote();
+    // Table Header
+    let y = 116;
+    docPdf.setFillColor(15, 23, 42);
+    docPdf.rect(16, y, 178, 10, "F");
+    docPdf.setTextColor(255, 255, 255);
+    docPdf.setFont("helvetica", "bold");
+    docPdf.setFontSize(9.5);
+    docPdf.text("DESCRIPTION", 20, y + 6.5);
+    docPdf.text("QTY", 136, y + 6.5);
+    docPdf.text("AMOUNT (AED)", 160, y + 6.5);
+
+    y += 16;
+    docPdf.setTextColor(30, 41, 59);
+    docPdf.setFont("helvetica", "normal");
+
+    const lineItems = Array.isArray(order.lineItems) && order.lineItems.length
+      ? order.lineItems
+      : [{ title: order.items || "Digital Solution Package", qty: 1, subtotal: order.totalAED || 0 }];
+
+    lineItems.forEach((item) => {
+      const titleLines = docPdf.splitTextToSize(item.title, 108);
+      docPdf.text(titleLines, 20, y);
+      docPdf.text(String(item.qty || 1), 138, y);
+      docPdf.text(`AED ${Number(item.subtotal || item.price || 0).toFixed(2)}`, 160, y);
+      y += Math.max(10, titleLines.length * 6 + 4);
+      docPdf.setDrawColor(226, 232, 240);
+      docPdf.line(16, y - 3, 194, y - 3);
     });
 
-    // Listen to live products
-    onSnapshot(query(prodCol, orderBy("createdAt", "desc")), (snapshot) => {
-      products = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    // Total Box
+    y += 6;
+    docPdf.setFillColor(254, 249, 235);
+    docPdf.setDrawColor(212, 175, 55);
+    docPdf.roundedRect(120, y, 74, 16, 2, 2, "FD");
+    docPdf.setTextColor(15, 23, 42);
+    docPdf.setFont("helvetica", "bold");
+    docPdf.setFontSize(12);
+    docPdf.text(`TOTAL: AED ${Number(order.totalAED || 0).toFixed(2)}`, 126, y + 10.5);
+
+    // Footer Note
+    y += 32;
+    docPdf.setTextColor(100, 116, 139);
+    docPdf.setFont("helvetica", "normal");
+    docPdf.setFontSize(9);
+    docPdf.text("Thank you for choosing MS Prime Technologies.", 16, y);
+    docPdf.text("Payment & deployment instructions will be coordinated directly via shabanashfaq7@gmail.com.", 16, y + 6);
+
+    docPdf.save(`${invNo}_MSPrime_Invoice.pdf`);
+  };
+
+  window.downloadLastClientInvoice = () => {
+    if (lastPlacedOrder) window.generatePDFInvoice(lastPlacedOrder);
+  };
+
+  window.downloadAdminOrderPDF = (orderId) => {
+    const found = allOrders.find(o => o.id === orderId);
+    if (found) window.generatePDFInvoice(found);
+  };
+
+  // ================= INIT FIRESTORE DATA =================
+  async function initStoreData() {
+    const prodCol = collection(db, "products");
+    try {
+      const snap = await getDocs(prodCol);
+      if (snap.empty) {
+        for (const item of defaultCatalog) {
+          await addDoc(prodCol, item);
+        }
+      }
+    } catch (e) {
+      products = defaultCatalog.map((d, idx) => ({ id: "local_" + idx, ...d }));
+      renderStore();
+    }
+
+    onSnapshot(prodCol, (snapshot) => {
+      products = snapshot.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       renderStore();
       renderAdminProducts();
+    }, () => {
+      products = defaultCatalog.map((d, idx) => ({ id: "local_" + idx, ...d }));
+      renderStore();
     });
   }
 
@@ -611,7 +791,7 @@
           <div>
             <div class="prod-cat">${p.category}</div>
             <h3>${p.title}</h3>
-            <p>${p.desc}</p>
+            <p>${p.desc || ''}</p>
           </div>
           <div class="prod-footer">
             <div class="price-tag">
@@ -675,19 +855,6 @@
 
   window.toggleCart = (open) => {
     document.getElementById("cartDrawer").style.display = open ? "flex" : "none";
-    updatePayNote();
-  };
-
-  window.updatePayNote = () => {
-    const method = document.getElementById("oPayMethod").value;
-    const box = document.getElementById("payInstructionsBox");
-    if (method.includes("Aani")) {
-      box.innerHTML = `<strong>Aani Instant Transfer (UAE):</strong><br>Send payment via Aani to <strong>${paySettings.aani}</strong> after placing order, or wait for our confirmation email.`;
-    } else if (method.includes("Bank")) {
-      box.innerHTML = `<strong>UAE Bank Transfer:</strong><br>${paySettings.iban}`;
-    } else {
-      box.innerHTML = `<strong>Dubai Cash / On-Site Setup:</strong><br>Pay upon project handover in Dubai. Call/WhatsApp: <strong>+971 50 674 5272</strong>.`;
-    }
   };
 
   window.submitStoreOrder = async (e) => {
@@ -695,44 +862,53 @@
     if (!cart.length) return alert("Your cart is empty.");
     const btn = document.getElementById("orderSubmitBtn");
     const msg = document.getElementById("orderConfirmMsg");
+    const pdfBtn = document.getElementById("clientPdfBtn");
     btn.disabled = true;
-    btn.innerText = "Processing Order...";
+    btn.innerText = "Submitting Order...";
 
+    const now = Date.now();
+    const invNo = "MSP-" + String(now).slice(-6);
     const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-    const itemsSummary = cart.map(i => `${i.title} (x${i.qty}) - AED ${i.price * i.qty}`).join(" | ");
+    const lineItems = cart.map(i => ({ title: i.title, qty: i.qty, price: i.price, subtotal: i.price * i.qty }));
+    const itemsSummary = lineItems.map(i => `${i.title} (x${i.qty}) - AED ${i.subtotal}`).join(" | ");
+
     const orderData = {
+      invoiceNo: invNo,
       customerName: document.getElementById("oName").value,
       customerEmail: document.getElementById("oEmail").value,
       customerPhone: document.getElementById("oPhone").value,
-      paymentMethod: document.getElementById("oPayMethod").value,
+      notes: document.getElementById("oNotes").value,
+      lineItems,
       items: itemsSummary,
       totalAED: total,
-      createdAt: Date.now()
+      status: "Pending",
+      createdAt: now
     };
 
     try {
-      // Save order in Firestore
       await addDoc(collection(db, "orders"), orderData);
 
-      // Send email invoice to shabanashfaq7@gmail.com
       await fetch("https://formsubmit.co/ajax/shabanashfaq7@gmail.com", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
+          Invoice_No: invNo,
           Customer_Name: orderData.customerName,
           Customer_Email: orderData.customerEmail,
           Customer_Phone: orderData.customerPhone,
-          Payment_Method: orderData.paymentMethod,
           Ordered_Items: orderData.items,
           Total_Amount: `AED ${total}`,
-          _subject: `NEW STORE ORDER (AED ${total}) — MS Prime Technologies`,
+          Client_Notes: orderData.notes || "None",
+          _subject: `NEW ORDER ${invNo} (AED ${total}) — MS Prime Technologies`,
           _captcha: "false",
           _template: "table"
         })
       });
 
+      lastPlacedOrder = orderData;
       msg.style.display = "block";
-      msg.innerHTML = `✔ <strong>Order Confirmed!</strong> Invoice sent to shabanashfaq7@gmail.com. Complete payment via <strong>${orderData.paymentMethod}</strong> and our team will deploy your order immediately.`;
+      msg.innerHTML = `✔ <strong>Thank you for your order (${invNo})!</strong> We will get in touch with you very soon via email to share payment and delivery details.`;
+      pdfBtn.style.display = "inline-flex";
       cart = [];
       updateCartUI();
       document.getElementById("checkoutForm").reset();
@@ -740,42 +916,132 @@
       alert("Error placing order: " + err.message);
     } finally {
       btn.disabled = false;
-      btn.innerText = "Confirm & Place Order →";
+      btn.innerText = "Place Order →";
     }
   };
 
-  // ================= OWNER ADMIN CONTROLS (?admin=1) =================
-  if (new URLSearchParams(window.location.search).get("admin") === "1") {
-    const key = prompt("Enter Owner Admin Password:");
-    if (key === "msprime2026") {
-      document.getElementById("ownerAdminModal").style.display = "block";
-      onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
-        const ordersEl = document.getElementById("adminOrdersList");
-        if (snap.empty) {
-          ordersEl.innerHTML = `<p style="color:var(--muted); font-size:13px;">No orders received yet.</p>`;
-          return;
-        }
-        ordersEl.innerHTML = snap.docs.map(d => {
-          const o = d.data();
-          return `
-            <div class="admin-row">
-              <div style="font-size:13px;">
-                <strong>${o.customerName}</strong> (${o.customerPhone} • ${o.customerEmail})<br>
-                <span style="color:var(--gold);">${o.items}</span> — <strong>AED ${o.totalAED}</strong> (${o.paymentMethod})
-              </div>
-            </div>
-          `;
-        }).join("");
-      });
-    }
+  // ================= PRODUCTION OWNER LOGIN & DASHBOARD (?admin=1) =================
+  async function loadAdminCreds() {
+    try {
+      const snap = await getDoc(doc(db, "settings", "adminAuth"));
+      if (snap.exists() && snap.data().username && snap.data().password) {
+        adminCreds = snap.data();
+      } else {
+        await setDoc(doc(db, "settings", "adminAuth"), adminCreds);
+      }
+    } catch (e) {}
   }
 
-  window.savePaymentSettings = async () => {
-    await setDoc(doc(db, "settings", "payments"), {
-      aani: document.getElementById("admAani").value.trim(),
-      iban: document.getElementById("admIban").value.trim()
+  if (new URLSearchParams(window.location.search).get("admin") === "1") {
+    document.getElementById("ownerAdminModal").style.display = "block";
+    loadAdminCreds();
+  }
+
+  window.verifyAdminLogin = async (e) => {
+    e.preventDefault();
+    await loadAdminCreds();
+    const u = document.getElementById("loginUser").value.trim();
+    const p = document.getElementById("loginPass").value;
+    const fb = document.getElementById("loginFeedback");
+
+    if (u === adminCreds.username && p === adminCreds.password) {
+      document.getElementById("adminLoginBox").style.display = "none";
+      document.getElementById("adminDashboardBox").style.display = "block";
+      document.getElementById("updAdminUser").value = adminCreds.username;
+      subscribeAdminOrders();
+    } else {
+      fb.style.display = "block";
+      fb.style.background = "rgba(239, 68, 68, 0.16)";
+      fb.style.border = "1px solid #ef4444";
+      fb.style.color = "#fca5a5";
+      fb.innerText = "Invalid username or password.";
+    }
+  };
+
+  window.sendForgotCredentials = async () => {
+    await loadAdminCreds();
+    const fb = document.getElementById("loginFeedback");
+    fb.style.display = "block";
+    fb.style.background = "rgba(212, 175, 55, 0.15)";
+    fb.style.border = "1px solid var(--gold)";
+    fb.style.color = "var(--gold-light)";
+    fb.innerText = "Sending credentials recovery to registered owner email...";
+
+    try {
+      await fetch("https://formsubmit.co/ajax/shabanashfaq7@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          Portal: "MS Prime Technologies Executive Control",
+          Current_Username: adminCreds.username,
+          Current_Password: adminCreds.password,
+          _subject: "Admin Login Recovery — MS Prime Technologies",
+          _captcha: "false",
+          _template: "table"
+        })
+      });
+      fb.innerText = "✔ Recovery email sent to shabanashfaq7@gmail.com. Check your inbox.";
+    } catch (err) {
+      fb.innerText = "Could not send recovery email. Check internet connection.";
+    }
+  };
+
+  window.updateAdminCredentials = async () => {
+    const newU = document.getElementById("updAdminUser").value.trim();
+    const newP = document.getElementById("updAdminPass").value.trim();
+    if (!newU || newP.length < 4) return alert("Enter a valid username and password (min 4 characters).");
+    adminCreds = { username: newU, password: newP };
+    await setDoc(doc(db, "settings", "adminAuth"), adminCreds);
+    document.getElementById("updAdminPass").value = "";
+    alert("Admin username & password updated successfully!");
+  };
+
+  function subscribeAdminOrders() {
+    onSnapshot(collection(db, "orders"), (snap) => {
+      allOrders = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      const totalCount = allOrders.length;
+      const deliveredCount = allOrders.filter(o => o.status === "Delivered").length;
+      const pendingCount = totalCount - deliveredCount;
+
+      document.getElementById("statTotalOrders").innerText = totalCount;
+      document.getElementById("statPendingOrders").innerText = pendingCount;
+      document.getElementById("statDeliveredOrders").innerText = deliveredCount;
+
+      const ordersEl = document.getElementById("adminOrdersList");
+      if (!allOrders.length) {
+        ordersEl.innerHTML = `<p style="color:var(--muted); font-size:13px;">No orders received yet.</p>`;
+        return;
+      }
+
+      ordersEl.innerHTML = allOrders.map(o => {
+        const isDelivered = o.status === "Delivered";
+        return `
+          <div class="admin-row">
+            <div style="flex:1; min-width:240px; font-size:13px; line-height:1.55;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                <strong style="font-size:14.5px; color:#fff;">${o.invoiceNo || 'ORDER'} — ${o.customerName}</strong>
+                <span class="status-pill ${isDelivered ? 'st-delivered' : 'st-pending'}">${isDelivered ? 'Delivered' : 'Pending'}</span>
+              </div>
+              <div style="color:var(--muted);">${o.customerEmail} • ${o.customerPhone}</div>
+              <div style="color:var(--gold); margin-top:3px;">${o.items} — <strong>AED ${o.totalAED}</strong></div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-luxury" style="padding:8px 14px;" onclick="downloadAdminOrderPDF('${o.id}')">📄 PDF Invoice</button>
+              <button class="btn-luxury" style="padding:8px 14px; border-color:${isDelivered ? '#f59e0b' : '#10b981'};" onclick="toggleOrderStatus('${o.id}', '${isDelivered ? 'Pending' : 'Delivered'}')">
+                ${isDelivered ? 'Mark Pending' : '✔ Mark Delivered'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
     });
-    alert("Payment details updated live!");
+  }
+
+  window.toggleOrderStatus = async (orderId, newStatus) => {
+    await updateDoc(doc(db, "orders", orderId), { status: newStatus });
   };
 
   window.addCloudProduct = async () => {
@@ -895,7 +1161,7 @@
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
 
-  for (let i = 0; i < 55; i++) {
+  for (let i = 0; i < 50; i++) {
     particles.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35, r: Math.random() * 1.8 + 0.5 });
   }
   function animateParticles() {
@@ -920,26 +1186,15 @@
 
   gsap.timeline({ scrollTrigger: { trigger: "#heroPortal", start: "top top", end: "bottom bottom", scrub: 1 } })
     .to("#portalFrame", { width: "100vw", height: "100vh", borderRadius: "0px", ease: "none" }, 0)
-    .to("#portalDay", { scale: 1.2, ease: "none" }, 0)
-    .to("#portalNight", { opacity: 1, scale: 1.06, ease: "none" }, 0.35);
+    .to("#portalDay", { scale: 1.18, ease: "none" }, 0)
+    .to("#portalNight", { opacity: 1, scale: 1.05, ease: "none" }, 0.35);
 
   const words = document.querySelectorAll("#manifestoText span");
   ScrollTrigger.create({
-    trigger: "#vision", start: "top 75%", end: "bottom 45%", scrub: true,
+    trigger: "#vision", start: "top 80%", end: "bottom 40%", scrub: true,
     onUpdate: self => {
       const lit = Math.floor(self.progress * words.length);
       words.forEach((word, i) => word.classList.toggle("lit", i <= lit));
-    }
-  });
-
-  const track = document.getElementById("horizontalTrack");
-  gsap.to(track, {
-    x: () => -(track.scrollWidth - window.innerWidth + 60),
-    ease: "none",
-    scrollTrigger: {
-      trigger: "#showcase", start: "top top",
-      end: () => "+=" + (track.scrollWidth - window.innerWidth),
-      pin: true, scrub: 1, invalidateOnRefresh: true
     }
   });
 </script>
