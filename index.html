@@ -3,495 +3,571 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MS Prime Technologies | Custom Web Applications & Digital Systems Dubai</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>MS Prime Technologies — Bespoke Digital Architecture & Web Systems | Dubai</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <style>
   :root {
-    --bg: #040711;
-    --surface: #0b1120;
-    --surface-glass: rgba(15, 23, 42, 0.65);
-    --border: rgba(148, 163, 184, 0.14);
-    --border-glow: rgba(56, 189, 248, 0.45);
-    --primary: #38bdf8;
-    --secondary: #818cf8;
-    --emerald: #10b981;
+    --bg: #03050a;
+    --surface: #090d16;
+    --gold: #d4af37;
+    --gold-light: #f3e5ab;
+    --cyan: #38bdf8;
     --text: #f8fafc;
-    --muted: #94a3b8;
+    --muted: #8b9bb4;
+    --border: rgba(212, 175, 55, 0.18);
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; }
+  body { overflow-x: hidden; background: var(--bg); }
 
-  /* Ambient Animated Background Glows */
-  .bg-orb {
-    position: fixed; border-radius: 50%; filter: blur(130px); z-index: -1; opacity: 0.4; pointer-events: none;
-    animation: floatOrb 12s infinite alternate ease-in-out;
+  /* Luxury Custom Cursor (Desktop) */
+  .cursor-ring {
+    position: fixed; width: 38px; height: 38px; border: 1px solid rgba(212, 175, 55, 0.6);
+    border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+    transition: width 0.25s, height 0.25s, background 0.25s; mix-blend-mode: difference;
   }
-  .orb-1 { width: 420px; height: 420px; background: #0284c7; top: -100px; left: -100px; }
-  .orb-2 { width: 380px; height: 380px; background: #4f46e5; bottom: 10%; right: -80px; animation-delay: 3s; }
-  @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(40px, 30px) scale(1.1); } }
+  @media (max-width: 860px) { .cursor-ring { display: none; } }
 
-  /* Navbar */
+  /* Fullscreen Interactive 3D Particle Canvas */
+  #luxuryCanvas {
+    position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.65;
+  }
+
+  /* Luxury Floating Header */
   header {
-    position: sticky; top: 0; z-index: 100; background: rgba(4, 7, 17, 0.8);
-    backdrop-filter: blur(16px); border-bottom: 1px solid var(--border);
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(to bottom, rgba(3,5,10,0.92), transparent);
+    backdrop-filter: blur(10px);
   }
-  .nav-wrap {
-    max-width: 1180px; margin: 0 auto; padding: 16px 24px;
-    display: flex; justify-content: space-between; align-items: center;
+  .logo {
+    display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff;
+    font-weight: 800; font-size: 18px; letter-spacing: 1px; text-transform: uppercase;
   }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 20px; letter-spacing: -0.5px; }
-  .brand-badge {
-    width: 34px; height: 34px; border-radius: 9px;
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-    display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #040711;
+  .logo-monogram {
+    width: 38px; height: 38px; border: 1px solid var(--gold); border-radius: 50%;
+    display: grid; place-items: center; font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 700; color: var(--gold);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
   }
-  .brand span { color: var(--primary); }
-  .nav-menu { display: flex; gap: 28px; align-items: center; }
-  .nav-menu a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; transition: 0.25s; }
-  .nav-menu a:hover { color: #fff; }
-  .btn-glow {
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-    color: #040711 !important; padding: 10px 20px; border-radius: 10px;
-    font-weight: 800 !important; font-size: 13px !important; text-decoration: none;
-    box-shadow: 0 0 24px rgba(56, 189, 248, 0.35); transition: 0.25s; border: none; cursor: pointer;
+  .logo span { color: var(--gold); font-weight: 400; }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase; transition: 0.3s;
   }
-  .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(56, 189, 248, 0.6); }
+  .nav-links a:hover { color: var(--gold-light); }
+  .btn-luxury {
+    padding: 12px 26px; border: 1px solid var(--gold); border-radius: 99px;
+    background: linear-gradient(135deg, rgba(212,175,55,0.18), rgba(212,175,55,0.04));
+    color: var(--gold-light) !important; font-size: 12px !important; font-weight: 700 !important;
+    letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; cursor: pointer;
+    transition: 0.35s; box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+  }
+  .btn-luxury:hover {
+    background: var(--gold); color: #03050a !important; box-shadow: 0 0 35px rgba(212, 175, 55, 0.55);
+  }
 
-  /* Hero Section */
-  .hero {
-    max-width: 1180px; margin: 0 auto; padding: 80px 24px 60px;
-    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center;
+  /* ================= 1. HERO + SCROLL "STEP INSIDE" PORTAL ================= */
+  .hero-portal {
+    position: relative; height: 220vh; z-index: 2;
   }
-  .pill {
-    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px;
-    background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);
-    color: var(--primary); font-size: 12px; font-weight: 700; margin-bottom: 20px;
+  .sticky-stage {
+    position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
   }
-  .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
-  .hero h1 { font-size: clamp(32px, 4.5vw, 54px); font-weight: 800; line-height: 1.12; letter-spacing: -1px; margin-bottom: 20px; }
-  .gradient-text { background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero p { color: var(--muted); font-size: 16px; max-width: 560px; margin-bottom: 30px; }
-  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn-glass {
-    background: var(--surface-glass); border: 1px solid var(--border); color: #fff;
-    padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 14px;
-    text-decoration: none; transition: 0.25s; cursor: pointer;
+  .portal-frame {
+    position: relative; width: 78vw; height: 74vh; border-radius: 28px; overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    box-shadow: 0 40px 100px rgba(0,0,0,0.9);
   }
-  .btn-glass:hover { border-color: var(--primary); background: rgba(56, 189, 248, 0.08); }
+  .portal-img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transition: opacity 0.4s ease;
+  }
+  .portal-img.night { opacity: 0; filter: brightness(0.75) contrast(1.1); }
+  .portal-overlay {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at center, rgba(3,5,10,0.35) 0%, rgba(3,5,10,0.88) 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 24px;
+  }
+  .eyebrow {
+    font-size: 11px; letter-spacing: 3.5px; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 18px; font-weight: 700;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 6.5vw, 84px);
+    font-weight: 700; line-height: 1.02; max-width: 980px; margin-bottom: 22px;
+    background: linear-gradient(180deg, #ffffff 20%, #d4af37 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    max-width: 580px; color: #cbd5e1; font-size: 15px; font-weight: 400; margin-bottom: 32px;
+  }
+  .scroll-cue {
+    position: absolute; bottom: 28px; font-size: 11px; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--gold-light); opacity: 0.8;
+    animation: pulseDown 2s infinite;
+  }
+  @keyframes pulseDown { 0%,100% { transform: translateY(0); opacity: 0.5; } 50% { transform: translateY(6px); opacity: 1; } }
 
-  /* Interactive Hero Dashboard Mockup Card */
-  .hero-visual {
-    background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.4));
-    border: 1px solid var(--border); border-radius: 20px; padding: 22px;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65); position: relative;
+  /* ================= 2. SCROLL-LIT MANIFESTO TYPOGRAPHY ================= */
+  .manifesto-sec {
+    position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 140px 28px;
   }
-  .mock-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
-  .dots { display: flex; gap: 6px; }
-  .dots span { width: 10px; height: 10px; border-radius: 50%; background: #334155; }
-  .dots span:first-child { background: #ef4444; }
-  .dots span:nth-child(2) { background: #f59e0b; }
-  .dots span:nth-child(3) { background: #10b981; }
-  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-  .stat-box { background: rgba(4, 7, 17, 0.7); border: 1px solid var(--border); padding: 14px; border-radius: 12px; }
-  .stat-box small { color: var(--muted); font-size: 11px; display: block; }
-  .stat-box strong { font-size: 20px; color: #fff; }
-  .live-feed { background: rgba(4, 7, 17, 0.7); border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 12px; }
-  .feed-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-  .feed-item:last-child { border: none; }
-  .tag-ok { color: var(--emerald); font-weight: 700; }
+  .manifesto-text {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 4.6vw, 60px);
+    line-height: 1.22; font-weight: 600; color: rgba(255,255,255,0.16);
+  }
+  .manifesto-text span.lit { color: #ffffff; text-shadow: 0 0 30px rgba(212,175,55,0.25); transition: color 0.3s; }
+  .manifesto-text span.gold-word { color: var(--gold); }
 
-  /* Sections */
-  section { max-width: 1180px; margin: 0 auto; padding: 70px 24px; }
-  .sec-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
-  .sec-head span { color: var(--primary); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; }
-  .sec-head h2 { font-size: clamp(26px, 3.5vw, 38px); font-weight: 800; margin: 8px 0 12px; letter-spacing: -0.5px; }
-  .sec-head p { color: var(--muted); font-size: 15px; }
+  /* ================= 3. HORIZONTAL PINNED SHOWCASE (01 - 04) ================= */
+  .horizontal-wrap {
+    position: relative; z-index: 2; overflow: hidden; background: rgba(7, 11, 20, 0.85);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .horizontal-track {
+    display: flex; width: max-content; padding: 90px 8vw; gap: 48px; align-items: center;
+  }
+  .h-intro { width: 380px; flex-shrink: 0; }
+  .h-intro h2 {
+    font-family: 'Cormorant Garamond', serif; font-size: 46px; line-height: 1.1; margin: 12px 0 16px;
+  }
+  .h-card {
+    width: 440px; height: 520px; border-radius: 24px; overflow: hidden; position: relative;
+    border: 1px solid var(--border); background: var(--surface); flex-shrink: 0;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 32px;
+    transition: border-color 0.4s, transform 0.4s;
+  }
+  .h-card:hover { border-color: var(--gold); transform: translateY(-6px); }
+  .h-card img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0.48; transition: transform 0.7s ease, opacity 0.4s;
+  }
+  .h-card:hover img { transform: scale(1.07); opacity: 0.65; }
+  .h-card-grad {
+    position: absolute; inset: 0; background: linear-gradient(to top, #03050a 18%, rgba(3,5,10,0.2) 70%);
+  }
+  .h-num {
+    position: absolute; top: 26px; right: 28px; font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 700; color: rgba(212, 175, 55, 0.45); z-index: 2;
+  }
+  .h-content { position: relative; z-index: 2; }
+  .h-tag { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  .h-content h3 { font-size: 24px; margin: 8px 0 10px; font-weight: 700; }
+  .h-content p { font-size: 13.5px; color: #cbd5e1; margin-bottom: 18px; }
+  .h-link {
+    display: inline-block; color: var(--gold-light); font-size: 12px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none;
+    border-bottom: 1px solid var(--gold); padding-bottom: 4px;
+  }
 
-  /* Capabilities Grid (All Industries) */
-  .cap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-  .cap-card {
-    background: var(--surface-glass); border: 1px solid var(--border); border-radius: 18px; padding: 26px;
-    transition: 0.3s; position: relative; overflow: hidden;
+  /* ================= 4. INTERACTIVE HOVER STAGE (LIKE VIDEO MENU) ================= */
+  .stage-sec {
+    position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 120px 28px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
   }
-  .cap-card:hover { border-color: var(--border-glow); transform: translateY(-4px); }
-  .cap-icon {
-    width: 46px; height: 46px; border-radius: 12px; background: rgba(56, 189, 248, 0.12);
-    display: grid; place-items: center; font-size: 22px; margin-bottom: 16px;
+  .stage-list { display: flex; flex-direction: column; }
+  .stage-item {
+    padding: 26px 0; border-bottom: 1px solid rgba(255,255,255,0.1); cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; transition: 0.3s;
   }
-  .cap-card h3 { font-size: 18px; margin-bottom: 8px; }
-  .cap-card p { font-size: 13.5px; color: var(--muted); }
+  .stage-item:hover, .stage-item.active { padding-left: 16px; border-color: var(--gold); }
+  .stage-item h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 3vw, 38px);
+    color: var(--muted); transition: 0.3s;
+  }
+  .stage-item:hover h3, .stage-item.active h3 { color: #fff; }
+  .stage-item span { font-size: 12px; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase; }
+  .stage-preview {
+    height: 460px; border-radius: 24px; overflow: hidden; position: relative;
+    border: 1px solid var(--border); box-shadow: 0 30px 70px rgba(0,0,0,0.8);
+  }
+  .stage-preview img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s ease; }
+  .stage-caption {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 26px;
+    background: linear-gradient(to top, rgba(3,5,10,0.95), transparent);
+  }
 
-  /* Filterable Portfolio */
-  .filter-bar { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
-  .filter-btn {
-    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
-    padding: 8px 18px; border-radius: 99px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s;
+  /* ================= 5. DIRECT INQUIRY CONCIERGE ================= */
+  .concierge-sec {
+    position: relative; z-index: 2; max-width: 1160px; margin: 0 auto 100px; padding: 54px;
+    border-radius: 30px; background: linear-gradient(145deg, rgba(12,18,32,0.9), rgba(5,8,16,0.95));
+    border: 1px solid var(--border); display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px;
   }
-  .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #040711; border-color: var(--primary); }
+  .concierge-title {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 4vw, 50px); line-height: 1.08; margin: 10px 0 16px;
+  }
+  .c-detail { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .c-detail small { display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .c-detail a, .c-detail strong { color: #fff; font-size: 16px; text-decoration: none; }
 
-  .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px; }
-  .proj-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
-    display: flex; flex-direction: column; justify-content: space-between; transition: 0.3s;
+  .lux-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .lux-input {
+    width: 100%; padding: 15px 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(3,5,10,0.8); color: #fff; font-size: 14px; outline: none; transition: 0.3s;
   }
-  .proj-card:hover { border-color: var(--border-glow); transform: translateY(-4px); }
-  .proj-thumb { height: 200px; width: 100%; object-fit: cover; border-bottom: 1px solid var(--border); }
-  .proj-body { padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-  .proj-cat { font-size: 11px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
-  .proj-body h3 { font-size: 19px; margin-bottom: 8px; }
-  .proj-body p { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; }
-  .proj-btns { display: flex; gap: 10px; }
-  .proj-btns a { flex: 1; text-align: center; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; }
-
-  /* Contact & Direct Email Section */
-  .contact-wrap {
-    display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px;
-    background: var(--surface-glass); border: 1px solid var(--border); border-radius: 24px; padding: 38px;
-  }
-  .info-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 22px; }
-  .info-icon {
-    width: 42px; height: 42px; border-radius: 11px; background: rgba(56, 189, 248, 0.12);
-    display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
-  }
-  .info-item small { color: var(--muted); font-size: 12px; display: block; }
-  .info-item a, .info-item strong { color: #fff; font-size: 15px; text-decoration: none; }
-
-  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .field {
-    width: 100%; padding: 13px 15px; border-radius: 11px; border: 1px solid var(--border);
-    background: rgba(4, 7, 17, 0.85); color: #fff; font-size: 14px; outline: none; transition: 0.2s;
-  }
-  .field:focus { border-color: var(--primary); }
+  .lux-input:focus { border-color: var(--gold); box-shadow: 0 0 20px rgba(212,175,55,0.15); }
   .full { grid-column: 1 / -1; }
 
-  /* Clean Owner Manager (/admin / ?admin=1) */
-  #ownerConsole {
-    display: none; max-width: 1180px; margin: 24px auto; padding: 24px;
-    background: #0b1120; border: 1px solid var(--primary); border-radius: 18px;
-  }
-
   footer {
-    border-top: 1px solid var(--border); padding: 36px 24px; text-align: center;
-    color: var(--muted); font-size: 13.5px; margin-top: 40px;
+    position: relative; z-index: 2; border-top: 1px solid var(--border);
+    padding: 36px 24px; text-align: center; color: var(--muted); font-size: 12.5px; letter-spacing: 0.5px;
   }
 
-  @media (max-width: 860px) {
-    .hero, .contact-wrap { grid-template-columns: 1fr; }
-    .nav-menu a:not(.btn-glow) { display: none; }
-    .form-grid { grid-template-columns: 1fr; }
+  @media (max-width: 900px) {
+    header { padding: 16px 20px; }
+    .nav-links a:not(.btn-luxury) { display: none; }
+    .portal-frame { width: 92vw; height: 78vh; }
+    .stage-sec, .concierge-sec { grid-template-columns: 1fr; padding: 32px 22px; }
+    .h-card { width: 320px; height: 440px; }
+    .lux-form { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-<div class="bg-orb orb-1"></div>
-<div class="bg-orb orb-2"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="luxuryCanvas"></canvas>
 
 <header>
-  <div class="nav-wrap">
-    <a href="#" class="brand">
-      <div class="brand-badge">MS</div>
-      MS Prime <span>Technologies</span>
-    </a>
-    <nav class="nav-menu">
-      <a href="#solutions">Solutions</a>
-      <a href="#work">Live Work</a>
-      <a href="#process">How We Build</a>
-      <a href="#contact" class="btn-glow">Start a Project</a>
-    </nav>
-  </div>
+  <a href="#" class="logo">
+    <div class="logo-monogram">MS</div>
+    MS Prime <span>Technologies</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#vision">Vision</a>
+    <a href="#showcase">Portfolio</a>
+    <a href="#expertise">Capabilities</a>
+    <a href="#contact" class="btn-luxury">Book Consultation</a>
+  </nav>
 </header>
 
-<!-- ================= CLEAN OWNER CONSOLE (?admin=1) ================= -->
-<div id="ownerConsole">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-    <h3 style="color:var(--primary);">MS Prime Portfolio Manager</h3>
-    <button class="btn-glass" style="padding:6px 14px; font-size:12px;" onclick="window.location.href=window.location.pathname">Close Manager</button>
+<!-- 1. SCROLL-DRIVEN "STEP INSIDE" PORTAL -->
+<section class="hero-portal" id="heroPortal">
+  <div class="sticky-stage">
+    <div class="portal-frame" id="portalFrame">
+      <!-- Day Architecture View -->
+      <img class="portal-img day" id="portalDay" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1800&q=85" alt="Dubai Luxury Skyline">
+      <!-- Night / Interior Luxury Shift -->
+      <img class="portal-img night" id="portalNight" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85" alt="Luxury Interior Architecture">
+      <div class="portal-overlay">
+        <div class="eyebrow">Dubai, UAE • Bespoke Digital Architecture</div>
+        <h1 class="hero-title" id="heroHeading">Crafting Digital Flagships Beyond Ordinary.</h1>
+        <p class="hero-sub">We architect ultra-luxury websites, custom web platforms, and intelligent business automation for ambitious brands across the Emirates.</p>
+        <a href="#contact" class="btn-luxury">Initiate Your Project</a>
+        <div class="scroll-cue">Scroll to Step Inside ↓</div>
+      </div>
+    </div>
   </div>
-  <div class="form-grid" style="margin-bottom:14px;">
-    <input type="text" class="field" id="pTitle" placeholder="Project Name (e.g. Dubai Real Estate Portal)">
-    <select class="field" id="pCat">
-      <option value="Custom Web App">Custom Web App</option>
-      <option value="POS & Ordering">POS & Ordering</option>
-      <option value="Corporate & Real Estate">Corporate & Real Estate</option>
-      <option value="E-Commerce">E-Commerce</option>
-    </select>
-    <input type="text" class="field" id="pLive" placeholder="Live Website URL">
-    <input type="text" class="field" id="pAdmin" placeholder="Admin Demo URL (Optional)">
-    <input type="text" class="field" id="pImg" placeholder="Image URL">
-    <input type="text" class="field" id="pDesc" placeholder="Short Project Summary">
-  </div>
-  <button class="btn-glow" onclick="publishProject()">+ Publish to Live Website</button>
-  <div id="manageList" style="margin-top:16px;"></div>
-</div>
+</section>
 
-<!-- HERO SECTION -->
-<div class="hero">
+<!-- 2. SCROLL-LIT EDITORIAL TYPOGRAPHY -->
+<section class="manifesto-sec" id="vision">
+  <p class="manifesto-text" id="manifestoText">
+    <span>Ordinary</span> <span>templates</span> <span>blend</span> <span>in.</span>
+    <span>We</span> <span>engineer</span> <span class="gold-word">bespoke</span> <span class="gold-word">interactive</span> <span class="gold-word">ecosystems</span>
+    <span>that</span> <span>command</span> <span>authority,</span> <span>automate</span> <span>operations,</span>
+    <span>and</span> <span>turn</span> <span>visitors</span> <span>into</span> <span>high-value</span> <span>clients.</span>
+  </p>
+</section>
+
+<!-- 3. HORIZONTAL SLIDING SHOWCASE (01 - 04) -->
+<section class="horizontal-wrap" id="showcase">
+  <div class="horizontal-track" id="horizontalTrack">
+    <div class="h-intro">
+      <div class="eyebrow">Selected Works</div>
+      <h2>Engineered for Speed & Prestige.</h2>
+      <p style="color:var(--muted); font-size:14px;">Scroll down to glide through our live interactive systems and custom web deployments.</p>
+    </div>
+
+    <div class="h-card">
+      <div class="h-num">01</div>
+      <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" alt="Tower Portal">
+      <div class="h-card-grad"></div>
+      <div class="h-content">
+        <span class="h-tag">Enterprise Cloud App</span>
+        <h3>Residential & Tower Directory</h3>
+        <p>Real-time Firebase platform managing 272 residences across 27 floors with role-based access control.</p>
+        <a href="#contact" class="h-link">Request Similar System →</a>
+      </div>
+    </div>
+
+    <div class="h-card">
+      <div class="h-num">02</div>
+      <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80" alt="Hospitality POS">
+      <div class="h-card-grad"></div>
+      <div class="h-content">
+        <span class="h-tag">0% Commission Commerce</span>
+        <h3>Direct Ordering & Kitchen POS</h3>
+        <p>Full-stack ordering engine with automated weekly schedules, anti-prank security flags, and thermal billing.</p>
+        <a href="https://shabanashfaq7-cyber.github.io/" target="_blank" class="h-link">Launch Live Experience →</a>
+      </div>
+    </div>
+
+    <div class="h-card">
+      <div class="h-num">03</div>
+      <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80" alt="Real Estate Showcase">
+      <div class="h-card-grad"></div>
+      <div class="h-content">
+        <span class="h-tag">Luxury Property & Corporate</span>
+        <h3>Interactive Real Estate Flagships</h3>
+        <p>Cinematic property walkthroughs, private booking portals, and instant lead capture for Dubai brokerages.</p>
+        <a href="#contact" class="h-link">Build Your Flagship →</a>
+      </div>
+    </div>
+
+    <div class="h-card">
+      <div class="h-num">04</div>
+      <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="Custom Automation">
+      <div class="h-card-grad"></div>
+      <div class="h-content">
+        <span class="h-tag">Bespoke Control Panels</span>
+        <h3>Owner Command Dashboards</h3>
+        <p>Manage inventory, dynamic pricing, client databases, and analytics from any mobile device without touching code.</p>
+        <a href="#contact" class="h-link">Explore Custom Build →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. INTERACTIVE HOVER PREVIEW STAGE -->
+<section class="stage-sec" id="expertise">
   <div>
-    <div class="pill"><span class="pill-dot"></span> Dubai, UAE • Custom Software & Web Engineering</div>
-    <h1>We Engineer <span class="gradient-text">High-Converting Websites</span> & Custom Business Systems.</h1>
-    <p>From sleek corporate websites and real estate portals to custom e-commerce stores, booking platforms, and automated POS dashboards—built fast, scalable, and tailored to your business.</p>
-    <div class="hero-actions">
-      <a href="#work" class="btn-glow">Explore Live Systems</a>
-      <a href="#contact" class="btn-glass">Request Proposal</a>
+    <div class="eyebrow">Core Architecture</div>
+    <h2 style="font-family:'Cormorant Garamond',serif; font-size:44px; margin-bottom:24px;">Tailored to Every Vision</h2>
+    <div class="stage-list">
+      <div class="stage-item active" onmouseenter="changeStage(0, this)" onclick="changeStage(0, this)">
+        <h3>Luxury Brand & Corporate Sites</h3>
+        <span>01 / Web</span>
+      </div>
+      <div class="stage-item" onmouseenter="changeStage(1, this)" onclick="changeStage(1, this)">
+        <h3>Custom Web Apps & Portals</h3>
+        <span>02 / Cloud</span>
+      </div>
+      <div class="stage-item" onmouseenter="changeStage(2, this)" onclick="changeStage(2, this)">
+        <h3>E-Commerce & POS Systems</h3>
+        <span>03 / Sales</span>
+      </div>
+      <div class="stage-item" onmouseenter="changeStage(3, this)" onclick="changeStage(3, this)">
+        <h3>Real Estate & Booking Engines</h3>
+        <span>04 / Property</span>
+      </div>
     </div>
   </div>
 
-  <!-- Interactive Live Preview Card -->
-  <div class="hero-visual">
-    <div class="mock-top">
-      <div class="dots"><span></span><span></span><span></span></div>
-      <span style="font-size:11px; color:var(--muted); font-weight:700;">msprime.online • Live Architecture</span>
-    </div>
-    <div class="stat-row">
-      <div class="stat-box">
-        <small>Delivery Speed</small>
-        <strong>48 – 72 Hrs</strong>
-      </div>
-      <div class="stat-box">
-        <small>Platform Commission</small>
-        <strong style="color:var(--emerald);">0.00%</strong>
-      </div>
-    </div>
-    <div class="live-feed">
-      <div class="feed-item"><span>⚡ Custom Corporate & Brand Websites</span><span class="tag-ok">Active</span></div>
-      <div class="feed-item"><span>🏢 Real Estate & Directory Portals</span><span class="tag-ok">Cloud Sync</span></div>
-      <div class="feed-item"><span>🛒 E-Commerce & Direct Ordering POS</span><span class="tag-ok">Zero Fee</span></div>
-      <div class="feed-item"><span>🔐 Admin Dashboards & Role Control</span><span class="tag-ok">SSL Secured</span></div>
-    </div>
-  </div>
-</div>
-
-<!-- ALL-INDUSTRY CAPABILITIES -->
-<section id="solutions">
-  <div class="sec-head">
-    <span>What We Build</span>
-    <h2>End-to-End Digital Solutions for Every Industry</h2>
-    <p>Whatever your business model is, we build custom web platforms designed to automate operations and win more clients.</p>
-  </div>
-  <div class="cap-grid">
-    <div class="cap-card">
-      <div class="cap-icon">🌐</div>
-      <h3>Custom Business & Brand Websites</h3>
-      <p>Fast, responsive, luxury-grade websites for companies, clinics, agencies, salons, and consultants across the UAE.</p>
-    </div>
-    <div class="cap-card">
-      <div class="cap-icon">🏢</div>
-      <h3>Property, Booking & Service Portals</h3>
-      <p>Interactive residential directories, appointment booking engines, and client management portals with live search.</p>
-    </div>
-    <div class="cap-card">
-      <div class="cap-icon">🛒</div>
-      <h3>E-Commerce & Direct Ordering Systems</h3>
-      <p>Complete online stores and restaurant ordering systems with live order tracking, thermal receipts, and 0% commission.</p>
-    </div>
-    <div class="cap-card">
-      <div class="cap-icon">⚙️</div>
-      <h3>Custom Admin Panels & Automation</h3>
-      <p>Full owner control dashboards to update prices, images, schedules, inventory, and customer records from any device.</p>
+  <div class="stage-preview">
+    <img id="stageImg" src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85" alt="Preview">
+    <div class="stage-caption">
+      <div class="eyebrow" style="margin-bottom:6px;" id="stageSub">Bespoke Identity</div>
+      <p style="font-size:14px; color:#e2e8f0;" id="stageDesc">Ultra-fast, cinematic websites built to position your brand at the top of the UAE market.</p>
     </div>
   </div>
 </section>
 
-<!-- LIVE PORTFOLIO WORK -->
-<section id="work">
-  <div class="sec-head">
-    <span>Live Portfolio</span>
-    <h2>Interactive Systems You Can Test Right Now</h2>
-    <p>Click any project below to experience both the customer interface and the owner control panel.</p>
-  </div>
+<!-- 5. DIRECT EMAIL CONCIERGE -->
+<section class="concierge-sec" id="contact">
+  <div>
+    <div class="eyebrow">Private Concierge</div>
+    <h2 class="concierge-title">Commission Your Custom Website.</h2>
+    <p style="color:var(--muted); font-size:14.5px;">Share your project vision below. Every inquiry goes directly to our executive inbox for rapid response.</p>
 
-  <div class="filter-bar">
-    <button class="filter-btn active" onclick="filterWork('All', this)">All Projects</button>
-    <button class="filter-btn" onclick="filterWork('Custom Web App', this)">Custom Web Apps</button>
-    <button class="filter-btn" onclick="filterWork('Corporate & Real Estate', this)">Corporate & Property</button>
-    <button class="filter-btn" onclick="filterWork('POS & Ordering', this)">POS & Ordering</button>
-  </div>
-
-  <div class="proj-grid" id="portfolioGrid"></div>
-</section>
-
-<!-- PROCESS SECTION -->
-<section id="process">
-  <div class="sec-head">
-    <span>Simple Workflow</span>
-    <h2>From Idea to Live Domain in 3 Steps</h2>
-  </div>
-  <div class="cap-grid">
-    <div class="cap-card">
-      <div class="cap-icon">01</div>
-      <h3>Scope & Interactive Prototype</h3>
-      <p>Share your business goals and features. We design a working interactive version tailored to your exact brand identity.</p>
+    <div class="c-detail">
+      <small>Direct Executive Line (Dubai)</small>
+      <a href="tel:+971506745272"><strong>+971 50 674 5272</strong></a>
     </div>
-    <div class="cap-card">
-      <div class="cap-icon">02</div>
-      <h3>Custom Admin & Cloud Setup</h3>
-      <p>We connect your private admin panel, database, custom domain, and SSL security so you control everything effortlessly.</p>
+    <div class="c-detail">
+      <small>Direct Inquiries Email</small>
+      <a href="mailto:shabanashfaq7@gmail.com"><strong>shabanashfaq7@gmail.com</strong></a>
     </div>
-    <div class="cap-card">
-      <div class="cap-icon">03</div>
-      <h3>Full Handover & Ownership</h3>
-      <p>You receive complete ownership of your website, admin credentials, and domain—with zero hidden monthly platform fees.</p>
+    <div class="c-detail">
+      <small>Headquarters</small>
+      <strong>Jumeirah Lakes Towers (JLT), Dubai, UAE</strong>
     </div>
   </div>
-</section>
 
-<!-- DIRECT EMAIL CONTACT SECTION -->
-<section id="contact">
-  <div class="contact-wrap">
-    <div>
-      <span style="color:var(--primary); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1.5px;">Direct Contact</span>
-      <h2 style="font-size:30px; font-weight:800; margin:8px 0 14px;">Let's Build Something Extraordinary</h2>
-      <p style="color:var(--muted); font-size:14px; margin-bottom:28px;">Have a website, web app, or custom business system in mind? Send your project details directly to our inbox or call us in Dubai.</p>
-
-      <div class="info-item">
-        <div class="info-icon">📞</div>
-        <div>
-          <small>Direct Phone (Dubai, UAE)</small>
-          <a href="tel:+971506745272"><strong>+971 50 674 5272</strong></a>
-        </div>
+  <div>
+    <form id="luxInquiryForm" onsubmit="handleLuxSubmit(event)">
+      <div class="lux-form">
+        <input type="text" id="lName" class="lux-input" placeholder="Your Full Name *" required>
+        <input type="email" id="lEmail" class="lux-input" placeholder="Your Email Address *" required>
+        <input type="tel" id="lPhone" class="lux-input" placeholder="Phone Number (+971...) *" required>
+        <select id="lScope" class="lux-input">
+          <option value="Ultra-Luxury Brand Website">Ultra-Luxury Brand Website</option>
+          <option value="Custom Web Application / Portal">Custom Web Application / Portal</option>
+          <option value="E-Commerce / Direct Ordering POS">E-Commerce / Direct Ordering POS</option>
+          <option value="Real Estate / Booking Platform">Real Estate / Booking Platform</option>
+        </select>
+        <textarea id="lNote" class="lux-input full" rows="4" placeholder="Describe your business, desired features, or reference style..." required></textarea>
       </div>
-
-      <div class="info-item">
-        <div class="info-icon">✉️</div>
-        <div>
-          <small>Official Project Inquiries Email</small>
-          <a href="mailto:shabanashfaq7@gmail.com"><strong>shabanashfaq7@gmail.com</strong></a>
-        </div>
-      </div>
-
-      <div class="info-item">
-        <div class="info-icon">📍</div>
-        <div>
-          <small>Location</small>
-          <strong>Jumeirah Lakes Towers (JLT), Dubai, UAE</strong>
-        </div>
-      </div>
-    </div>
-
-    <!-- Direct Email Form (Sends straight to shabanashfaq7@gmail.com) -->
-    <div>
-      <form id="emailInquiryForm" onsubmit="submitEmailInquiry(event)">
-        <div class="form-grid">
-          <input type="text" name="name" id="cName" class="field" placeholder="Your Full Name *" required>
-          <input type="email" name="email" id="cEmail" class="field" placeholder="Your Email Address *" required>
-          <input type="tel" name="phone" id="cPhone" class="field" placeholder="Phone Number (e.g. +971...)" required>
-          <select name="project_type" id="cType" class="field">
-            <option value="Custom Business Website">Custom Business Website</option>
-            <option value="Custom Web Application / Portal">Custom Web Application / Portal</option>
-            <option value="E-Commerce / Online Ordering System">E-Commerce / Online Ordering System</option>
-            <option value="Real Estate / Booking System">Real Estate / Booking System</option>
-            <option value="Other Custom Software">Other Custom Software</option>
-          </select>
-          <textarea name="message" id="cMsg" class="field full" rows="4" placeholder="Tell us about your project, features needed, or timeline..." required></textarea>
-        </div>
-        <button type="submit" id="submitBtn" class="btn-glow" style="width:100%; margin-top:16px; padding:14px; font-size:15px;">
-          Send Project Inquiry via Email →
-        </button>
-        <div id="formStatus" style="display:none; margin-top:14px; padding:12px; border-radius:10px; background:rgba(16,185,129,0.15); border:1px solid var(--emerald); color:#34d399; font-size:13.5px; font-weight:600;"></div>
-      </form>
-    </div>
+      <button type="submit" id="lBtn" class="btn-luxury" style="width:100%; margin-top:20px; padding:16px;">
+        Transmit Project Inquiry →
+      </button>
+      <div id="lStatus" style="display:none; margin-top:16px; padding:14px; border-radius:12px; border:1px solid var(--gold); background:rgba(212,175,55,0.12); color:var(--gold-light); font-size:13.5px;"></div>
+    </form>
   </div>
 </section>
 
 <footer>
-  <p>© 2026 <strong>MS Prime Technologies</strong> • Dubai, UAE • <a href="mailto:shabanashfaq7@gmail.com" style="color:var(--primary); text-decoration:none;">shabanashfaq7@gmail.com</a> • +971 50 674 5272</p>
+  © 2026 <strong>MS Prime Technologies</strong> • Dubai, UAE • <a href="mailto:shabanashfaq7@gmail.com" style="color:var(--gold); text-decoration:none;">shabanashfaq7@gmail.com</a> • +971 50 674 5272
 </footer>
 
 <script>
-  const STORE_KEY = 'msprime_tech_projects_v2';
-  let activeFilter = 'All';
+  gsap.registerPlugin(ScrollTrigger);
 
-  const initialProjects = [
+  // 1. Custom Magnetic Cursor Ring
+  const ring = document.getElementById('cursorRing');
+  window.addEventListener('mousemove', e => {
+    gsap.to(ring, { x: e.clientX, y: e.clientY, duration: 0.18, ease: 'power2.out' });
+  });
+
+  // 2. Interactive 3D Golden Particle Field (Canvas)
+  const canvas = document.getElementById('luxuryCanvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles = [];
+  function resizeCanvas() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  for (let i = 0; i < 65; i++) {
+    particles.push({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 1.8 + 0.5
+    });
+  }
+  function animateParticles() {
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach((p, idx) => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(212, 175, 55, 0.55)';
+      ctx.fill();
+      for (let j = idx + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+        if (dist < 130) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = `rgba(212, 175, 55, ${0.12 * (1 - dist / 130)})`;
+          ctx.stroke();
+        }
+      }
+    });
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+
+  // 3. Scroll-Driven "Step Inside" Zoom & Day-to-Night Lighting Shift
+  const portalTl = gsap.timeline({
+    scrollTrigger: {
+      trigger: "#heroPortal",
+      start: "top top",
+      end: "bottom bottom",
+      scrub: 1
+    }
+  });
+  portalTl
+    .to("#portalFrame", { width: "100vw", height: "100vh", borderRadius: "0px", ease: "none" }, 0)
+    .to("#portalDay", { scale: 1.25, ease: "none" }, 0)
+    .to("#portalNight", { opacity: 1, scale: 1.08, ease: "none" }, 0.35);
+
+  // 4. Scroll-Lit Manifesto Words
+  const words = document.querySelectorAll("#manifestoText span");
+  ScrollTrigger.create({
+    trigger: "#vision",
+    start: "top 75%",
+    end: "bottom 45%",
+    scrub: true,
+    onUpdate: self => {
+      const litCount = Math.floor(self.progress * words.length);
+      words.forEach((word, i) => {
+        if (i <= litCount) word.classList.add("lit");
+        else word.classList.remove("lit");
+      });
+    }
+  });
+
+  // 5. Horizontal Pinned Showcase Scroll
+  const track = document.getElementById("horizontalTrack");
+  gsap.to(track, {
+    x: () => -(track.scrollWidth - window.innerWidth + 60),
+    ease: "none",
+    scrollTrigger: {
+      trigger: "#showcase",
+      start: "top top",
+      end: () => "+=" + (track.scrollWidth - window.innerWidth),
+      pin: true,
+      scrub: 1,
+      invalidateOnRefresh: true
+    }
+  });
+
+  // 6. Interactive Hover Stage Switcher
+  const stageData = [
     {
-      id: 101,
-      title: "Tower Residential & Access Directory",
-      cat: "Corporate & Real Estate",
-      img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80",
-      desc: "Multi-user cloud web application managing 272 apartments across 27 floors with real-time search and role-based permissions.",
-      live: "#contact",
-      admin: ""
+      img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85",
+      sub: "Bespoke Brand Flagships",
+      desc: "Ultra-fast, cinematic websites built to position your brand at the pinnacle of the UAE market."
     },
     {
-      id: 102,
-      title: "Direct Ordering & Kitchen POS Engine",
-      cat: "POS & Ordering",
-      img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
-      desc: "Zero-commission online ordering platform with live order tracking, weekly auto-timings, anti-prank customer blocks, and thermal receipt printing.",
-      live: "https://shabanashfaq7-cyber.github.io/",
-      admin: "https://shabanashfaq7-cyber.github.io/?admin=1"
+      img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85",
+      sub: "Cloud Portals & Directories",
+      desc: "Multi-user web applications with real-time databases, search engines, and role-based permissions."
     },
     {
-      id: 103,
-      title: "Interactive Event & Web Experience App",
-      cat: "Custom Web App",
-      img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
-      desc: "Custom-engineered interactive web application with dynamic animations, responsive mobile UI, and instant cloud deployment.",
-      live: "#contact",
-      admin: ""
+      img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=85",
+      sub: "Zero-Commission Ordering & POS",
+      desc: "Complete online storefronts and restaurant POS engines with thermal receipts and automated schedules."
+    },
+    {
+      img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85",
+      sub: "Architectural & Booking Platforms",
+      desc: "Interactive property showcases and seamless reservation systems tailored for Dubai real estate and hospitality."
     }
   ];
-
-  function loadProjects() {
-    const raw = localStorage.getItem(STORE_KEY);
-    if (raw) return JSON.parse(raw);
-    localStorage.setItem(STORE_KEY, JSON.stringify(initialProjects));
-    return initialProjects;
+  function changeStage(idx, el) {
+    document.querySelectorAll(".stage-item").forEach(i => i.classList.remove("active"));
+    el.classList.add("active");
+    const img = document.getElementById("stageImg");
+    img.style.opacity = 0.3;
+    setTimeout(() => {
+      img.src = stageData[idx].img;
+      document.getElementById("stageSub").innerText = stageData[idx].sub;
+      document.getElementById("stageDesc").innerText = stageData[idx].desc;
+      img.style.opacity = 1;
+    }, 180);
   }
 
-  function renderPortfolio() {
-    const all = loadProjects();
-    const filtered = activeFilter === 'All' ? all : all.filter(p => p.cat === activeFilter);
-    document.getElementById('portfolioGrid').innerHTML = filtered.map(p => `
-      <div class="proj-card">
-        <img class="proj-thumb" src="${p.img}" alt="${p.title}">
-        <div class="proj-body">
-          <div>
-            <div class="proj-cat">${p.cat}</div>
-            <h3>${p.title}</h3>
-            <p>${p.desc}</p>
-          </div>
-          <div class="proj-btns">
-            <a href="${p.live}" target="${p.live.startsWith('http') ? '_blank' : '_self'}" class="btn-glow">Launch Live Demo</a>
-            ${p.admin ? `<a href="${p.admin}" target="_blank" class="btn-glass">Admin Panel</a>` : ''}
-          </div>
-        </div>
-      </div>
-    `).join('');
-
-    if (document.getElementById('ownerConsole').style.display === 'block') {
-      document.getElementById('manageList').innerHTML = all.map(p => `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px; background:#040711; border:1px solid var(--border); border-radius:10px; margin-bottom:8px; font-size:13px;">
-          <span><strong>${p.title}</strong> — <span style="color:var(--primary);">${p.cat}</span></span>
-          <button class="btn-glass" style="padding:5px 12px; color:#f87171; border-color:#7f1d1d;" onclick="removeProject(${p.id})">Remove</button>
-        </div>
-      `).join('');
-    }
-  }
-
-  function filterWork(cat, btn) {
-    activeFilter = cat;
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderPortfolio();
-  }
-
-  // Direct Email Submission to shabanashfaq7@gmail.com
-  async function submitEmailInquiry(e) {
+  // 7. Direct Email Submission to shabanashfaq7@gmail.com
+  async function handleLuxSubmit(e) {
     e.preventDefault();
-    const btn = document.getElementById('submitBtn');
-    const status = document.getElementById('formStatus');
+    const btn = document.getElementById("lBtn");
+    const status = document.getElementById("lStatus");
     btn.disabled = true;
-    btn.innerText = "Sending Inquiry...";
+    btn.innerText = "Transmitting Inquiry...";
 
     const payload = {
-      name: document.getElementById('cName').value,
-      email: document.getElementById('cEmail').value,
-      phone: document.getElementById('cPhone').value,
-      project_type: document.getElementById('cType').value,
-      message: document.getElementById('cMsg').value,
-      _subject: "New Website/Project Inquiry — MS Prime Technologies"
+      Name: document.getElementById("lName").value,
+      Email: document.getElementById("lEmail").value,
+      Phone: document.getElementById("lPhone").value,
+      Project_Scope: document.getElementById("lScope").value,
+      Brief: document.getElementById("lNote").value,
+      _subject: "Luxury Website Inquiry — MS Prime Technologies",
+      _captcha: "false",
+      _template: "table"
     };
 
     try {
@@ -500,51 +576,21 @@
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(payload)
       });
-      if (res.ok) {
+      const data = await res.json();
+      if (res.ok && data.success === "true") {
         status.style.display = "block";
-        status.innerText = "✔ Inquiry sent directly to shabanashfaq7@gmail.com! We will contact you shortly.";
-        document.getElementById('emailInquiryForm').reset();
+        status.innerText = "✔ Your inquiry has been transmitted directly to shabanashfaq7@gmail.com. Our team will reach out shortly.";
+        document.getElementById("luxInquiryForm").reset();
       } else {
-        window.location.href = `mailto:shabanashfaq7@gmail.com?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent("Name: " + payload.name + "\nPhone: " + payload.phone + "\nType: " + payload.project_type + "\n\n" + payload.message)}`;
+        window.location.href = `mailto:shabanashfaq7@gmail.com?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent("Name: " + payload.Name + "\nPhone: " + payload.Phone + "\nScope: " + payload.Project_Scope + "\n\n" + payload.Brief)}`;
       }
     } catch (err) {
-      window.location.href = `mailto:shabanashfaq7@gmail.com?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent("Name: " + payload.name + "\nPhone: " + payload.phone + "\nType: " + payload.project_type + "\n\n" + payload.message)}`;
+      window.location.href = `mailto:shabanashfaq7@gmail.com?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent("Name: " + payload.Name + "\nPhone: " + payload.Phone + "\nScope: " + payload.Project_Scope + "\n\n" + payload.Brief)}`;
     } finally {
       btn.disabled = false;
-      btn.innerText = "Send Project Inquiry via Email →";
+      btn.innerText = "Transmit Project Inquiry →";
     }
   }
-
-  // Clean Owner Console via URL (?admin=1)
-  if (new URLSearchParams(window.location.search).get('admin') === '1') {
-    const pass = prompt("Enter Owner Key:");
-    if (pass === "msprime2026") {
-      document.getElementById('ownerConsole').style.display = 'block';
-    }
-  }
-
-  function publishProject() {
-    const title = document.getElementById('pTitle').value.trim();
-    const cat = document.getElementById('pCat').value;
-    const live = document.getElementById('pLive').value.trim() || "#contact";
-    const admin = document.getElementById('pAdmin').value.trim();
-    const img = document.getElementById('pImg').value.trim() || "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80";
-    const desc = document.getElementById('pDesc').value.trim();
-    if (!title) return alert("Enter project title.");
-    const list = loadProjects();
-    list.unshift({ id: Date.now(), title, cat, live, admin, img, desc });
-    localStorage.setItem(STORE_KEY, JSON.stringify(list));
-    ['pTitle','pLive','pAdmin','pImg','pDesc'].forEach(id => document.getElementById(id).value = '');
-    renderPortfolio();
-  }
-
-  function removeProject(id) {
-    const list = loadProjects().filter(p => p.id !== id);
-    localStorage.setItem(STORE_KEY, JSON.stringify(list));
-    renderPortfolio();
-  }
-
-  renderPortfolio();
 </script>
 </body>
 </html>
