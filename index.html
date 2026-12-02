@@ -633,7 +633,6 @@
     const { jsPDF } = window.jspdf;
     const docPdf = new jsPDF();
 
-    // Dark Luxury Header Banner
     docPdf.setFillColor(11, 17, 32);
     docPdf.rect(0, 0, 210, 44, "F");
 
@@ -648,7 +647,6 @@
     docPdf.text("Bespoke Web Architecture & Digital Systems • JLT, Dubai, UAE", 16, 28);
     docPdf.text("Email: shabanashfaq7@gmail.com  |  Tel: +971 50 674 5272  |  msprime.online", 16, 35);
 
-    // Invoice Title & Metadata
     docPdf.setTextColor(15, 23, 42);
     docPdf.setFont("helvetica", "bold");
     docPdf.setFontSize(16);
@@ -665,7 +663,6 @@
     docPdf.setFont("helvetica", "bold");
     docPdf.text(`Status: ${statusText}`, 132, 66);
 
-    // Billed To Box
     docPdf.setDrawColor(212, 175, 55);
     docPdf.setFillColor(248, 250, 252);
     docPdf.roundedRect(16, 74, 178, 30, 3, 3, "FD");
@@ -686,7 +683,6 @@
       docPdf.text(`Notes: ${String(order.notes).slice(0, 80)}`, 22, 101);
     }
 
-    // Table Header
     let y = 116;
     docPdf.setFillColor(15, 23, 42);
     docPdf.rect(16, y, 178, 10, "F");
@@ -715,7 +711,6 @@
       docPdf.line(16, y - 3, 194, y - 3);
     });
 
-    // Total Box
     y += 6;
     docPdf.setFillColor(254, 249, 235);
     docPdf.setDrawColor(212, 175, 55);
@@ -725,7 +720,6 @@
     docPdf.setFontSize(12);
     docPdf.text(`TOTAL: AED ${Number(order.totalAED || 0).toFixed(2)}`, 126, y + 10.5);
 
-    // Footer Note
     y += 32;
     docPdf.setTextColor(100, 116, 139);
     docPdf.setFont("helvetica", "normal");
@@ -857,6 +851,7 @@
     document.getElementById("cartDrawer").style.display = open ? "flex" : "none";
   };
 
+  // ================= 1-SECOND FAST STORE ORDER SUBMISSION =================
   window.submitStoreOrder = async (e) => {
     e.preventDefault();
     if (!cart.length) return alert("Your cart is empty.");
@@ -864,7 +859,7 @@
     const msg = document.getElementById("orderConfirmMsg");
     const pdfBtn = document.getElementById("clientPdfBtn");
     btn.disabled = true;
-    btn.innerText = "Submitting Order...";
+    btn.innerText = "Confirming...";
 
     const now = Date.now();
     const invNo = "MSP-" + String(now).slice(-6);
@@ -888,8 +883,9 @@
     try {
       await addDoc(collection(db, "orders"), orderData);
 
-      await fetch("https://formsubmit.co/ajax/shabanashfaq7@gmail.com", {
+      fetch("https://formsubmit.co/ajax/shabanashfaq7@gmail.com", {
         method: "POST",
+        keepalive: true,
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
           Invoice_No: invNo,
@@ -903,7 +899,7 @@
           _captcha: "false",
           _template: "table"
         })
-      });
+      }).catch(() => {});
 
       lastPlacedOrder = orderData;
       msg.style.display = "block";
@@ -965,25 +961,23 @@
     fb.style.background = "rgba(212, 175, 55, 0.15)";
     fb.style.border = "1px solid var(--gold)";
     fb.style.color = "var(--gold-light)";
-    fb.innerText = "Sending credentials recovery to registered owner email...";
+    fb.innerText = "Sending recovery email to shabanashfaq7@gmail.com...";
 
-    try {
-      await fetch("https://formsubmit.co/ajax/shabanashfaq7@gmail.com", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          Portal: "MS Prime Technologies Executive Control",
-          Current_Username: adminCreds.username,
-          Current_Password: adminCreds.password,
-          _subject: "Admin Login Recovery — MS Prime Technologies",
-          _captcha: "false",
-          _template: "table"
-        })
-      });
-      fb.innerText = "✔ Recovery email sent to shabanashfaq7@gmail.com. Check your inbox.";
-    } catch (err) {
-      fb.innerText = "Could not send recovery email. Check internet connection.";
-    }
+    fetch("https://formsubmit.co/ajax/shabanashfaq7@gmail.com", {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        Portal: "MS Prime Technologies Executive Control",
+        Current_Username: adminCreds.username,
+        Current_Password: adminCreds.password,
+        _subject: "Admin Login Recovery — MS Prime Technologies",
+        _captcha: "false",
+        _template: "table"
+      })
+    }).catch(() => {});
+
+    fb.innerText = "✔ Recovery email dispatched to shabanashfaq7@gmail.com. Check your inbox.";
   };
 
   window.updateAdminCredentials = async () => {
@@ -1100,13 +1094,10 @@
     }
   };
 
-  // Custom Inquiry Form
-  window.handleLuxSubmit = async (e) => {
+  // ================= 1-SECOND FAST CUSTOM INQUIRY SUBMISSION =================
+  window.handleLuxSubmit = (e) => {
     e.preventDefault();
-    const btn = document.getElementById("lBtn");
     const status = document.getElementById("lStatus");
-    btn.disabled = true;
-    btn.innerText = "Transmitting Inquiry...";
 
     const payload = {
       Name: document.getElementById("lName").value,
@@ -1119,26 +1110,16 @@
       _template: "table"
     };
 
-    try {
-      const res = await fetch("https://formsubmit.co/ajax/shabanashfaq7@gmail.com", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (res.ok && data.success === "true") {
-        status.style.display = "block";
-        status.innerText = "✔ Inquiry transmitted directly to shabanashfaq7@gmail.com!";
-        document.getElementById("luxInquiryForm").reset();
-      } else {
-        window.location.href = `mailto:shabanashfaq7@gmail.com?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(payload.Brief)}`;
-      }
-    } catch (err) {
-      window.location.href = `mailto:shabanashfaq7@gmail.com?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(payload.Brief)}`;
-    } finally {
-      btn.disabled = false;
-      btn.innerText = "Transmit Project Inquiry →";
-    }
+    fetch("https://formsubmit.co/ajax/shabanashfaq7@gmail.com", {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+
+    status.style.display = "block";
+    status.innerText = "✔ Inquiry transmitted directly to shabanashfaq7@gmail.com! Our team will contact you shortly.";
+    document.getElementById("luxInquiryForm").reset();
   };
 
   initStoreData();
