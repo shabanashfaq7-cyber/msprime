@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Shaban | Custom Websites, POS Systems & Digital Solutions Dubai</title>
+<style>
+  :root {
+    --bg: #090d16;
+    --card: #121826;
+    --card-hover: #182032;
+    --primary: #10b981;
+    --accent: #3b82f6;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #1e293b;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  /* Navbar */
+  nav {
+    position: sticky; top: 0; z-index: 50; background: rgba(9, 13, 22, 0.9);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 14px 20px;
+  }
+  .nav-inner { max-width: 1050px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-size: 19px; font-weight: 800; color: #fff; cursor: pointer; user-select: none; }
+  .logo span { color: var(--primary); }
+  .nav-links { display: flex; gap: 18px; align-items: center; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; transition: 0.2s; }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta {
+    background: var(--primary); color: #000 !important; padding: 8px 15px; border-radius: 8px; font-weight: 700 !important;
+  }
+
+  /* Hero Section */
+  .hero {
+    max-width: 1050px; margin: 0 auto; padding: 64px 20px 48px; text-align: center;
+  }
+  .badge {
+    display: inline-block; background: rgba(16, 185, 129, 0.15); border: 1px solid var(--primary);
+    color: #34d399; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 16px;
+  }
+  .hero h1 { font-size: clamp(28px, 5vw, 46px); font-weight: 800; line-height: 1.2; margin-bottom: 16px; }
+  .hero h1 span { color: var(--primary); }
+  .hero p { max-width: 650px; margin: 0 auto 28px; color: var(--muted); font-size: 15px; }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-main {
+    background: var(--primary); color: #000; padding: 13px 24px; border-radius: 10px;
+    font-weight: 800; text-decoration: none; font-size: 14px; border: none; cursor: pointer;
+  }
+  .btn-sec {
+    background: var(--card); color: #fff; border: 1px solid var(--border); padding: 13px 24px;
+    border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 14px; cursor: pointer;
+  }
+
+  /* Section Wrapper */
+  section { max-width: 1050px; margin: 0 auto; padding: 44px 20px; }
+  .sec-title { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+  .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 26px; }
+
+  /* Projects Grid */
+  .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s;
+  }
+  .card:hover { border-color: #334155; transform: translateY(-2px); }
+  .card img { width: 100%; height: 180px; object-fit: cover; background: #0f172a; }
+  .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .card-tag { font-size: 11px; color: var(--primary); font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
+  .card h3 { font-size: 17px; margin-bottom: 8px; }
+  .card p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  .card-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .link-btn {
+    flex: 1; text-align: center; padding: 9px 12px; border-radius: 8px; font-size: 12px;
+    font-weight: 700; text-decoration: none; background: var(--accent); color: #fff;
+  }
+  .link-btn.outline { background: transparent; border: 1px solid #334155; color: #e2e8f0; }
+
+  /* Demo Video Box */
+  .video-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px; text-align: center;
+  }
+  .video-box video, .video-box iframe {
+    width: 100%; max-width: 760px; border-radius: 12px; margin-top: 12px; background: #000;
+  }
+
+  /* Pricing Cards */
+  .price-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .price-card.featured { border: 2px solid var(--primary); position: relative; }
+  .price-val { font-size: 30px; font-weight: 800; color: var(--primary); margin: 10px 0; }
+  .price-list { list-style: none; margin: 14px 0 20px; font-size: 13px; color: #cbd5e1; }
+  .price-list li { margin-bottom: 8px; }
+
+  /* Contact Box */
+  .contact-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 26px; max-width: 620px; margin: 0 auto;
+  }
+  .form-input {
+    width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: #090d16; color: #fff; font-size: 14px; margin-bottom: 12px; outline: none;
+  }
+
+  /* ================= ADMIN OWNER CONTROL PANEL ================= */
+  #ownerAdminPanel {
+    display: none; max-width: 1050px; margin: 20px auto; padding: 20px;
+    background: #111827; border: 2px solid var(--accent); border-radius: 16px;
+  }
+  .admin-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+  .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .btn-sm { padding: 8px 12px; border-radius: 8px; border: none; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-primary { background: var(--primary); color: #000; }
+
+  .modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    z-index: 100; align-items: center; justify-content: center; padding: 16px;
+  }
+  .box-modal { background: var(--card); width: 100%; max-width: 380px; border-radius: 16px; padding: 22px; border: 1px solid var(--border); }
+
+  footer { text-align: center; padding: 28px 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; margin-top: 40px; }
+  @media (max-width: 640px) { .nav-links a:not(.nav-cta) { display: none; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="secretAdminTap()" id="brandLogoText">Shaban<span>Digital</span></div>
+    <div class="nav-links">
+      <a href="#projects">Live Projects</a>
+      <a href="#demo-video">Video Walkthrough</a>
+      <a href="#pricing">Packages</a>
+      <a href="#contact" class="nav-cta">Start Your Project</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= BUILT-IN OWNER ADMIN PANEL (EDIT ANYTHING LIVE) ================= -->
+<div id="ownerAdminPanel">
+  <div class="admin-bar">
+    <div>
+      <h2 style="font-size:18px; color:#60a5fa;">🛠️ Website Owner Control Panel</h2>
+      <small style="color:var(--muted);">Add new projects, update your WhatsApp number, or attach your demo video.</small>
+    </div>
+    <button class="btn-sm btn-danger" onclick="logoutOwner()">Logout</button>
+  </div>
+
+  <!-- Profile & Contact Settings -->
+  <div style="background:#1f2937; padding:14px; border-radius:12px; margin-bottom:14px;">
+    <strong style="font-size:13px; color:#34d399;">1. Brand, WhatsApp & Demo Video Settings</strong>
+    <div class="admin-grid" style="margin-top:10px;">
+      <input type="text" class="form-input" id="cfgBrand" style="margin:0;" placeholder="Brand Name (e.g. Shaban Digital)">
+      <input type="text" class="form-input" id="cfgWhatsapp" style="margin:0;" placeholder="WhatsApp Number (e.g. 971568638757)">
+      <input type="text" class="form-input" id="cfgVideoUrl" style="margin:0;" placeholder="Demo Video URL (.mp4 or YouTube embed)">
+    </div>
+    <button class="btn-sm btn-primary" style="margin-top:10px;" onclick="saveSiteSettings()">💾 Save Settings</button>
+  </div>
+
+  <!-- Add New Portfolio Project -->
+  <div style="background:#1f2937; padding:14px; border-radius:12px; margin-bottom:14px;">
+    <strong style="font-size:13px; color:#34d399;">2. Add New Project / Client Demo to Website</strong>
+    <div class="admin-grid" style="margin-top:10px;">
+      <input type="text" class="form-input" id="projTitle" style="margin:0;" placeholder="Project Name">
+      <input type="text" class="form-input" id="projTag" style="margin:0;" placeholder="Category (e.g. Restaurant POS)">
+      <input type="text" class="form-input" id="projLiveUrl" style="margin:0;" placeholder="Live Demo URL">
+      <input type="text" class="form-input" id="projAdminUrl" style="margin:0;" placeholder="Admin Demo URL (optional)">
+      <input type="text" class="form-input" id="projImgUrl" style="margin:0;" placeholder="Screenshot Image URL">
+      <input type="text" class="form-input" id="projDesc" style="margin:0;" placeholder="Short Description">
+    </div>
+    <button class="btn-sm btn-primary" style="margin-top:10px;" onclick="addNewProject()">➕ Publish Project</button>
+  </div>
+
+  <div id="adminProjectsList"></div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="badge">📍 Dubai, UAE • Custom Web & POS Solutions</span>
+  <h1>High-Speed Websites & <span>0% Commission</span> Ordering Systems</h1>
+  <p id="heroSubtitle">I build custom online ordering platforms, Kitchen POS dashboards, and business websites for UAE restaurants, cafes, and service brands—delivered in 48 hours.</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-main">🚀 Explore Live Demos</a>
+    <a href="#contact" class="btn-sec">💬 Get a Free Quote</a>
+  </div>
+</div>
+
+<!-- LIVE PROJECTS SHOWCASE -->
+<section id="projects">
+  <h2 class="sec-title">Live Interactive Systems</h2>
+  <p class="sec-sub">Test my working web applications directly on your phone or laptop.</p>
+  <div class="grid-cards" id="projectsGrid"></div>
+</section>
+
+<!-- DEMO VIDEO SECTION -->
+<section id="demo-video" style="display:none;">
+  <h2 class="sec-title">60-Second System Walkthrough</h2>
+  <p class="sec-sub">See how the customer ordering flow and kitchen admin POS work together.</p>
+  <div class="video-box" id="videoContainer"></div>
+</section>
+
+<!-- PRICING PACKAGES -->
+<section id="pricing">
+  <h2 class="sec-title">Transparent Packages (UAE)</h2>
+  <p class="sec-sub">One-time setup fee. No monthly commission on your orders.</p>
+  <div class="grid-cards">
+    <div class="price-card">
+      <div>
+        <span class="card-tag">Starter</span>
+        <h3>Digital Menu & Website</h3>
+        <div class="price-val">AED 499</div>
+        <ul class="price-list">
+          <li>✔ Mobile-Friendly Custom Website</li>
+          <li>✔ Category Filter & Live Search</li>
+          <li>✔ Direct WhatsApp Ordering</li>
+          <li>✔ Free SSL Security & Hosting Setup</li>
+        </ul>
+      </div>
+      <a href="#contact" class="link-btn outline">Select Starter</a>
+    </div>
+
+    <div class="price-card featured">
+      <div>
+        <span class="card-tag">Most Popular</span>
+        <h3>Full Ordering + Kitchen POS</h3>
+        <div class="price-val">AED 999</div>
+        <ul class="price-list">
+          <li>✔ Everything in Starter Package</li>
+          <li>✔ Owner POS (Edit Prices, Photos & Stock)</li>
+          <li>✔ Automatic Weekly Open/Close Timings</li>
+          <li>✔ Blocked Number Anti-Prank Alerts</li>
+          <li>✔ 1-Click Thermal Receipt Printing</li>
+        </ul>
+      </div>
+      <a href="#contact" class="link-btn">Select Full POS</a>
+    </div>
+
+    <div class="price-card">
+      <div>
+        <span class="card-tag">Custom App</span>
+        <h3>Multi-User Business Portal</h3>
+        <div class="price-val">AED 1,499+</div>
+        <ul class="price-list">
+          <li>✔ Real-Time Cloud Database (Firebase)</li>
+          <li>✔ Staff & Manager Role Permissions</li>
+          <li>✔ Custom Domain (.com / .ae) Integration</li>
+          <li>✔ Priority 30-Day Support</li>
+        </ul>
+      </div>
+      <a href="#contact" class="link-btn outline">Request Custom Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECT WHATSAPP CONTACT FORM -->
+<section id="contact">
+  <div class="contact-box">
+    <h2 class="sec-title" style="text-align:center;">Start Your Project Today</h2>
+    <p class="sec-sub" style="text-align:center;">Send your details and I will message you on WhatsApp within 15 minutes.</p>
+    <input type="text" class="form-input" id="leadName" placeholder="Your Name">
+    <input type="text" class="form-input" id="leadBusiness" placeholder="Restaurant or Business Name">
+    <select class="form-input" id="leadService">
+      <option value="Full Ordering + Kitchen POS (AED 999)">Full Ordering + Kitchen POS (AED 999)</option>
+      <option value="Digital Menu & Website (AED 499)">Digital Menu & Website (AED 499)</option>
+      <option value="Custom Web Application">Custom Web Application</option>
+    </select>
+    <textarea class="form-input" id="leadMsg" rows="3" placeholder="Any specific requirements?"></textarea>
+    <button class="btn-main" style="width:100%;" onclick="sendWhatsAppLead()">📲 Send Inquiry via WhatsApp</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <strong id="footerBrand">Shaban Digital</strong> • Built & Managed in Dubai, UAE</p>
+</footer>
+
+<!-- Admin Login Modal -->
+<div class="modal" id="ownerLoginModal">
+  <div class="box-modal">
+    <h3 style="margin-bottom:8px;">🔒 Website Owner Login</h3>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Default: <strong>admin</strong> / <strong>admin123</strong></p>
+    <input type="text" class="form-input" id="ownUser" placeholder="Username">
+    <input type="password" class="form-input" id="ownPass" placeholder="Password">
+    <button class="btn-main" style="width:100%; margin-bottom:8px;" onclick="loginOwner()">Unlock Editor</button>
+    <button class="btn-sec" style="width:100%;" onclick="document.getElementById('ownerLoginModal').style.display='none'">Cancel</button>
+  </div>
+</div>
+
+<script>
+  const SITE_CFG_KEY = 'shaban_agency_cfg_v1';
+  const SITE_PROJ_KEY = 'shaban_agency_projects_v1';
+  let tapCounter = 0;
+  let ownerLoggedIn = false;
+
+  const defaultConfig = {
+    brand: "Shaban Digital",
+    whatsapp: "971568638757",
+    videoUrl: ""
+  };
+
+  const defaultProjects = [
+    {
+      id: 1,
+      title: "JLT Artisan Grill — Direct Ordering & POS",
+      tag: "Restaurant POS System",
+      img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80",
+      desc: "0% commission direct food ordering web app with live order tracker, weekly auto-timings, blocked customer alerts, and thermal receipt printing.",
+      liveUrl: "https://shabanashfaq7-cyber.github.io/",
+      adminUrl: "https://shabanashfaq7-cyber.github.io/?admin=1"
+    },
+    {
+      id: 2,
+      title: "Tower Residential Directory & Access App",
+      tag: "Cloud Web Application",
+      img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80",
+      desc: "Multi-user Firebase directory managing 272 apartments across 27 floors with instant search and role-based security permissions.",
+      liveUrl: "#contact",
+      adminUrl: ""
+    }
+  ];
+
+  function getConfig() {
+    const s = localStorage.getItem(SITE_CFG_KEY);
+    return s ? JSON.parse(s) : defaultConfig;
+  }
+
+  function getProjects() {
+    const s = localStorage.getItem(SITE_PROJ_KEY);
+    if (s) return JSON.parse(s);
+    localStorage.setItem(SITE_PROJ_KEY, JSON.stringify(defaultProjects));
+    return defaultProjects;
+  }
+
+  function renderSite() {
+    const cfg = getConfig();
+    document.getElementById('brandLogoText').innerHTML = `${cfg.brand}<span>.</span>`;
+    document.getElementById('footerBrand').innerText = cfg.brand;
+
+    const vidSec = document.getElementById('demo-video');
+    const vidBox = document.getElementById('videoContainer');
+    if (cfg.videoUrl && cfg.videoUrl.trim() !== "") {
+      vidSec.style.display = 'block';
+      if (cfg.videoUrl.includes('youtube.com') || cfg.videoUrl.includes('youtu.be')) {
+        vidBox.innerHTML = `<iframe height="400" src="${cfg.videoUrl}" frameborder="0" allowfullscreen></iframe>`;
+      } else {
+        vidBox.innerHTML = `<video controls src="${cfg.videoUrl}"></video>`;
+      }
+    } else {
+      vidSec.style.display = 'none';
+    }
+
+    const projects = getProjects();
+    document.getElementById('projectsGrid').innerHTML = projects.map(p => `
+      <div class="card">
+        <img src="${p.img}" alt="${p.title}">
+        <div class="card-body">
+          <div>
+            <div class="card-tag">${p.tag}</div>
+            <h3>${p.title}</h3>
+            <p>${p.desc}</p>
+          </div>
+          <div class="card-links">
+            <a href="${p.liveUrl}" target="_blank" class="link-btn">🌐 Live Customer Demo</a>
+            ${p.adminUrl ? `<a href="${p.adminUrl}" target="_blank" class="link-btn outline">🖥️ Admin POS</a>` : ''}
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    if (ownerLoggedIn) {
+      document.getElementById('cfgBrand').value = cfg.brand;
+      document.getElementById('cfgWhatsapp').value = cfg.whatsapp;
+      document.getElementById('cfgVideoUrl').value = cfg.videoUrl;
+      document.getElementById('adminProjectsList').innerHTML = projects.map(p => `
+        <div style="display:flex; justify-content:space-between; align-items:center; background:#1f2937; padding:10px; border-radius:8px; margin-bottom:6px; font-size:13px;">
+          <span><strong>${p.title}</strong> (${p.tag})</span>
+          <button class="btn-sm btn-danger" onclick="deleteProject(${p.id})">Delete</button>
+        </div>
+      `).join('');
+    }
+  }
+
+  function sendWhatsAppLead() {
+    const cfg = getConfig();
+    const name = document.getElementById('leadName').value.trim();
+    const biz = document.getElementById('leadBusiness').value.trim();
+    const srv = document.getElementById('leadService').value;
+    const msg = document.getElementById('leadMsg').value.trim();
+    if (!name || !biz) return alert("Please enter your Name and Business Name.");
+    const text = `Hi ${cfg.brand}! I'm ${name} from ${biz}.%0AInterested in: ${srv}%0ADetails: ${msg || 'Please share demo & timeline.'}`;
+    window.open(`https://wa.me/${cfg.whatsapp}?text=${text}`, '_blank');
+  }
+
+  // Owner Admin Controls
+  if (new URLSearchParams(window.location.search).get('admin') === '1') {
+    document.getElementById('ownerLoginModal').style.display = 'flex';
+  }
+  function secretAdminTap() {
+    tapCounter++;
+    if (tapCounter >= 5) {
+      tapCounter = 0;
+      if (!ownerLoggedIn) document.getElementById('ownerLoginModal').style.display = 'flex';
+    }
+    setTimeout(() => { tapCounter = 0; }, 2500);
+  }
+  function loginOwner() {
+    if (document.getElementById('ownUser').value === 'admin' && document.getElementById('ownPass').value === 'admin123') {
+      ownerLoggedIn = true;
+      document.getElementById('ownerLoginModal').style.display = 'none';
+      document.getElementById('ownerAdminPanel').style.display = 'block';
+      renderSite();
+    } else {
+      alert("Invalid credentials!");
+    }
+  }
+  function logoutOwner() {
+    ownerLoggedIn = false;
+    document.getElementById('ownerAdminPanel').style.display = 'none';
+  }
+  function saveSiteSettings() {
+    const cfg = {
+      brand: document.getElementById('cfgBrand').value.trim() || "Shaban Digital",
+      whatsapp: document.getElementById('cfgWhatsapp').value.replace(/\D/g, '') || "971568638757",
+      videoUrl: document.getElementById('cfgVideoUrl').value.trim()
+    };
+    localStorage.setItem(SITE_CFG_KEY, JSON.stringify(cfg));
+    renderSite();
+    alert("Settings Saved!");
+  }
+  function addNewProject() {
+    const title = document.getElementById('projTitle').value.trim();
+    const tag = document.getElementById('projTag').value.trim() || "Web App";
+    const liveUrl = document.getElementById('projLiveUrl').value.trim() || "#";
+    const adminUrl = document.getElementById('projAdminUrl').value.trim();
+    const img = document.getElementById('projImgUrl').value.trim() || "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80";
+    const desc = document.getElementById('projDesc').value.trim();
+    if (!title) return alert("Enter Project Title!");
+    const list = getProjects();
+    list.unshift({ id: Date.now(), title, tag, liveUrl, adminUrl, img, desc });
+    localStorage.setItem(SITE_PROJ_KEY, JSON.stringify(list));
+    ['projTitle','projTag','projLiveUrl','projAdminUrl','projImgUrl','projDesc'].forEach(id => document.getElementById(id).value = '');
+    renderSite();
+  }
+  function deleteProject(id) {
+    const list = getProjects().filter(p => p.id !== id);
+    localStorage.setItem(SITE_PROJ_KEY, JSON.stringify(list));
+    renderSite();
+  }
+
+  renderSite();
+</script>
+</body>
+</html>
