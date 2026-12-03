@@ -4,546 +4,278 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MS Prime Chronicles — Global Historical Archive (1000 AD – 2026)</title>
-  <meta name="description" content="An objective, neutral historical archive documenting major wars, unsolved mysteries, dark history, and human chronicles from 1000 AD to the modern era." />
+  <meta name="description" content="Cinematic, unbiased global historical chronicles from 1000 AD to 2026. Wars, unsolved mysteries, dark history, and human stories." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #09090c;
-      --bg-card: #121218;
+      --bg-main: #07070a;
+      --bg-card: #111118;
       --bg-elevated: #181822;
       --gold: #d4af37;
+      --gold-bright: #f5d061;
       --gold-soft: rgba(212, 175, 55, 0.14);
-      --gold-border: rgba(212, 175, 55, 0.28);
-      --text-primary: #f2f2f5;
-      --text-secondary: #a1a1b0;
-      --text-muted: #6e6e80;
-      --danger: #d9534f;
-      --success: #2ea043;
-      --warning: #e0a800;
+      --gold-border: rgba(212, 175, 55, 0.3);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a4a4b5;
+      --text-muted: #6e6e82;
       --border: rgba(255, 255, 255, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg-main);
+      background: var(--bg-main);
       color: var(--text-primary);
       font-family: 'Inter', sans-serif;
       line-height: 1.65;
       overflow-x: hidden;
     }
 
-    /* Reading Progress Bar */
+    /* Progress Bar */
     #progress-bar {
       position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
+      top: 0; left: 0; height: 3px; width: 0%;
       background: linear-gradient(90deg, #b8860b, #f5d061);
       z-index: 9999;
-      transition: width 0.1s ease;
     }
 
-    /* Header & Navbar */
+    /* Header */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(9, 9, 12, 0.92);
-      backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(7, 7, 10, 0.92);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
-    .nav-container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+    .nav-wrap {
+      max-width: 1320px; margin: 0 auto; padding: 13px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      text-decoration: none;
+    .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px;
+      border: 1.5px solid var(--gold); background: var(--gold-soft);
+      display: grid; place-items: center;
+      font-family: 'Cinzel', serif; font-weight: 800; color: var(--gold); font-size: 15px;
     }
-    .brand-emblem {
-      width: 38px;
-      height: 38px;
-      border: 1.5px solid var(--gold);
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      font-family: 'Cinzel', serif;
-      font-weight: 800;
-      color: var(--gold);
-      font-size: 14px;
-      background: var(--gold-soft);
+    .brand-name { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 800; letter-spacing: 1px; }
+    .brand-tag { font-size: 10px; color: var(--gold); letter-spacing: 1.8px; text-transform: uppercase; display: block; }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .search-wrap { position: relative; width: 230px; }
+    .search-wrap input {
+      width: 100%; background: var(--bg-elevated); border: 1px solid var(--border);
+      color: var(--text-primary); padding: 8px 12px 8px 34px; border-radius: 8px; font-size: 13px; outline: none;
     }
-    .brand-title {
-      font-family: 'Cinzel', serif;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: var(--text-primary);
+    .search-wrap input:focus { border-color: var(--gold); }
+    .search-wrap span { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--text-muted); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37, #b68d1c);
+      color: #07070a; border: none; padding: 8px 16px; border-radius: 8px;
+      font-weight: 700; font-size: 13px; cursor: pointer; transition: transform 0.15s;
     }
-    .brand-sub {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--gold);
-      display: block;
+    .btn-gold:hover { transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--bg-elevated); color: var(--text-primary);
+      border: 1px solid var(--gold-border); padding: 8px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
     }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+    /* Notification Bell */
+    .notif-btn {
+      position: relative; background: var(--bg-elevated); border: 1px solid var(--border);
+      color: var(--text-primary); width: 38px; height: 38px; border-radius: 8px;
+      display: grid; place-items: center; cursor: pointer; font-size: 16px;
     }
-    .search-box {
-      position: relative;
-      width: 260px;
+    .notif-dot {
+      position: absolute; top: 6px; right: 7px; width: 8px; height: 8px;
+      background: #ef4444; border-radius: 50%; display: none;
     }
-    .search-box input {
-      width: 100%;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      padding: 9px 14px 9px 36px;
-      border-radius: 8px;
-      font-size: 13px;
-      outline: none;
-      transition: border 0.2s;
-    }
-    .search-box input:focus { border-color: var(--gold); }
-    .search-icon {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 13px;
+    .notif-dropdown {
+      display: none; position: absolute; right: 20px; top: 64px; width: 320px;
+      background: var(--bg-card); border: 1px solid var(--gold-border);
+      border-radius: 12px; padding: 14px; z-index: 2000; box-shadow: 0 20px 40px rgba(0,0,0,0.75);
     }
 
-    .rank-badge {
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-border);
-      color: var(--gold);
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Hero Section */
-    .hero {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 36px 20px 24px;
+    /* Cinematic Netflix-Style Hero */
+    .cinematic-hero {
+      position: relative; min-height: 440px;
+      background:
+        linear-gradient(90deg, rgba(7,7,10,0.96) 0%, rgba(7,7,10,0.78) 55%, rgba(7,7,10,0.35) 100%),
+        linear-gradient(0deg, #07070a 0%, transparent 35%),
+        url('https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
       border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
     }
-    .policy-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(46, 160, 67, 0.12);
-      border: 1px solid rgba(46, 160, 67, 0.35);
-      color: #6ee787;
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      margin-bottom: 14px;
+    .hero-inner { max-width: 1320px; margin: 0 auto; padding: 48px 20px; width: 100%; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(212, 175, 55, 0.16); border: 1px solid var(--gold-border);
+      color: var(--gold-bright); padding: 5px 13px; border-radius: 20px;
+      font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px;
     }
-    .hero h1 {
+    .cinematic-hero h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(28px, 4.5vw, 46px);
-      line-height: 1.18;
-      margin-bottom: 12px;
-      color: #ffffff;
+      font-size: clamp(30px, 4.8vw, 54px);
+      line-height: 1.12; max-width: 760px; margin-bottom: 14px; color: #fff;
     }
-    .hero h1 span { color: var(--gold); }
-    .hero p {
-      max-width: 780px;
-      color: var(--text-secondary);
-      font-size: 15px;
-      margin-bottom: 22px;
+    .cinematic-hero h1 span { color: var(--gold); }
+    .cinematic-hero p {
+      max-width: 640px; color: #d0d0dc; font-size: 15.5px; margin-bottom: 24px;
     }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
 
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-top: 18px;
+    /* Continue Reading Shelf */
+    #continueShelf {
+      display: none; max-width: 1320px; margin: 24px auto 0; padding: 0 20px;
     }
-    .stat-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 12px 16px;
-      border-radius: 10px;
+    .shelf-box {
+      background: linear-gradient(135deg, #13131c, #0e0e14);
+      border: 1px solid var(--gold-border); border-radius: 12px; padding: 18px;
     }
-    .stat-box strong {
-      display: block;
-      color: var(--gold);
-      font-family: 'Cinzel', serif;
-      font-size: 18px;
+    .shelf-title { font-family: 'Cinzel', serif; color: var(--gold); font-size: 16px; margin-bottom: 12px; }
+    .history-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+    .history-pill {
+      min-width: 240px; background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 9px; padding: 12px; cursor: pointer; transition: border 0.2s;
     }
-    .stat-box span {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
+    .history-pill:hover { border-color: var(--gold); }
+    .prog-track { height: 4px; background: #262634; border-radius: 4px; margin-top: 8px; overflow: hidden; }
+    .prog-fill { height: 100%; background: var(--gold); }
 
-    /* Controls: Era Timeline & Categories */
-    .controls-wrapper {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 22px 20px 10px;
-    }
-    .section-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-    .era-bar, .cat-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      scrollbar-width: thin;
-    }
+    /* Filters */
+    .filters-sec { max-width: 1320px; margin: 0 auto; padding: 24px 20px 10px; }
+    .filter-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 8px; font-weight: 700; }
+    .pill-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; }
     .chip {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      padding: 8px 15px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-secondary);
+      padding: 8px 15px; border-radius: 8px; font-size: 13px; cursor: pointer; white-space: nowrap;
     }
-    .chip:hover { border-color: var(--gold-border); color: var(--text-primary); }
-    .chip.active {
-      background: var(--gold);
-      color: #09090c;
-      border-color: var(--gold);
-      font-weight: 700;
+    .chip.active { background: var(--gold); color: #07070a; border-color: var(--gold); font-weight: 700; }
+
+    /* Ad Slot */
+    .ad-banner {
+      max-width: 1320px; margin: 14px auto; padding: 0 20px;
+    }
+    .ad-placeholder {
+      background: repeating-linear-gradient(45deg, #0e0e14, #0e0e14 10px, #13131b 10px, #13131b 20px);
+      border: 1px dashed rgba(212, 175, 55, 0.28); border-radius: 8px;
+      padding: 12px; text-align: center; font-size: 11px; color: var(--text-muted); letter-spacing: 1px;
     }
 
-    /* AdSense Placeholder Slot */
-    .ad-slot {
-      max-width: 1280px;
-      margin: 16px auto;
-      padding: 0 20px;
+    /* Visual Story Cards Grid */
+    .grid-wrap { max-width: 1320px; margin: 0 auto; padding: 16px 20px 56px; }
+    .grid-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .grid-top h2 { font-family: 'Cinzel', serif; font-size: 21px; }
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 22px;
     }
-    .ad-box {
-      background: repeating-linear-gradient(
-        45deg,
-        #101016,
-        #101016 10px,
-        #14141c 10px,
-        #14141c 20px
-      );
-      border: 1px dashed rgba(212, 175, 55, 0.25);
-      border-radius: 8px;
-      padding: 14px;
-      text-align: center;
-      font-size: 11px;
-      color: var(--text-muted);
-      letter-spacing: 1px;
-      text-transform: uppercase;
+    .doc-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-
-    /* Archive Grid */
-    .archive-container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 16px 20px 50px;
-    }
-    .grid-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .grid-header h2 {
-      font-family: 'Cinzel', serif;
-      font-size: 20px;
-      color: var(--text-primary);
-    }
-    .count-tag {
-      font-size: 13px;
-      color: var(--gold);
-    }
-
-    .stories-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 20px;
-    }
-    .story-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.22s ease, border-color 0.22s ease;
-      cursor: pointer;
-    }
-    .story-card:hover {
-      transform: translateY(-4px);
+    .doc-card:hover {
+      transform: translateY(-5px);
       border-color: var(--gold-border);
+      box-shadow: 0 16px 34px rgba(0,0,0,0.65);
     }
-    .card-banner {
-      padding: 18px 18px 12px;
-      border-bottom: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(212,175,55,0.06) 0%, rgba(18,18,24,0) 100%);
+    .card-thumb {
+      height: 185px; position: relative; overflow: hidden; background: #161620;
     }
-    .card-meta-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
+    .card-thumb img {
+      width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;
     }
-    .era-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--gold);
-      background: var(--gold-soft);
-      padding: 3px 9px;
-      border-radius: 5px;
+    .doc-card:hover .card-thumb img { transform: scale(1.06); }
+    .thumb-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(7,7,10,0.15) 0%, rgba(17,17,24,0.95) 100%);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px;
     }
-    .cat-tag {
-      font-size: 11px;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
+    .badge-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .year-pill {
+      background: rgba(7,7,10,0.82); border: 1px solid var(--gold-border);
+      color: var(--gold-bright); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 5px;
     }
-    .story-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 20px;
-      line-height: 1.3;
-      color: #ffffff;
-      margin-bottom: 8px;
+    .lock-pill {
+      background: rgba(212, 175, 55, 0.92); color: #07070a;
+      font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 5px; text-transform: uppercase;
     }
-    .story-card p {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    .free-pill {
+      background: rgba(46, 160, 67, 0.9); color: #fff;
+      font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 5px; text-transform: uppercase;
     }
-    .card-footer {
-      padding: 12px 18px;
-      background: rgba(0,0,0,0.25);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
+    .card-content { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-cat { font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin-bottom: 5px; }
+    .card-content h3 { font-family: 'Playfair Display', serif; font-size: 20px; line-height: 1.28; margin-bottom: 8px; color: #fff; }
+    .card-content p {
+      font-size: 13.5px; color: var(--text-secondary);
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 14px;
     }
-    .verdict-pill {
-      padding: 3px 8px;
-      border-radius: 4px;
-      font-weight: 600;
-      font-size: 11px;
+    .card-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px;
     }
-    .verdict-confirmed { background: rgba(46, 160, 67, 0.15); color: #6ee787; }
-    .verdict-disputed { background: rgba(224, 168, 0, 0.16); color: #ffd43b; }
-    .read-link {
-      color: var(--gold);
-      font-weight: 600;
+    .outcome-tag { color: #9ae6b4; font-weight: 600; font-size: 11px; }
+    .outcome-disputed { color: #fbd38d; }
+
+    /* Reader View */
+    #reader-view { display: none; max-width: 900px; margin: 0 auto; padding: 26px 20px 64px; }
+    .reader-hero-img {
+      width: 100%; height: 320px; object-fit: cover; border-radius: 14px;
+      border: 1px solid var(--gold-border); margin: 16px 0 22px;
+    }
+    .dossier-grid {
+      background: var(--bg-card); border: 1px solid var(--gold-border); border-radius: 12px;
+      padding: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 22px;
+    }
+    .dossier-grid span { display: block; font-size: 11px; color: var(--text-muted); text-transform: uppercase; }
+    .dossier-grid strong { font-size: 14px; color: #fff; }
+    .story-text { font-size: 16.5px; color: #e0e0e8; line-height: 1.85; }
+    .story-text p { margin-bottom: 18px; }
+    .evidence-card {
+      background: var(--bg-elevated); border-left: 3px solid var(--gold);
+      padding: 16px 18px; border-radius: 0 10px 10px 0; margin: 22px 0;
     }
 
-    /* Full Case-File Reader View */
-    #reader-view {
-      display: none;
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 28px 20px 60px;
+    /* Mandatory Free Sign-Up / Sign-In Gate Modal (With Top & Bottom Ads) */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(4, 4, 7, 0.92);
+      backdrop-filter: blur(10px); z-index: 6000; overflow-y: auto; padding: 20px;
     }
-    .back-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--gold-border);
-      color: var(--gold);
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-bottom: 22px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .auth-container {
+      max-width: 480px; margin: 10px auto;
+      display: flex; flex-direction: column; gap: 12px;
     }
-    .reader-header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(26px, 4vw, 40px);
-      line-height: 1.22;
-      margin: 10px 0 14px;
+    .auth-card {
+      background: var(--bg-card); border: 1px solid var(--gold-border);
+      border-radius: 14px; padding: 24px; box-shadow: 0 24px 50px rgba(0,0,0,0.85);
     }
-    .fact-dossier {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-border);
-      border-radius: 12px;
-      padding: 18px;
-      margin: 20px 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--bg-elevated); padding: 5px; border-radius: 9px; margin-bottom: 16px;
     }
-    .dossier-item span {
-      display: block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text-muted);
+    .auth-tab {
+      background: transparent; border: none; color: var(--text-secondary);
+      padding: 9px; border-radius: 7px; font-weight: 700; font-size: 13px; cursor: pointer;
     }
-    .dossier-item strong {
-      font-size: 14px;
-      color: var(--text-primary);
+    .auth-tab.active { background: var(--gold); color: #07070a; }
+    .field-group { margin-bottom: 12px; }
+    .field-group label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 5px; }
+    .field-group input, .field-group select {
+      width: 100%; background: var(--bg-elevated); border: 1px solid var(--border);
+      color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; outline: none;
     }
-
-    .article-body {
-      font-size: 16.5px;
-      color: #dcdce2;
-      line-height: 1.85;
-    }
-    .article-body h3 {
-      font-family: 'Cinzel', serif;
-      color: var(--gold);
-      font-size: 20px;
-      margin: 26px 0 10px;
-    }
-    .article-body p { margin-bottom: 16px; }
-
-    .evidence-box {
-      background: var(--bg-elevated);
-      border-left: 3px solid var(--gold);
-      padding: 16px 18px;
-      border-radius: 0 10px 10px 0;
-      margin: 22px 0;
-    }
-    .evidence-box h4 {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    /* Interactive Poll */
-    .poll-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      margin: 28px 0;
-    }
-    .poll-box h4 {
-      font-family: 'Cinzel', serif;
-      font-size: 17px;
-      margin-bottom: 12px;
-      color: var(--gold);
-    }
-    .poll-option {
-      width: 100%;
-      text-align: left;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      padding: 12px 15px;
-      border-radius: 8px;
-      margin-bottom: 9px;
-      cursor: pointer;
-      font-size: 14px;
-      display: flex;
-      justify-content: space-between;
-      transition: border 0.2s;
-    }
-    .poll-option:hover { border-color: var(--gold); }
-
-    /* Legal Modal */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.82);
-      z-index: 5000;
-      place-items: center;
-      padding: 20px;
-    }
-    .modal-card {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-border);
-      max-width: 680px;
-      width: 100%;
-      max-height: 82vh;
-      overflow-y: auto;
-      border-radius: 12px;
-      padding: 24px;
-    }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-    .modal-header h3 { font-family: 'Cinzel', serif; color: var(--gold); }
-    .close-modal {
-      background: none;
-      border: none;
-      color: var(--text-secondary);
-      font-size: 22px;
-      cursor: pointer;
-    }
+    .field-group input:focus { border-color: var(--gold); }
+    .phone-row { display: grid; grid-template-columns: 125px 1fr; gap: 8px; }
+    .auth-msg { font-size: 12.5px; margin-top: 10px; color: #f87171; min-height: 18px; }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      background: #060608;
-      padding: 34px 20px;
-      text-align: center;
-      color: var(--text-secondary);
-      font-size: 13px;
-    }
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .footer-links button {
-      background: none;
-      border: none;
-      color: var(--gold);
-      cursor: pointer;
-      font-size: 13px;
-      text-decoration: underline;
+      border-top: 1px solid var(--border); background: #050507;
+      padding: 32px 20px; text-align: center; color: var(--text-secondary); font-size: 13px;
     }
   </style>
 </head>
@@ -551,146 +283,249 @@
 
   <div id="progress-bar"></div>
 
-  <!-- HEADER -->
+  <!-- NAVBAR -->
   <header>
-    <div class="nav-container">
-      <div class="brand" onclick="closeReader()">
-        <div class="brand-emblem">MS</div>
+    <div class="nav-wrap">
+      <div class="brand" onclick="showHome()">
+        <div class="brand-logo">MS</div>
         <div>
-          <span class="brand-title">MS PRIME CHRONICLES</span>
-          <span class="brand-sub">Neutral World Archive • 1000 AD – 2026</span>
+          <span class="brand-name">MS PRIME CHRONICLES</span>
+          <span class="brand-tag">World Historical Archive • 1000 AD – 2026</span>
         </div>
       </div>
 
-      <div class="nav-right">
-        <div class="search-box">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" placeholder="Search wars, mysteries, years..." oninput="filterStories()" />
+      <div class="nav-actions">
+        <div class="search-wrap">
+          <span>🔍</span>
+          <input type="text" id="searchInput" placeholder="Search wars, mysteries, years..." oninput="renderCards()" />
         </div>
-        <div class="rank-badge" id="rankBadge">📜 Reader: Novice Historian</div>
+
+        <button class="notif-btn" onclick="toggleNotifs()" title="Notifications">
+          🔔<span class="notif-dot" id="notifDot"></span>
+        </button>
+
+        <div id="authHeaderArea">
+          <button class="btn-gold" onclick="openAuthModal('signup', false)">Free Sign Up / Sign In</button>
+        </div>
       </div>
+    </div>
+
+    <!-- Notification Dropdown -->
+    <div class="notif-dropdown" id="notifDropdown">
+      <div style="font-family:'Cinzel',serif; color:var(--gold); font-size:14px; margin-bottom:8px;">Notifications</div>
+      <div id="notifList" style="font-size:13px; color:var(--text-secondary);">No new notifications.</div>
     </div>
   </header>
 
-  <!-- MAIN ARCHIVE VIEW -->
+  <!-- HOME VIEW -->
   <main id="home-view">
-    <section class="hero">
-      <div class="policy-pill">🛡️ STRICTLY NEUTRAL & FACT-VERIFIED • UAE COMPLIANT EDITORIAL POLICY</div>
-      <h1>Every Major Event From <span>1000 AD to 2026</span> — Without Bias.</h1>
-      <p>
-        An objective historical encyclopedia documenting world wars, confirmed victories, disputed conflicts, unsolved disappearances, dark history, and timeless human tragedies. No political agenda. No taking sides. Only documented historical records.
-      </p>
+    <section class="cinematic-hero">
+      <div class="hero-inner">
+        <div class="hero-badge">🛡️ Strictly Neutral & Fact-Verified • 1000 AD to 2026</div>
+        <h1>Uncover Every <span>War, Mystery & Untold Chronicle</span> of Humanity.</h1>
+        <p>
+          Explore 1,000+ years of verified battles, unsolved disappearances, dark history, and tragic romances. First story is completely free—create a free account to unlock unlimited archives and save your reading progress.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-gold" onclick="openStory('dancing-plague-1518')">▶ Read Free Featured Story</button>
+          <button class="btn-outline" onclick="openAuthModal('signup', false)">Create Free Reader Account</button>
+        </div>
+      </div>
+    </section>
 
-      <div class="stats-bar">
-        <div class="stat-box">
-          <strong>1000 – 2026</strong>
-          <span>11 Centuries Indexed</span>
-        </div>
-        <div class="stat-box">
-          <strong>5 Core Archives</strong>
-          <span>Wars • Mysteries • Horror • Romance • Eras</span>
-        </div>
-        <div class="stat-box">
-          <strong>100% Neutral</strong>
-          <span>Fact-Checked & Unbiased Reporting</span>
-        </div>
-        <div class="stat-box">
-          <strong id="readCountStat">0 Files Read</strong>
-          <span>Your Investigation Progress</span>
-        </div>
+    <!-- CONTINUE READING SHELF (Visible When Logged In) -->
+    <section id="continueShelf">
+      <div class="shelf-box">
+        <div class="shelf-title">📖 Continue Reading & Your Archive History</div>
+        <div class="history-row" id="historyRow"></div>
       </div>
     </section>
 
     <!-- FILTERS -->
-    <section class="controls-wrapper">
-      <div class="section-label">1. Filter By Historical Era (1000 AD – Present)</div>
-      <div class="era-bar" id="eraBar">
+    <section class="filters-sec">
+      <div class="filter-label">1. Select Century / Era (1000 AD – 2026)</div>
+      <div class="pill-row" id="eraRow">
         <button class="chip active" onclick="setEra('ALL', this)">All Eras (1000–2026)</button>
         <button class="chip" onclick="setEra('1000-1499', this)">1000 – 1499 (Medieval)</button>
         <button class="chip" onclick="setEra('1500-1799', this)">1500 – 1799 (Early Modern)</button>
-        <button class="chip" onclick="setEra('1800-1945', this)">1800 – 1945 (Industrial & World Wars)</button>
+        <button class="chip" onclick="setEra('1800-1945', this)">1800 – 1945 (World Wars & Empires)</button>
         <button class="chip" onclick="setEra('1946-2026', this)">1946 – 2026 (Modern Era)</button>
       </div>
 
-      <div class="section-label" style="margin-top: 10px;">2. Filter By Chronicle Category</div>
-      <div class="cat-bar" id="catBar">
-        <button class="chip active" onclick="setCategory('ALL', this)">All Categories</button>
-        <button class="chip" onclick="setCategory('Wars & Battles', this)">⚔️ Wars & Battles</button>
-        <button class="chip" onclick="setCategory('Unsolved Mysteries', this)">🕵️ Unsolved Mysteries</button>
-        <button class="chip" onclick="setCategory('Dark & Horror', this)">🕯️ Dark & Horror Events</button>
-        <button class="chip" onclick="setCategory('Great Love & Tragedies', this)">🥀 Great Love & Tragedies</button>
-        <button class="chip" onclick="setCategory('Turning Points', this)">🌍 Turning Points & Empires</button>
+      <div class="filter-label" style="margin-top:8px;">2. Select Category</div>
+      <div class="pill-row" id="catRow">
+        <button class="chip active" onclick="setCat('ALL', this)">All Chronicles</button>
+        <button class="chip" onclick="setCat('Wars & Battles', this)">⚔️ Wars & Battles</button>
+        <button class="chip" onclick="setCat('Unsolved Mysteries', this)">🕵️ Unsolved Mysteries</button>
+        <button class="chip" onclick="setCat('Dark & Horror', this)">🕯️ Dark & Horror</button>
+        <button class="chip" onclick="setCat('Great Love & Tragedies', this)">🥀 Great Love & Tragedies</button>
+        <button class="chip" onclick="setCat('Turning Points', this)">🌍 Turning Points</button>
       </div>
     </section>
 
-    <!-- TOP ADSENSE SLOT -->
-    <div class="ad-slot">
-      <div class="ad-box">Advertisement Space — Google AdSense Leaderboard (728x90 / Responsive)</div>
+    <!-- TOP AD SLOT -->
+    <div class="ad-banner">
+      <div class="ad-placeholder">ADVERTISEMENT — GOOGLE ADSENSE BANNER SLOT</div>
     </div>
 
-    <!-- STORIES GRID -->
-    <section class="archive-container">
-      <div class="grid-header">
-        <h2>Declassified Historical Case Files</h2>
-        <span class="count-tag" id="resultCount">Showing 8 Chronicles</span>
+    <!-- CARDS GRID -->
+    <section class="grid-wrap">
+      <div class="grid-top">
+        <h2>Historical Case Files</h2>
+        <span id="countLabel" style="color:var(--gold); font-size:13px;"></span>
       </div>
-      <div class="stories-grid" id="storiesGrid"></div>
+      <div class="cards-grid" id="cardsGrid"></div>
     </section>
   </main>
 
-  <!-- CASE FILE READER VIEW -->
+  <!-- READER VIEW -->
   <section id="reader-view">
-    <button class="back-btn" onclick="closeReader()">← Back to All Historical Archives</button>
-    <div id="readerContent"></div>
+    <button class="btn-outline" onclick="showHome()" style="margin-bottom:16px;">← Back to All Archives</button>
+    <div id="readerBody"></div>
   </section>
 
-  <!-- LEGAL / POLICY MODAL -->
-  <div class="modal-backdrop" id="legalModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="modalTitle">Editorial Policy</h3>
-        <button class="close-modal" onclick="closeModal()">×</button>
+  <!-- MANDATORY FREE SIGN-UP / SIGN-IN MODAL WITH TOP & BOTTOM ADS -->
+  <div class="modal-overlay" id="authModal">
+    <div class="auth-container">
+      <!-- TOP AD SLOT INSIDE SIGNUP PAGE -->
+      <div class="ad-placeholder">TOP AD SLOT — GOOGLE ADSENSE (320x100 / RESPONSIVE)</div>
+
+      <div class="auth-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span style="font-family:'Cinzel',serif; color:var(--gold); font-weight:700; font-size:16px;">MS PRIME READER ACCESS</span>
+          <button id="closeAuthBtn" onclick="closeAuthModal()" style="background:none; border:none; color:var(--text-secondary); font-size:22px; cursor:pointer;">×</button>
+        </div>
+
+        <p id="gateNotice" style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">
+          You have completed your 1st free story! Create a <strong>100% Free Account</strong> to unlock all historical archives and save your reading progress.
+        </p>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabEmail" onclick="switchAuthMethod('email')">Email Sign Up / In</button>
+          <button class="auth-tab" id="tabPhone" onclick="switchAuthMethod('phone')">Global Phone OTP</button>
+        </div>
+
+        <!-- EMAIL AUTH FORM -->
+        <div id="emailAuthBox">
+          <div class="field-group" id="nameFieldGroup">
+            <label>Full Name *</label>
+            <input type="text" id="authName" placeholder="Enter your full name" />
+          </div>
+          <div class="field-group">
+            <label>Email Address *</label>
+            <input type="email" id="authEmail" placeholder="name@example.com" />
+          </div>
+          <div class="field-group" id="phoneOptionalGroup">
+            <label>Phone Number (With Country Code)</label>
+            <input type="tel" id="authExtraPhone" placeholder="+971 50 123 4567 / +92 300 1234567" />
+          </div>
+          <div class="field-group">
+            <label>Password (Min 6 characters) *</label>
+            <input type="password" id="authPass" placeholder="••••••••" />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px;">
+            <button class="btn-gold" onclick="handleEmailSignUp()">Create Free Account</button>
+            <button class="btn-outline" onclick="handleEmailSignIn()">Sign In</button>
+          </div>
+        </div>
+
+        <!-- GLOBAL PHONE OTP FORM -->
+        <div id="phoneAuthBox" style="display:none;">
+          <div class="field-group">
+            <label>Full Name *</label>
+            <input type="text" id="phoneUserName" placeholder="Enter your full name" />
+          </div>
+          <div class="field-group">
+            <label>Email Address (For Account Record) *</label>
+            <input type="email" id="phoneUserEmail" placeholder="name@example.com" />
+          </div>
+          <div class="field-group">
+            <label>Country Code & Mobile Number *</label>
+            <div class="phone-row">
+              <select id="countryCode">
+                <option value="+971">🇦🇪 +971 (UAE)</option>
+                <option value="+92">🇵🇰 +92 (PK)</option>
+                <option value="+91">🇮🇳 +91 (IN)</option>
+                <option value="+966">🇸🇦 +966 (KSA)</option>
+                <option value="+44">🇬🇧 +44 (UK)</option>
+                <option value="+1">🇺🇸 +1 (US/CA)</option>
+                <option value="+63">🇵🇭 +63 (PH)</option>
+                <option value="+977">🇳🇵 +977 (NP)</option>
+                <option value="+62">🇮🇩 +62 (ID)</option>
+                <option value="+49">🇩🇪 +49 (DE)</option>
+              </select>
+              <input type="tel" id="phoneNumberInput" placeholder="501234567" />
+            </div>
+          </div>
+          <div id="recaptcha-container" style="margin:10px 0;"></div>
+          <button class="btn-gold" style="width:100%;" onclick="sendPhoneOTP()">Send Verification Code (SMS)</button>
+
+          <div id="otpVerifyArea" style="display:none; margin-top:12px;">
+            <div class="field-group">
+              <label>Enter 6-Digit SMS Code</label>
+              <input type="text" id="otpCodeInput" placeholder="123456" />
+            </div>
+            <button class="btn-gold" style="width:100%;" onclick="verifyPhoneOTP()">Verify & Unlock Access</button>
+          </div>
+        </div>
+
+        <div class="auth-msg" id="authMsg"></div>
       </div>
-      <div id="modalBody" style="color: var(--text-secondary); font-size: 14px; line-height: 1.75;"></div>
+
+      <!-- BOTTOM AD SLOT INSIDE SIGNUP PAGE -->
+      <div class="ad-placeholder">BOTTOM AD SLOT — GOOGLE ADSENSE (320x100 / RESPONSIVE)</div>
     </div>
   </div>
 
-  <!-- FOOTER -->
   <footer>
-    <div class="footer-links">
-      <button onclick="openLegal('about')">About MS Prime Chronicles</button>
-      <button onclick="openLegal('editorial')">Neutrality & UAE Compliance Policy</button>
-      <button onclick="openLegal('privacy')">Privacy Policy</button>
-      <button onclick="openLegal('terms')">Terms of Use</button>
-      <button onclick="openLegal('contact')">Contact & Corrections</button>
-    </div>
-    <p>© 2026 MS Prime Chronicles (msprime.online) — Independent Historical Documentation Archive. All rights reserved.</p>
+    <p><strong>MS Prime Chronicles (msprime.online)</strong> — Strictly Neutral Historical Documentation (1000 AD – 2026) • Compliant with UAE Media & Cyber Standards.</p>
+    <p style="margin-top:6px; font-size:12px;">Editorial & Corrections: editorial@msprime.online</p>
   </footer>
 
-  <script>
-    const CHRONICLES = [
+  <!-- FIREBASE SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+      signOut, onAuthStateChanged, updateProfile, RecaptchaVerifier, signInWithPhoneNumber
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, setDoc, getDoc, updateDoc, collection, getDocs, serverTimestamp, arrayUnion
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCL7DVfUmr61n5TikllW5GDDySeLjvBGIY",
+      authDomain: "msprime-store.firebaseapp.com",
+      projectId: "msprime-store",
+      storageBucket: "msprime-store.firebasestorage.app",
+      messagingSenderId: "372878008446",
+      appId: "1:372878008446:web:acfe4528b5c73e0e6b382f",
+      measurementId: "G-MCKPL6Q0BV"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Built-in Starter Stories + Dynamic Stories from Firestore
+    let STORIES = [
       {
         id: "dancing-plague-1518",
         year: 1518,
         era: "1500-1799",
         category: "Dark & Horror",
         title: "The 1518 Dancing Plague of Strasbourg",
-        location: "Strasbourg, Alsace (Modern-Day France)",
-        parties: "Hundreds of Townsfolk vs. Civic & Medical Authorities",
+        image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+        location: "Strasbourg, Alsace (Modern France)",
+        parties: "Up to 400 Citizens vs. Civic & Medical Authorities",
         outcomeType: "Confirmed",
-        outcomeLabel: "Outcome: Documented Medical & Civic Crisis",
-        summary: "In July 1518, a woman named Frau Troffea stepped into a street in Strasbourg and began dancing uncontrollably. Within weeks, up to 400 residents joined her in a lethal frenzy.",
-        evidence: "Municipal council minutes, physician notes, and cathedral sermons from July–September 1518 confirm city authorities built a wooden stage and hired musicians before halting the event.",
+        outcomeLabel: "Verified Civic & Medical Event",
+        summary: "In July 1518, a woman stepped into a street in Strasbourg and began dancing uncontrollably. Within weeks, 400 residents joined her in an exhausting frenzy.",
+        evidence: "Strasbourg municipal council minutes and physician notes from 1518 confirm city authorities built a wooden stage before banning public music.",
         body: [
-          "In mid-July 1518, during a period of severe famine and disease in Strasbourg, a woman known in historical records as Frau Troffea began dancing silently in a narrow street. She continued for days without rest, music, or apparent joy.",
-          "By the end of the first week, over thirty people had joined her. By August, civic chronicles estimate that nearly 400 citizens were caught in the compulsion. Contemporary chroniclers noted that many collapsed from exhaustion, strokes, or heart failure.",
-          "Local physicians ruled out astrological and supernatural causes, diagnosing the condition as 'hot blood.' Ironically, city officials initially believed the afflicted could only recover by dancing it out—hiring professional musicians and clearing guildhalls. When fatalities mounted, the council banned public music and transported the afflicted to a mountain shrine."
-        ],
-        pollQuestion: "Which historical explanation aligns best with the surviving 1518 records?",
-        pollOptions: [
-          "Mass psychogenic illness triggered by extreme famine and stress",
-          "Ergot mold poisoning from contaminated rye bread",
-          "Undocumented neurological epidemic"
+          "In mid-July 1518, during severe famine and disease in Strasbourg, Frau Troffea began dancing silently in a narrow street without music or rest.",
+          "Within a week, over thirty people joined her. By August, civic records estimate nearly 400 citizens were caught in the compulsion, with many collapsing from exhaustion and strokes.",
+          "Physicians diagnosed 'hot blood' and city officials initially hired musicians thinking sufferers would recover by dancing—before banning music and transporting them to a mountain shrine."
         ]
       },
       {
@@ -699,22 +534,17 @@
         era: "1800-1945",
         category: "Unsolved Mysteries",
         title: "The Ghost Ship Mary Celeste: Complete Crew Disappearance",
+        image: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=80",
         location: "Azores Islands, Atlantic Ocean",
         parties: "Captain Benjamin Briggs & 9 Crew/Passengers",
         outcomeType: "Disputed",
-        outcomeLabel: "Outcome: Officially Unsolved Maritime Mystery",
-        summary: "Found adrift in the Atlantic on December 4, 1872, the merchant brigantine Mary Celeste had intact cargo and six months of supplies—yet every single person aboard had vanished.",
-        evidence: "Admiralty Court transcripts in Gibraltar (1873) confirmed the ship's lifeboat was missing, while personal belongings, captain's navigation instruments, and 1,701 barrels of industrial alcohol remained untouched.",
+        outcomeLabel: "Outcome: Unsolved Maritime Mystery",
+        summary: "Found adrift in December 1872 with intact cargo and six months of food—yet every person aboard had vanished without a trace.",
+        evidence: "Gibraltar Admiralty Court transcripts (1873) confirmed the lifeboat was missing while 1,701 barrels of alcohol and personal belongings remained untouched.",
         body: [
-          "On November 7, 1872, the American brigantine Mary Celeste departed New York bound for Genoa, Italy, carrying commercial alcohol. Aboard were Captain Benjamin Briggs, his wife Sarah, their two-year-old daughter, and seven experienced crew members.",
-          "Nearly a month later, the British ship Dei Gratia spotted the Mary Celeste drifting erratically near the Azores. Boarding parties found the sails partially set, water in the hold, and the single lifeboat gone—but no signs of violence, piracy, or struggle.",
-          "The final entry in the captain's logbook was dated November 25, 1872, placing the vessel near Santa Maria Island. Despite exhaustive inquiry by the Vice Admiralty Court in Gibraltar, no trace of the ten individuals was ever recovered."
-        ],
-        pollQuestion: "What most likely caused an experienced captain to abandon a seaworthy ship?",
-        pollOptions: [
-          "Fear of an alcohol vapor explosion inside the cargo hold",
-          "Faulty sounding pump readings suggesting the ship was sinking",
-          "Sudden waterspout or seaquake panic near the Azores"
+          "On November 7, 1872, the American brigantine Mary Celeste sailed from New York toward Genoa, Italy, carrying 1,701 barrels of industrial alcohol.",
+          "On December 4, the British ship Dei Gratia found her drifting near the Azores. Sails were partially set and the single lifeboat was missing, but there were no signs of piracy or struggle.",
+          "The final logbook entry was dated November 25, 1872. Despite an exhaustive inquiry in Gibraltar, none of the ten people aboard were ever found."
         ]
       },
       {
@@ -722,23 +552,18 @@
         year: 1590,
         era: "1500-1799",
         category: "Unsolved Mysteries",
-        title: "The Vanished Colony of Roanoke & The Word 'CROATOAN'",
+        title: "The Vanished Colony of Roanoke & 'CROATOAN'",
+        image: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80",
         location: "Roanoke Island, North Carolina",
-        parties: "115 English Settlers vs. Unknown Fate",
+        parties: "115 English Settlers",
         outcomeType: "Disputed",
-        outcomeLabel: "Outcome: Unconfirmed / No Definitive Proof",
-        summary: "When Governor John White returned to Roanoke Island in 1590 after a supply delay in England, 115 colonists had disappeared without a struggle—leaving only a single word carved into a post.",
-        evidence: "John White's 1590 expedition journal documents the dismantled fort, buried chests, and the letters 'CROATOAN' carved without the pre-agreed Maltese cross distress symbol.",
+        outcomeLabel: "Outcome: Unconfirmed / Open Mystery",
+        summary: "When Governor John White returned to Roanoke Island in 1590, 115 colonists had vanished without a struggle—leaving only 'CROATOAN' carved on a post.",
+        evidence: "John White's 1590 journal documents dismantled houses and the carved letters 'CROATOAN' without a Maltese cross distress sign.",
         body: [
-          "Established in 1587, the Roanoke Colony was intended to be England's first permanent settlement in North America. Shortly after arrival, Governor John White sailed back to England for urgently needed supplies, but war with the Spanish Armada delayed his return for three years.",
-          "Upon landing on August 18, 1590, White found the settlement deserted. Houses had been carefully dismantled rather than burned, indicating an orderly departure rather than a sudden raid.",
-          "Carved into a wooden palisade post was the word 'CROATOAN'—the name of a nearby island inhabited by a friendly Indigenous tribe. Severe storms prevented White from searching Croatoan Island, leaving the settlers' fate one of history's enduring open questions."
-        ],
-        pollQuestion: "Based on the absence of a distress cross, what happened to the colonists?",
-        pollOptions: [
-          "Peaceful integration with the neighboring Croatoan community",
-          "Split into smaller groups that assimilated inland",
-          "Lost at sea while attempting to sail back toward England"
+          "Founded in 1587, Roanoke was England's first attempted permanent settlement in North America. Governor John White sailed back to England for supplies, delayed three years by naval war.",
+          "Returning in August 1590, White found the settlement empty, with houses carefully dismantled rather than burned.",
+          "Carved into a wooden post was 'CROATOAN'—the name of a nearby island. Storms forced White's ship back to England before he could search Croatoan Island."
         ]
       },
       {
@@ -747,22 +572,17 @@
         era: "1000-1499",
         category: "Wars & Battles",
         title: "The Battle of Hastings (1066): Conquest of England",
-        location: "Senlac Hill, near Hastings, England",
-        parties: "Norman-French Army (William) vs. Anglo-Saxon Army (Harold II)",
+        image: "https://images.unsplash.com/photo-1599930113854-d6d7fd522f10?auto=format&fit=crop&w=1200&q=80",
+        location: "Senlac Hill, Hastings, England",
+        parties: "Norman Army (William) vs. Anglo-Saxon Army (Harold II)",
         outcomeType: "Confirmed",
-        outcomeLabel: "Winner: William, Duke of Normandy (Confirmed)",
-        summary: "A decisive day-long battle on October 14, 1066, that ended Anglo-Saxon rule in England, killed King Harold II, and reshaped European law, language, and monarchy.",
-        evidence: "The Bayeux Tapestry, Anglo-Saxon Chronicle, and Norman chronicler William of Poitiers independently verify the shield-wall tactics, feigned retreats, and King Harold's death.",
+        outcomeLabel: "Winner: William of Normandy (Confirmed)",
+        summary: "A decisive day-long battle on October 14, 1066, that ended Anglo-Saxon rule, killed King Harold II, and reshaped European history.",
+        evidence: "The Bayeux Tapestry and Anglo-Saxon Chronicle independently verify the shield-wall defense, feigned retreats, and King Harold's death.",
         body: [
-          "Following the death of childless King Edward the Confessor in January 1066, a succession crisis erupted between Harold Godwinson of England and William, Duke of Normandy.",
-          "After marching south from defeating a separate Viking invasion at Stamford Bridge, Harold's exhausted army formed a dense shield wall atop Senlac Hill. For hours, Norman cavalry and infantry failed to break the English line.",
-          "Late in the afternoon, feigned Norman retreats drew segments of the Anglo-Saxon line down the hill, breaking their formation. King Harold II was killed during the final assault, securing the English throne for William the Conqueror."
-        ],
-        pollQuestion: "What was the single decisive factor in the Battle of Hastings?",
-        pollOptions: [
-          "Exhaustion of Harold's army after marching from Stamford Bridge",
-          "Norman feigned-retreat cavalry tactics breaking the shield wall",
-          "Superior Norman archers in the final phase"
+          "After King Edward the Confessor died in January 1066, Harold Godwinson and William, Duke of Normandy both claimed the English throne.",
+          "Marching south after defeating a Viking army at Stamford Bridge, Harold's exhausted troops formed a dense shield wall on Senlac Hill.",
+          "Norman feigned retreats broke the English line late in the day, resulting in King Harold's death and William's coronation."
         ]
       },
       {
@@ -770,295 +590,444 @@
         year: 1916,
         era: "1800-1945",
         category: "Wars & Battles",
-        title: "The Battle of Jutland (1916): Largest Clash of Battleships",
-        location: "North Sea, off Jutland Peninsula, Denmark",
-        parties: "British Royal Navy Grand Fleet vs. Imperial German High Seas Fleet",
+        title: "The Battle of Jutland (1916): Clash of Dreadnoughts",
+        image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
+        location: "North Sea, off Denmark",
+        parties: "British Royal Navy vs. Imperial German Navy",
         outcomeType: "Disputed",
         outcomeLabel: "Outcome: Tactically & Strategically Disputed",
-        summary: "Over 250 warships clashed in the North Sea during World War I. Germany sank more British ships, yet Britain retained total naval blockade control—making the victor disputed for over a century.",
-        evidence: "Official Admiralty and German Naval Archives confirm Britain lost 14 ships (6,094 sailors) while Germany lost 11 ships (2,551 sailors), yet the German fleet never challenged the North Sea blockade again.",
+        summary: "Over 250 warships clashed in WWI's largest naval battle. Germany sank more ships, yet Britain retained total blockade control.",
+        evidence: "British and German naval archives confirm Britain lost 14 ships while Germany lost 11, yet Germany never challenged the North Sea blockade again.",
         body: [
-          "Between May 31 and June 1, 1916, the British Grand Fleet under Admiral Sir John Jellicoe and the German High Seas Fleet under Vice-Admiral Reinhard Scheer fought the largest dreadnought battleship engagement in history.",
-          "In the opening battlecruiser action, superior German gunnery and British ammunition handling flaws caused three British battlecruisers to explode catastrophically.",
-          "However, when Jellicoe maneuvered the main British fleet across the German line ('crossing the T'), Scheer executed emergency turns under cover of darkness to escape back to port. Both nations claimed victory—Germany for heavier losses inflicted, Britain for maintaining strategic control of the seas."
-        ],
-        pollQuestion: "How should historians classify the outcome of the Battle of Jutland?",
-        pollOptions: [
-          "Strategic British victory (the naval blockade held until 1918)",
-          "Tactical German victory (fewer ships and sailors lost)",
-          "Strategic stalemate with no decisive fleet annihilation"
+          "Between May 31 and June 1, 1916, the British Grand Fleet and German High Seas Fleet fought the largest battleship engagement in history.",
+          "Germany inflicted heavier losses in the opening battlecruiser phase, sinking three British battlecruisers.",
+          "However, British Admiral Jellicoe cut off Germany's escape route, forcing a night withdrawal. Both sides claimed victory."
         ]
       },
       {
-        id: "taj-mahal-chronicle-1632",
+        id: "taj-mahal-1632",
         year: 1632,
         era: "1500-1799",
         category: "Great Love & Tragedies",
-        title: "Mumtaz Mahal & The Construction of the Taj Mahal (1632–1653)",
-        location: "Agra, Mughal Empire (India)",
-        parties: "Emperor Shah Jahan & Imperial Architects (Ustad Ahmad Lahori)",
+        title: "Mumtaz Mahal & The Taj Mahal Chronicle (1632–1653)",
+        image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80",
+        location: "Agra, India",
+        parties: "Emperor Shah Jahan & 20,000 Artisans",
         outcomeType: "Confirmed",
-        outcomeLabel: "Outcome: Completed Architectural Monument (1653)",
-        summary: "Following the death of Empress Mumtaz Mahal in 1631 during childbirth, Emperor Shah Jahan commissioned a white marble mausoleum employing over 20,000 artisans across two decades.",
-        evidence: "Contemporary court chronicles (Padshahnama) and surviving imperial farmans document marble shipments from Makrana, artisan wages, and completion dates—while debunking myths that workers' hands were cut off.",
+        outcomeLabel: "Verified Architectural & Historical Record",
+        summary: "Built over two decades after Empress Mumtaz Mahal's death in 1631, employing 20,000 artisans in white Makrana marble.",
+        evidence: "Surviving Mughal court chronicles (Padshahnama) and imperial decrees record artisan wages and marble transport.",
         body: [
-          "Arjumand Banu Begum, titled Mumtaz Mahal, married Prince Khurram (later Emperor Shah Jahan) in 1612. Contemporary court historians record an unusually close partnership in both personal life and state affairs.",
-          "In June 1631, Mumtaz Mahal died in Burhanpur following complications after the birth of their fourteenth child. Grief-stricken, Shah Jahan initiated the construction of a monumental mausoleum along the Yamuna River in Agra in 1632.",
-          "Combining Persian, Islamic, and Indian architectural traditions, the main mausoleum was completed around 1648, with surrounding gardens and structures finished in 1653. Primary historical records confirm artisans were paid and settled in nearby Taj Ganj, contradicting later folklore of mutilation."
-        ],
-        pollQuestion: "What makes the Taj Mahal historically unique among imperial monuments?",
-        pollOptions: [
-          "Precision symmetry and acoustic engineering in white Makrana marble",
-          "Detailed surviving court records documenting wages and materials",
-          "Dedication as a personal mausoleum rather than a military fortress"
-        ]
-      },
-      {
-        id: "dyatlov-pass-1959",
-        year: 1959,
-        era: "1946-2026",
-        category: "Dark & Horror",
-        title: "The Dyatlov Pass Incident (1959): Nine Hikers in the Ural Mountains",
-        location: "Kholat Syakhl, Northern Ural Mountains",
-        parties: "Igor Dyatlov & 8 Experienced Ski Hikers",
-        outcomeType: "Disputed",
-        outcomeLabel: "Outcome: Cause Still Debated by Researchers",
-        summary: "Nine experienced Soviet hikers cut their tent open from the inside in sub-zero darkness and fled barefoot into the snow. Six died of hypothermia; three suffered severe internal trauma.",
-        evidence: "Declassified 1959 inquest files confirm the tent was slashed from within, while a 2020–2021 scientific study modeled a delayed slab avalanche as a plausible physical trigger.",
-        body: [
-          "In late January 1959, a group of nine skilled ski hikers led by Igor Dyatlov set out across the Northern Urals. On the night of February 1, they pitched camp on the eastern slope of Kholat Syakhl.",
-          "When the group failed to send a scheduled telegraph, search teams located their tent on February 26. It had been cut open from the inside, with boots, coats, and supplies left behind in temperatures around -25°C.",
-          "Bodies were recovered over several months—some near a cedar tree where they tried to build a fire, and four in a deep ravine with unexplained chest and skull fractures but no external wounds. While modern physics models point to a localized slab avalanche, debates continue."
-        ],
-        pollQuestion: "Which factor best explains why experienced hikers cut their own tent from inside?",
-        pollOptions: [
-          "Sudden localized slab avalanche pressing down on the tent",
-          "Katabatic wind roar or stove smoke panic in pitch darkness",
-          "Multiple combined environmental factors yet to be fully proven"
-        ]
-      },
-      {
-        id: "apollo-11-1969",
-        year: 1969,
-        era: "1946-2026",
-        category: "Turning Points",
-        title: "Apollo 11 (1969): First Crewed Lunar Landing",
-        location: "Sea of Tranquility, The Moon",
-        parties: "NASA Crew (Armstrong, Aldrin, Collins) & 400,000 Engineers",
-        outcomeType: "Confirmed",
-        outcomeLabel: "Outcome: Verified Scientific & Historical Milestone",
-        summary: "On July 20, 1969, humanity landed on another celestial body for the first time, returning 21.5 kilograms of lunar samples and transforming global science and telecommunications.",
-        evidence: "Independent radio tracking by observatories worldwide (including Jodrell Bank), Lunar Reconnaissance Orbiter imagery of landing hardware, and physical moon rocks distributed globally verify the mission.",
-        body: [
-          "Launched atop a Saturn V rocket from Kennedy Space Center on July 16, 1969, Apollo 11 carried Commander Neil Armstrong, Lunar Module Pilot Edwin 'Buzz' Aldrin, and Command Module Pilot Michael Collins.",
-          "During descent on July 20, Armstrong manually piloted the Lunar Module Eagle past a boulder-strewn crater with less than 30 seconds of landing fuel remaining, touching down at Tranquility Base.",
-          "Over 650 million people watched the live television broadcast as Armstrong and Aldrin collected lunar core samples and deployed scientific instruments still used for laser-ranging measurements today."
-        ],
-        pollQuestion: "What was the most lasting real-world impact of the Apollo program?",
-        pollOptions: [
-          "Advancements in microchips, computing, and satellite communications",
-          "Geologic proof of the Moon's shared origin with Earth",
-          "Demonstrating large-scale peaceful international scientific coordination"
+          "Mumtaz Mahal died in June 1631 in Burhanpur following childbirth complications, leaving Emperor Shah Jahan grief-stricken.",
+          "Construction of her white marble mausoleum on the Yamuna River began in 1632 and reached full completion in 1653.",
+          "Official court records document artisan payments and land grants, disproving later legends that workers were harmed."
         ]
       }
     ];
 
+    let currentUser = null;
+    let userProfile = null;
     let selectedEra = "ALL";
-    let selectedCategory = "ALL";
-    let readStories = JSON.parse(localStorage.getItem("msprime_read_stories") || "[]");
-    let votedPolls = JSON.parse(localStorage.getItem("msprime_voted_polls") || "{}");
+    let selectedCat = "ALL";
+    let activeStoryId = null;
+    let pendingStoryId = null;
+    let confirmationResult = null;
 
-    function updateRankUI() {
-      const count = readStories.length;
-      document.getElementById("readCountStat").textContent = `${count} File${count === 1 ? "" : "s"} Read`;
-      let rank = "Novice Historian";
-      if (count >= 2 && count < 5) rank = "Field Investigator";
-      else if (count >= 5 && count < 8) rank = "Senior Archivist";
-      else if (count >= 8) rank = "Master Chronicler";
-      document.getElementById("rankBadge").textContent = `📜 Rank: ${rank}`;
+    // Load extra stories added via Admin Portal
+    async function loadFirestoreStories() {
+      try {
+        const snap = await getDocs(collection(db, "stories"));
+        snap.forEach(d => {
+          const data = d.data();
+          if (!STORIES.find(s => s.id === d.id)) {
+            STORIES.unshift({ id: d.id, ...data });
+          }
+        });
+        renderCards();
+      } catch (e) {
+        console.log("Using built-in archive catalog.");
+      }
     }
 
-    function setEra(era, btn) {
+    // Track 1 Free Story Rule for Guests
+    function getGuestReadIds() {
+      return JSON.parse(localStorage.getItem("msprime_guest_reads") || "[]");
+    }
+    function addGuestReadId(id) {
+      const list = getGuestReadIds();
+      if (!list.includes(id)) {
+        list.push(id);
+        localStorage.setItem("msprime_guest_reads", JSON.stringify(list));
+      }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (user) {
+        const uRef = doc(db, "users", user.uid);
+        const uSnap = await getDoc(uRef);
+        if (uSnap.exists()) {
+          userProfile = uSnap.data();
+        } else {
+          userProfile = {
+            name: user.displayName || "Reader",
+            email: user.email || "",
+            phone: user.phoneNumber || "",
+            history: {},
+            notifications: [{
+              title: "Welcome to MS Prime Chronicles!",
+              text: "Your free reader account is active. All historical archives and reading progress sync are unlocked.",
+              time: new Date().toLocaleDateString()
+            }]
+          };
+          await setDoc(uRef, { ...userProfile, createdAt: serverTimestamp() });
+        }
+        updateLoggedInUI();
+        if (pendingStoryId) {
+          const target = pendingStoryId;
+          pendingStoryId = null;
+          closeAuthModal();
+          openStory(target);
+        }
+      } else {
+        userProfile = null;
+        document.getElementById("authHeaderArea").innerHTML =
+          `<button class="btn-gold" onclick="openAuthModal('signup', false)">Free Sign Up / Sign In</button>`;
+        document.getElementById("continueShelf").style.display = "none";
+      }
+      renderCards();
+    });
+
+    function updateLoggedInUI() {
+      const displayName = userProfile?.name || currentUser?.displayName || "Reader";
+      document.getElementById("authHeaderArea").innerHTML = `
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:12.5px; color:var(--gold); font-weight:600;">👤 ${displayName}</span>
+          <button class="btn-outline" onclick="logoutUser()">Sign Out</button>
+        </div>
+      `;
+
+      // Notifications
+      const notifs = userProfile?.notifications || [];
+      if (notifs.length > 0) {
+        document.getElementById("notifDot").style.display = "block";
+        document.getElementById("notifList").innerHTML = notifs.map(n => `
+          <div style="padding:8px 0; border-bottom:1px solid var(--border);">
+            <strong style="color:#fff; display:block;">${n.title}</strong>
+            <span>${n.text}</span>
+          </div>
+        `).join("");
+      }
+
+      // Reading History Shelf
+      const hist = userProfile?.history || {};
+      const keys = Object.keys(hist);
+      if (keys.length > 0) {
+        document.getElementById("continueShelf").style.display = "block";
+        document.getElementById("historyRow").innerHTML = keys.map(sid => {
+          const st = STORIES.find(s => s.id === sid);
+          if (!st) return "";
+          const pct = hist[sid].progress || 10;
+          return `
+            <div class="history-pill" onclick="openStory('${sid}')">
+              <div style="font-size:11px; color:var(--gold); font-weight:700;">${st.year} AD • ${pct}% Read</div>
+              <div style="font-size:13.5px; font-weight:600; color:#fff; margin-top:3px;">${st.title}</div>
+              <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    window.logoutUser = async () => {
+      await signOut(auth);
+      showHome();
+    };
+
+    window.toggleNotifs = () => {
+      const dd = document.getElementById("notifDropdown");
+      dd.style.display = dd.style.display === "block" ? "none" : "block";
+      document.getElementById("notifDot").style.display = "none";
+    };
+
+    window.setEra = (era, btn) => {
       selectedEra = era;
-      document.querySelectorAll("#eraBar .chip").forEach(c => c.classList.remove("active"));
+      document.querySelectorAll("#eraRow .chip").forEach(c => c.classList.remove("active"));
       btn.classList.add("active");
-      filterStories();
-    }
+      renderCards();
+    };
 
-    function setCategory(cat, btn) {
-      selectedCategory = cat;
-      document.querySelectorAll("#catBar .chip").forEach(c => c.classList.remove("active"));
+    window.setCat = (cat, btn) => {
+      selectedCat = cat;
+      document.querySelectorAll("#catRow .chip").forEach(c => c.classList.remove("active"));
       btn.classList.add("active");
-      filterStories();
-    }
+      renderCards();
+    };
 
-    function filterStories() {
+    window.renderCards = () => {
       const q = document.getElementById("searchInput").value.toLowerCase().trim();
-      const filtered = CHRONICLES.filter(item => {
-        const matchEra = selectedEra === "ALL" || item.era === selectedEra;
-        const matchCat = selectedCategory === "ALL" || item.category === selectedCategory;
-        const matchQuery = !q ||
-          item.title.toLowerCase().includes(q) ||
-          item.summary.toLowerCase().includes(q) ||
-          item.location.toLowerCase().includes(q) ||
-          String(item.year).includes(q);
-        return matchEra && matchCat && matchQuery;
+      const guestReads = getGuestReadIds();
+
+      const filtered = STORIES.filter(s => {
+        const mEra = selectedEra === "ALL" || s.era === selectedEra;
+        const mCat = selectedCat === "ALL" || s.category === selectedCat;
+        const mQ = !q || s.title.toLowerCase().includes(q) || s.summary.toLowerCase().includes(q) || String(s.year).includes(q);
+        return mEra && mCat && mQ;
       });
 
-      document.getElementById("resultCount").textContent = `Showing ${filtered.length} Chronicle${filtered.length === 1 ? "" : "s"}`;
-      const grid = document.getElementById("storiesGrid");
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:40px; color:var(--text-secondary);">No archived records match your current filter. Try resetting Era or Category.</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(item => `
-        <article class="story-card" onclick="openStory('${item.id}')">
-          <div class="card-banner">
-            <div class="card-meta-top">
-              <span class="era-tag">${item.year} AD</span>
-              <span class="cat-tag">${item.category}</span>
+      document.getElementById("countLabel").textContent = `${filtered.length} Chronicles Available`;
+      document.getElementById("cardsGrid").innerHTML = filtered.map((s, idx) => {
+        const isUnlocked = currentUser || guestReads.includes(s.id) || (guestReads.length === 0 && idx === 0);
+        return `
+          <article class="doc-card" onclick="openStory('${s.id}')">
+            <div class="card-thumb">
+              <img src="${s.image}" alt="${s.title}" loading="lazy" />
+              <div class="thumb-overlay">
+                <div class="badge-row">
+                  <span class="year-pill">${s.year} AD</span>
+                  ${isUnlocked
+                    ? `<span class="free-pill">Unlocked</span>`
+                    : `<span class="lock-pill">Free Account Required</span>`}
+                </div>
+              </div>
             </div>
-            <h3>${item.title}</h3>
-            <p>${item.summary}</p>
-          </div>
-          <div class="card-footer">
-            <span class="verdict-pill ${item.outcomeType === 'Confirmed' ? 'verdict-confirmed' : 'verdict-disputed'}">
-              ${item.outcomeLabel}
-            </span>
-            <span class="read-link">Open File →</span>
-          </div>
-        </article>
-      `).join("");
-    }
+            <div class="card-content">
+              <div>
+                <div class="card-cat">${s.category}</div>
+                <h3>${s.title}</h3>
+                <p>${s.summary}</p>
+              </div>
+              <div class="card-bottom">
+                <span class="outcome-tag ${s.outcomeType === 'Disputed' ? 'outcome-disputed' : ''}">${s.outcomeLabel}</span>
+                <span style="color:var(--gold); font-weight:700;">Read →</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    };
 
-    function openStory(id) {
-      const story = CHRONICLES.find(s => s.id === id);
+    window.openStory = async (id) => {
+      const story = STORIES.find(s => s.id === id);
       if (!story) return;
 
-      if (!readStories.includes(id)) {
-        readStories.push(id);
-        localStorage.setItem("msprime_read_stories", JSON.stringify(readStories));
-        updateRankUI();
+      // Enforce 1 Free Story Rule for non-logged-in visitors
+      if (!currentUser) {
+        const guestReads = getGuestReadIds();
+        if (!guestReads.includes(id) && guestReads.length >= 1) {
+          pendingStoryId = id;
+          openAuthModal("signup", true);
+          return;
+        }
+        addGuestReadId(id);
       }
 
-      const related = CHRONICLES.filter(s => s.id !== id).slice(0, 3);
-      const userVote = votedPolls[id];
+      activeStoryId = id;
+      document.getElementById("readerBody").innerHTML = `
+        <span class="year-pill">${story.year} AD • ${story.category}</span>
+        <h1 style="font-family:'Playfair Display',serif; font-size:clamp(26px,4vw,42px); margin:12px 0;">${story.title}</h1>
+        <img class="reader-hero-img" src="${story.image}" alt="${story.title}" />
 
-      document.getElementById("readerContent").innerHTML = `
-        <div class="reader-header">
-          <span class="era-tag">${story.year} AD • ${story.category}</span>
-          <h1>${story.title}</h1>
-          <span class="verdict-pill ${story.outcomeType === 'Confirmed' ? 'verdict-confirmed' : 'verdict-disputed'}">
-            ${story.outcomeLabel}
-          </span>
+        <div class="dossier-grid">
+          <div><span>Year / Era</span><strong>${story.year} AD (${story.era})</strong></div>
+          <div><span>Location</span><strong>${story.location}</strong></div>
+          <div><span>Key Parties</span><strong>${story.parties}</strong></div>
+          <div><span>Record Status</span><strong>${story.outcomeLabel}</strong></div>
         </div>
 
-        <div class="fact-dossier">
-          <div class="dossier-item"><span>Year / Era</span><strong>${story.year} AD (${story.era})</strong></div>
-          <div class="dossier-item"><span>Location</span><strong>${story.location}</strong></div>
-          <div class="dossier-item"><span>Key Parties</span><strong>${story.parties}</strong></div>
-          <div class="dossier-item"><span>Editorial Status</span><strong>Fact-Checked • Neutral Record</strong></div>
-        </div>
+        <div class="ad-placeholder" style="margin:18px 0;">IN-ARTICLE ADVERTISEMENT — GOOGLE ADSENSE</div>
 
-        <div class="ad-box" style="margin: 18px 0;">In-Article AdSense Slot (Responsive Display Ad)</div>
-
-        <div class="article-body">
-          <h3>Historical Record & Timeline</h3>
+        <div class="story-text">
           ${story.body.map(p => `<p>${p}</p>`).join("")}
-
-          <div class="evidence-box">
-            <h4>📂 Primary Archive & Documentary Evidence</h4>
+          <div class="evidence-card">
+            <strong style="color:var(--gold); display:block; font-size:12px; letter-spacing:1px; margin-bottom:5px;">PRIMARY ARCHIVE & DOCUMENTARY EVIDENCE</strong>
             <p style="margin:0; font-size:14.5px;">${story.evidence}</p>
           </div>
-        </div>
-
-        <div class="poll-box">
-          <h4>Reader Historical Analysis Poll</h4>
-          <p style="font-size:14px; color:var(--text-secondary); margin-bottom:12px;">${story.pollQuestion}</p>
-          <div id="pollOptionsContainer">
-            ${story.pollOptions.map((opt, idx) => {
-              const pct = userVote !== undefined ? (userVote === idx ? "54% (Your Analysis)" : idx === 0 ? "28%" : "18%") : "";
-              return `
-                <button class="poll-option" onclick="castVote('${story.id}', ${idx})">
-                  <span>${opt}</span>
-                  <strong style="color:var(--gold);">${pct}</strong>
-                </button>
-              `;
-            }).join("")}
-          </div>
-        </div>
-
-        <h3 style="font-family:'Cinzel', serif; margin: 30px 0 14px; color:var(--gold);">Continue Exploring Related Archives</h3>
-        <div class="stories-grid">
-          ${related.map(r => `
-            <div class="story-card" onclick="openStory('${r.id}')">
-              <div class="card-banner">
-                <div class="card-meta-top">
-                  <span class="era-tag">${r.year} AD</span>
-                  <span class="cat-tag">${r.category}</span>
-                </div>
-                <h3 style="font-size:17px;">${r.title}</h3>
-              </div>
-              <div class="card-footer">
-                <span class="read-link">Read Case File →</span>
-              </div>
-            </div>
-          `).join("")}
         </div>
       `;
 
       document.getElementById("home-view").style.display = "none";
       document.getElementById("reader-view").style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      // Resume scroll position if logged in
+      const savedScroll = userProfile?.history?.[id]?.scrollY || 0;
+      window.scrollTo({ top: savedScroll, behavior: "smooth" });
+
+      if (currentUser) {
+        await saveReadingProgress(id, Math.max(10, userProfile?.history?.[id]?.progress || 10), savedScroll);
+      }
+      renderCards();
+    };
+
+    async function saveReadingProgress(storyId, pct, scrollY) {
+      if (!currentUser) return;
+      try {
+        const uRef = doc(db, "users", currentUser.uid);
+        await updateDoc(uRef, {
+          [`history.${storyId}`]: {
+            progress: pct,
+            scrollY: scrollY,
+            lastRead: new Date().toISOString()
+          }
+        });
+        if (!userProfile.history) userProfile.history = {};
+        userProfile.history[storyId] = { progress: pct, scrollY };
+        updateLoggedInUI();
+      } catch (e) {}
     }
 
-    function castVote(storyId, optionIndex) {
-      votedPolls[storyId] = optionIndex;
-      localStorage.setItem("msprime_voted_polls", JSON.stringify(votedPolls));
-      openStory(storyId);
-    }
-
-    function closeReader() {
+    window.showHome = () => {
+      activeStoryId = null;
       document.getElementById("reader-view").style.display = "none";
       document.getElementById("home-view").style.display = "block";
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    };
 
-    function openLegal(type) {
-      const titles = {
-        about: "About MS Prime Chronicles",
-        editorial: "Neutrality & UAE Compliance Policy",
-        privacy: "Privacy Policy",
-        terms: "Terms of Use",
-        contact: "Contact & Historical Corrections"
-      };
-      const content = {
-        about: "<p>MS Prime Chronicles (msprime.online) is an independent educational and historical documentation platform indexing documented global events from 1000 AD to the modern era.</p>",
-        editorial: "<p>All articles published on MS Prime Chronicles adhere strictly to objective, neutral historiography. We do not endorse political movements, take sides in modern conflicts, or publish hate speech, defamation, or unverified rumors. Historical outcomes are labeled strictly as 'Confirmed' where primary consensus exists or 'Disputed' where historians differ.</p>",
-        privacy: "<p>We respect user privacy. Reading progress and poll selections are stored locally in your browser via LocalStorage. Standard third-party advertising partners (such as Google AdSense) may use cookies to serve relevant ads in compliance with international data protection standards.</p>",
-        terms: "<p>All content is provided for educational and informational purposes. Reproduction without attribution to MS Prime Chronicles is prohibited.</p>",
-        contact: "<p>For archival inquiries, source submissions, or factual corrections, reach our editorial desk at: <strong>editorial@msprime.online</strong></p>"
-      };
-      document.getElementById("modalTitle").textContent = titles[type];
-      document.getElementById("modalBody").innerHTML = content[type];
-      document.getElementById("legalModal").style.display = "grid";
-    }
+    // Auth Modal Controls
+    window.openAuthModal = (mode, isGate) => {
+      document.getElementById("gateNotice").style.display = isGate ? "block" : "none";
+      document.getElementById("authModal").style.display = "block";
+    };
+    window.closeAuthModal = () => {
+      document.getElementById("authModal").style.display = "none";
+    };
+    window.switchAuthMethod = (method) => {
+      document.getElementById("tabEmail").classList.toggle("active", method === "email");
+      document.getElementById("tabPhone").classList.toggle("active", method === "phone");
+      document.getElementById("emailAuthBox").style.display = method === "email" ? "block" : "none";
+      document.getElementById("phoneAuthBox").style.display = method === "phone" ? "block" : "none";
+      document.getElementById("authMsg").textContent = "";
+    };
 
-    function closeModal() {
-      document.getElementById("legalModal").style.display = "none";
-    }
+    // Email Sign Up
+    window.handleEmailSignUp = async () => {
+      const name = document.getElementById("authName").value.trim();
+      const email = document.getElementById("authEmail").value.trim();
+      const phone = document.getElementById("authExtraPhone").value.trim();
+      const pass = document.getElementById("authPass").value;
+      const msg = document.getElementById("authMsg");
 
+      if (!name || !email || pass.length < 6) {
+        msg.textContent = "Please enter your Full Name, Email, and a 6+ character password.";
+        return;
+      }
+      try {
+        msg.style.color = "#d4af37";
+        msg.textContent = "Creating your free account...";
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        await updateProfile(cred.user, { displayName: name });
+        await setDoc(doc(db, "users", cred.user.uid), {
+          uid: cred.user.uid,
+          name,
+          email,
+          phone: phone || "Not provided",
+          authMethod: "Email",
+          createdAt: serverTimestamp(),
+          history: {},
+          notifications: [{
+            title: `Welcome to MS Prime Chronicles, ${name}!`,
+            text: "Your free reader account is now active. Enjoy unlimited access to world history archives.",
+            time: new Date().toLocaleDateString()
+          }]
+        });
+        closeAuthModal();
+      } catch (err) {
+        msg.style.color = "#f87171";
+        msg.textContent = err.message;
+      }
+    };
+
+    // Email Sign In
+    window.handleEmailSignIn = async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPass").value;
+      const msg = document.getElementById("authMsg");
+      try {
+        msg.style.color = "#d4af37";
+        msg.textContent = "Signing in...";
+        await signInWithEmailAndPassword(auth, email, pass);
+        closeAuthModal();
+      } catch (err) {
+        msg.style.color = "#f87171";
+        msg.textContent = "Invalid email or password.";
+      }
+    };
+
+    // Global Phone OTP
+    window.sendPhoneOTP = async () => {
+      const name = document.getElementById("phoneUserName").value.trim();
+      const email = document.getElementById("phoneUserEmail").value.trim();
+      const code = document.getElementById("countryCode").value;
+      const num = document.getElementById("phoneNumberInput").value.trim().replace(/^0+/, "");
+      const msg = document.getElementById("authMsg");
+
+      if (!name || !email || !num) {
+        msg.textContent = "Please enter Name, Email, and Mobile Number.";
+        return;
+      }
+      try {
+        if (!window.recaptchaVerifier) {
+          window.recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", { size: "normal" });
+        }
+        const fullPhone = `${code}${num}`;
+        msg.style.color = "#d4af37";
+        msg.textContent = `Sending SMS OTP to ${fullPhone}...`;
+        confirmationResult = await signInWithPhoneNumber(auth, fullPhone, window.recaptchaVerifier);
+        document.getElementById("otpVerifyArea").style.display = "block";
+        msg.textContent = "Verification code sent! Enter the 6-digit SMS code below.";
+      } catch (err) {
+        msg.style.color = "#f87171";
+        msg.textContent = err.message;
+      }
+    };
+
+    window.verifyPhoneOTP = async () => {
+      const otp = document.getElementById("otpCodeInput").value.trim();
+      const name = document.getElementById("phoneUserName").value.trim();
+      const email = document.getElementById("phoneUserEmail").value.trim();
+      const msg = document.getElementById("authMsg");
+      try {
+        const res = await confirmationResult.confirm(otp);
+        await updateProfile(res.user, { displayName: name });
+        await setDoc(doc(db, "users", res.user.uid), {
+          uid: res.user.uid,
+          name,
+          email,
+          phone: res.user.phoneNumber,
+          authMethod: "Phone OTP",
+          createdAt: serverTimestamp(),
+          history: {},
+          notifications: [{
+            title: `Welcome to MS Prime Chronicles, ${name}!`,
+            text: "Your phone-verified reader account is active.",
+            time: new Date().toLocaleDateString()
+          }]
+        }, { merge: true });
+        closeAuthModal();
+      } catch (err) {
+        msg.style.color = "#f87171";
+        msg.textContent = "Invalid OTP code. Please try again.";
+      }
+    };
+
+    // Scroll Progress + Auto Save Reading Position
+    let scrollTimer;
     window.addEventListener("scroll", () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      const top = window.scrollY;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = height > 0 ? Math.min(100, Math.round((top / height) * 100)) : 0;
       document.getElementById("progress-bar").style.width = pct + "%";
+
+      if (activeStoryId && currentUser) {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          saveReadingProgress(activeStoryId, pct, top);
+        }, 1200);
+      }
     });
 
-    updateRankUI();
-    filterStories();
+    loadFirestoreStories();
+    renderCards();
   </script>
 </body>
 </html>
