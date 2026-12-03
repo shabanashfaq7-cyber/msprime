@@ -1,1183 +1,751 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MS Prime Technologies — Bespoke Digital Architecture & Store | Dubai</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<style>
-  :root {
-    --bg: #03050a;
-    --surface: #090d16;
-    --gold: #d4af37;
-    --gold-light: #f3e5ab;
-    --emerald: #10b981;
-    --amber: #f59e0b;
-    --danger: #ef4444;
-    --text: #f8fafc;
-    --muted: #8b9bb4;
-    --border: rgba(212, 175, 55, 0.22);
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MS Prime Chronicles | Forgotten History & Dark Mysteries</title>
+  <meta name="description" content="Uncovering forgotten history, dark mysteries, and untold true stories from around the world. Official digital archive of MS Prime Chronicles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070709;
+      --bg-card: #101015;
+      --bg-card-hover: #17171f;
+      --gold: #d4af37;
+      --gold-light: #f3d778;
+      --amber: #c96418;
+      --text-main: #f4f2ed;
+      --text-muted: #9e9b93;
+      --border-subtle: rgba(212, 175, 55, 0.22);
+    }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; }
-  body { overflow-x: hidden; background: var(--bg); }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  .cursor-ring {
-    position: fixed; width: 36px; height: 36px; border: 1px solid rgba(212, 175, 55, 0.6);
-    border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
-    transition: width 0.2s, height 0.2s; mix-blend-mode: difference;
-  }
-  @media (max-width: 860px) { .cursor-ring { display: none; } }
+    html {
+      scroll-behavior: smooth;
+    }
 
-  #luxuryCanvas {
-    position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.55;
-  }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
 
-  /* Header */
-  header {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    padding: 16px 32px; display: flex; justify-content: space-between; align-items: center;
-    background: rgba(3, 5, 10, 0.88); backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(212, 175, 55, 0.14);
-  }
-  .logo {
-    display: flex; align-items: center; gap: 11px; text-decoration: none; color: #fff;
-    font-weight: 800; font-size: 16px; letter-spacing: 1px; text-transform: uppercase;
-  }
-  .logo-monogram {
-    width: 35px; height: 35px; border: 1px solid var(--gold); border-radius: 50%;
-    display: grid; place-items: center; font-family: 'Cormorant Garamond', serif;
-    font-size: 17px; font-weight: 700; color: var(--gold);
-  }
-  .logo span { color: var(--gold); font-weight: 400; }
-  .nav-links { display: flex; gap: 24px; align-items: center; }
-  .nav-links a {
-    color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 600;
-    letter-spacing: 1.3px; text-transform: uppercase; transition: 0.3s;
-  }
-  .nav-links a:hover { color: var(--gold-light); }
+    /* Top Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: linear-gradient(to bottom, rgba(7,7,9,0.95), rgba(7,7,9,0.65), transparent);
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-  .btn-luxury {
-    padding: 11px 22px; border: 1px solid var(--gold); border-radius: 99px;
-    background: linear-gradient(135deg, rgba(212,175,55,0.22), rgba(212,175,55,0.06));
-    color: var(--gold-light) !important; font-size: 12px !important; font-weight: 700 !important;
-    letter-spacing: 1.3px; text-transform: uppercase; text-decoration: none; cursor: pointer;
-    transition: 0.3s; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  }
-  .btn-luxury:hover { background: var(--gold); color: #03050a !important; box-shadow: 0 0 28px rgba(212, 175, 55, 0.45); }
-  .btn-luxury:disabled { opacity: 0.38; cursor: not-allowed; pointer-events: none; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
 
-  .cart-pill {
-    background: var(--gold); color: #03050a; border: none; padding: 10px 18px;
-    border-radius: 99px; font-weight: 800; font-size: 12px; cursor: pointer;
-    display: flex; align-items: center; gap: 6px;
-  }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 14px;
+      background: rgba(212, 175, 55, 0.08);
+    }
 
-  /* 1. HERO PORTAL */
-  .hero-portal { position: relative; height: 185vh; z-index: 2; }
-  .sticky-stage {
-    position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden;
-    display: flex; align-items: center; justify-content: center; padding-top: 50px;
-  }
-  .portal-frame {
-    position: relative; width: 82vw; height: 76vh; border-radius: 26px; overflow: hidden;
-    border: 1px solid rgba(212, 175, 55, 0.35); box-shadow: 0 35px 90px rgba(0,0,0,0.9);
-  }
-  .portal-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .portal-img.night { opacity: 0; filter: brightness(0.75); }
-  .portal-overlay {
-    position: absolute; inset: 0;
-    background: radial-gradient(circle at center, rgba(3,5,10,0.4) 0%, rgba(3,5,10,0.9) 100%);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 24px;
-  }
-  .eyebrow {
-    font-size: 11px; letter-spacing: 3.2px; text-transform: uppercase; color: var(--gold);
-    margin-bottom: 14px; font-weight: 700;
-  }
-  .hero-title {
-    font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 5.8vw, 76px);
-    font-weight: 700; line-height: 1.05; max-width: 940px; margin-bottom: 18px;
-    background: linear-gradient(180deg, #ffffff 20%, #d4af37 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .hero-sub { max-width: 560px; color: #cbd5e1; font-size: 15px; margin-bottom: 28px; line-height: 1.6; }
+    .brand-name {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 16px;
+      color: var(--gold-light);
+    }
 
-  /* 2. MANIFESTO */
-  .manifesto-sec { position: relative; z-index: 2; max-width: 1080px; margin: 0 auto; padding: 110px 28px; }
-  .manifesto-text {
-    font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4.3vw, 54px);
-    line-height: 1.25; font-weight: 600; color: rgba(255,255,255,0.18);
-  }
-  .manifesto-text span { transition: color 0.25s ease; }
-  .manifesto-text span.lit { color: #ffffff; }
-  .manifesto-text span.gold-word.lit { color: var(--gold); }
+    nav {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
 
-  /* 3. DIGITAL STORE */
-  .store-sec { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 80px 24px; }
-  .sec-header { text-align: center; max-width: 680px; margin: 0 auto 40px; }
-  .sec-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4.5vw, 52px); margin-bottom: 12px; }
-  .sec-header p { color: var(--muted); font-size: 15px; }
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.25s;
+    }
 
-  .store-filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 34px; }
-  .s-filter {
-    padding: 9px 20px; border-radius: 99px; border: 1px solid var(--border);
-    background: rgba(9,13,22,0.85); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: 0.25s;
-  }
-  .s-filter.active, .s-filter:hover { background: var(--gold); color: #03050a; border-color: var(--gold); }
+    nav a:hover {
+      color: var(--gold-light);
+    }
 
-  .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
-  .prod-card {
-    background: linear-gradient(160deg, rgba(13,19,34,0.94), rgba(6,9,17,0.98));
-    border: 1px solid var(--border); border-radius: 22px; overflow: hidden;
-    display: flex; flex-direction: column; justify-content: space-between; transition: 0.35s;
-  }
-  .prod-card:hover { border-color: var(--gold); transform: translateY(-5px); }
-  .prod-img-wrap { position: relative; height: 200px; overflow: hidden; background: #0b1120; }
-  .prod-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
-  .prod-card:hover .prod-img-wrap img { transform: scale(1.06); }
-  .stock-badge {
-    position: absolute; top: 14px; right: 14px; padding: 5px 12px; border-radius: 99px;
-    font-size: 11px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
-  }
-  .in-stock { background: rgba(16, 185, 129, 0.22); border: 1px solid var(--emerald); color: #34d399; backdrop-filter: blur(8px); }
-  .out-stock { background: rgba(239, 68, 68, 0.25); border: 1px solid var(--danger); color: #fca5a5; backdrop-filter: blur(8px); }
-  .prod-body { padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-  .prod-cat { font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
-  .prod-body h3 { font-size: 19px; margin: 6px 0 10px; font-weight: 700; }
-  .prod-body p { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; line-height: 1.55; }
-  .prod-footer {
-    display: flex; justify-content: space-between; align-items: center; padding-top: 15px;
-    border-top: 1px solid rgba(255,255,255,0.08);
-  }
-  .price-tag strong { font-size: 21px; color: #fff; font-weight: 800; }
-  .price-tag s { font-size: 13px; color: var(--muted); margin-left: 6px; }
+    /* Hero Section matching reference layout */
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      padding: 130px 6% 60px;
+      background:
+        radial-gradient(circle at 75% 42%, rgba(212, 175, 55, 0.16), transparent 45%),
+        linear-gradient(90deg, #070709 38%, rgba(7, 7, 9, 0.72) 68%, rgba(7, 7, 9, 0.35) 100%),
+        url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=80') center right / cover no-repeat;
+    }
 
-  /* 4. SELECTED DEPLOYMENTS SHOWCASE */
-  .showcase-sec {
-    position: relative; z-index: 2; max-width: 1200px; margin: 40px auto; padding: 70px 24px;
-    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-  }
-  .deploy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
-  .h-card {
-    height: 400px; border-radius: 22px; overflow: hidden; position: relative;
-    border: 1px solid var(--border); background: var(--surface);
-    display: flex; flex-direction: column; justify-content: flex-end; padding: 26px; transition: 0.35s;
-  }
-  .h-card:hover { border-color: var(--gold); transform: translateY(-5px); }
-  .h-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; transition: 0.5s; }
-  .h-card:hover img { transform: scale(1.06); opacity: 0.6; }
-  .h-card-grad { position: absolute; inset: 0; background: linear-gradient(to top, #03050a 22%, rgba(3,5,10,0.15) 75%); }
-  .h-num { position: absolute; top: 20px; right: 24px; font-family: 'Cormorant Garamond', serif; font-size: 38px; color: rgba(212,175,55,0.55); z-index: 2; }
-  .h-content { position: relative; z-index: 2; }
+    .hero-content {
+      max-width: 680px;
+      z-index: 2;
+    }
 
-  /* 5. CONCIERGE INQUIRY */
-  .concierge-sec {
-    position: relative; z-index: 2; max-width: 1160px; margin: 80px auto; padding: 46px;
-    border-radius: 28px; background: linear-gradient(145deg, rgba(12,18,32,0.92), rgba(5,8,16,0.96));
-    border: 1px solid var(--border); display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 44px;
-  }
-  .concierge-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; margin: 10px 0 14px; }
-  .c-detail { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.08); }
-  .c-detail small { display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
-  .c-detail a, .c-detail strong { color: #fff; font-size: 15px; text-decoration: none; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
 
-  .lux-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .lux-input {
-    width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14);
-    background: rgba(3,5,10,0.88); color: #fff; font-size: 14px; outline: none;
-  }
-  .lux-input:focus { border-color: var(--gold); }
-  .full { grid-column: 1 / -1; }
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: 1.5px;
+      color: #ffffff;
+      margin-bottom: 22px;
+      text-transform: uppercase;
+      text-shadow: 0 6px 30px rgba(0, 0, 0, 0.85);
+    }
 
-  /* CART DRAWER */
-  .drawer-backdrop {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.84); z-index: 500;
-    justify-content: flex-end; backdrop-filter: blur(6px);
-  }
-  .drawer-panel {
-    width: 100%; max-width: 450px; background: #080c16; height: 100%; border-left: 1px solid var(--gold);
-    padding: 26px; overflow-y: auto; display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .cart-item-row {
-    display: flex; justify-content: space-between; align-items: center; padding: 12px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13.5px;
-  }
+    .hero p {
+      color: #cfc9bc;
+      font-size: 16px;
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
 
-  /* OWNER ADMIN CONSOLE & PRODUCTION LOGIN (?admin=1) */
-  #ownerAdminModal {
-    display: none; position: fixed; inset: 0; background: rgba(3,5,10,0.98); z-index: 900;
-    overflow-y: auto; padding: 24px;
-  }
-  .login-card {
-    max-width: 420px; margin: 8vh auto; background: #0b1120; border: 1px solid var(--gold);
-    border-radius: 22px; padding: 34px; box-shadow: 0 30px 80px rgba(0,0,0,0.85);
-  }
-  .admin-box {
-    display: none; max-width: 1120px; margin: 0 auto; background: #0b1120; border: 1px solid var(--gold);
-    border-radius: 22px; padding: 28px;
-  }
-  .stats-bar {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 26px;
-  }
-  .stat-card {
-    background: #040711; border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px;
-  }
-  .stat-card small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 6px; }
-  .stat-card strong { font-size: 30px; font-weight: 800; }
-  .admin-row {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-    padding: 15px; background: #040711; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; margin-bottom: 10px;
-  }
-  .status-pill {
-    padding: 4px 12px; border-radius: 99px; font-size: 11px; font-weight: 800; text-transform: uppercase;
-  }
-  .st-pending { background: rgba(245, 158, 11, 0.18); border: 1px solid var(--amber); color: #fbbf24; }
-  .st-delivered { background: rgba(16, 185, 129, 0.18); border: 1px solid var(--emerald); color: #34d399; }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
 
-  footer {
-    position: relative; z-index: 2; border-top: 1px solid var(--border);
-    padding: 34px 24px; text-align: center; color: var(--muted); font-size: 12.5px;
-  }
+    .btn-outline {
+      padding: 13px 30px;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      background: rgba(7, 7, 9, 0.45);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
 
-  @media (max-width: 900px) {
-    header { padding: 14px 18px; }
-    .nav-links a { display: none; }
-    .portal-frame { width: 92vw; height: 74vh; }
-    .concierge-sec { grid-template-columns: 1fr; padding: 28px 20px; }
-    .lux-form { grid-template-columns: 1fr; }
-  }
-</style>
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .btn-primary {
+      padding: 13px 30px;
+      border: none;
+      background: var(--amber);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .btn-primary:hover {
+      background: #e0721f;
+      transform: translateY(-1px);
+    }
+
+    /* Featured Chronicles Strip (Bottom of Hero like reference) */
+    .chronicles-strip {
+      padding: 20px 6% 80px;
+      background: linear-gradient(to bottom, rgba(7,7,9,0.92), var(--bg-dark));
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 18px;
+      font-weight: 500;
+      color: #ffffff;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.35);
+      margin-bottom: 26px;
+      padding-right: 40px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .story-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s, border-color 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .card-img {
+      height: 175px;
+      width: 100%;
+      object-fit: cover;
+      filter: brightness(0.88) contrast(1.08);
+    }
+
+    .card-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-meta {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .card-excerpt {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .card-read {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Reader Modal for Full Articles */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 999;
+      overflow-y: auto;
+      padding: 40px 16px;
+    }
+
+    .modal-box {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #0e0e13;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 36px 32px;
+      position: relative;
+    }
+
+    .close-btn {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: #1b1b24;
+      color: #fff;
+      border: 1px solid var(--border-subtle);
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .close-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .article-content h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 28px;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .article-content h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 19px;
+      color: #ffffff;
+      margin: 26px 0 10px;
+    }
+
+    .article-content p {
+      color: #d6d2c8;
+      margin-bottom: 16px;
+      font-size: 15.5px;
+    }
+
+    .article-content ul {
+      margin: 12px 0 18px 22px;
+      color: #d6d2c8;
+    }
+
+    .article-content li {
+      margin-bottom: 8px;
+    }
+
+    /* Q&A Section */
+    .qa-section {
+      padding: 75px 6%;
+      background: #0a0a0e;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .qa-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .qa-header {
+      margin-bottom: 34px;
+    }
+
+    .qa-header span {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .qa-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 30px;
+      margin-top: 6px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .faq-question span.icon {
+      color: var(--gold);
+      font-size: 20px;
+      font-weight: 400;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 24px 20px;
+      color: var(--text-muted);
+      font-size: 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 14px;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    /* Contact & Footer (Only Email & Address) */
+    .contact-section {
+      padding: 70px 6% 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 28px;
+      border-radius: 8px;
+    }
+
+    .contact-box h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .contact-box p, .contact-box a {
+      color: #e2dfd7;
+      font-size: 15px;
+      text-decoration: none;
+    }
+
+    .contact-box a:hover {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 6% 40px;
+      color: var(--text-muted);
+      font-size: 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    footer .legal-links {
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    footer .legal-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    footer .legal-links a:hover {
+      color: var(--gold);
+    }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .hero { padding-top: 110px; min-height: 72vh; }
+      .modal-box { padding: 24px 18px; }
+    }
+  </style>
 </head>
 <body>
 
-<div class="cursor-ring" id="cursorRing"></div>
-<canvas id="luxuryCanvas"></canvas>
+  <!-- Header -->
+  <header>
+    <a href="#" class="brand">
+      <div class="brand-icon">MS</div>
+      <div class="brand-name">MS PRIME CHRONICLES</div>
+    </a>
+    <nav>
+      <a href="#chronicles">Chronicles</a>
+      <a href="#qa">Q&amp;A</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>
+    </nav>
+  </header>
 
-<header>
-  <a href="#" class="logo">
-    <div class="logo-monogram">MS</div>
-    MS Prime <span>Technologies</span>
-  </a>
-  <nav class="nav-links">
-    <a href="#store">Digital Store</a>
-    <a href="#showcase">Live Systems</a>
-    <a href="#contact">Custom Build</a>
-    <button class="cart-pill" onclick="toggleCart(true)">🛒 Cart (<span id="cartCount">0</span>)</button>
-  </nav>
-</header>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">Forgotten Past • Dark Mysteries</span>
+      <h1>Welcome to<br>MS Prime Chronicles</h1>
+      <p>History books rarely tell the full story. Explore verified historical mysteries, unexplained phenomena, and spine-chilling true events from across the centuries.</p>
+      <div class="hero-buttons">
+        <button class="btn-outline" onclick="openArticle('dancing-plague')">Read Latest Case</button>
+        <a href="#chronicles" class="btn-primary">Explore Archives</a>
+      </div>
+    </div>
+  </section>
 
-<!-- 1. HERO PORTAL -->
-<section class="hero-portal" id="heroPortal">
-  <div class="sticky-stage">
-    <div class="portal-frame" id="portalFrame">
-      <img class="portal-img day" id="portalDay" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1800&q=85" alt="Dubai Skyline">
-      <img class="portal-img night" id="portalNight" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85" alt="Luxury Interior">
-      <div class="portal-overlay">
-        <div class="eyebrow">Dubai, UAE • Bespoke Web Architecture & Digital Store</div>
-        <h1 class="hero-title">Luxury Web Systems & Ready-to-Launch Digital Solutions.</h1>
-        <p class="hero-sub">Commission a bespoke interactive flagship or order turnkey websites, POS engines, and cloud setups directly from our store.</p>
-        <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
-          <a href="#store" class="btn-luxury">Explore Digital Store</a>
-          <a href="#contact" class="btn-luxury" style="background:rgba(255,255,255,0.06);">Custom Inquiry</a>
+  <!-- Chronicles Strip (4 Featured Stories) -->
+  <section class="chronicles-strip" id="chronicles">
+    <div class="section-label">Featured Chronicles</div>
+
+    <div class="cards-grid">
+      <!-- Card 1 -->
+      <article class="story-card" onclick="openArticle('dancing-plague')">
+        <img class="card-img" src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80" alt="1518 Dancing Plague">
+        <div class="card-body">
+          <div>
+            <div class="card-meta">July 1518 • Alsace</div>
+            <h3 class="card-title">The Terrifying Mystery of the 1518 Dancing Plague</h3>
+            <p class="card-excerpt">Over 400 citizens in Strasbourg began dancing uncontrollably without music—and dozens danced until their hearts gave out.</p>
+          </div>
+          <span class="card-read">Read Full Article →</span>
         </div>
-      </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="story-card" onclick="openArticle('roanoke')">
+        <img class="card-img" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="Lost Colony of Roanoke">
+        <div class="card-body">
+          <div>
+            <div class="card-meta">August 1590 • North Carolina</div>
+            <h3 class="card-title">The Vanished Colony of Roanoke: One Word Left Behind</h3>
+            <p class="card-excerpt">115 English settlers disappeared without a trace of battle—leaving only the cryptic word "CROATOAN" carved into a wooden post.</p>
+          </div>
+          <span class="card-read">Read Full Article →</span>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="story-card" onclick="openArticle('mary-celeste')">
+        <img class="card-img" src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=800&q=80" alt="Mary Celeste Ghost Ship">
+        <div class="card-body">
+          <div>
+            <div class="card-meta">December 1872 • Atlantic Ocean</div>
+            <h3 class="card-title">The Ghost Ship Mary Celeste: Found Adrift With Cargo Intact</h3>
+            <p class="card-excerpt">Discovered under partial sail near the Azores with six months of food still onboard, yet every single crew member had vanished.</p>
+          </div>
+          <span class="card-read">Read Full Article →</span>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="story-card" onclick="openArticle('dyatlov')">
+        <img class="card-img" src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=800&q=80" alt="Dyatlov Pass Incident">
+        <div class="card-body">
+          <div>
+            <div class="card-meta">February 1959 • Ural Mountains</div>
+            <h3 class="card-title">The Dyatlov Pass Incident: Why Nine Hikers Fled Into Freezing Night</h3>
+            <p class="card-excerpt">Experienced mountaineers cut their tent open from the inside and ran barefoot into sub-zero snowstorms.</p>
+          </div>
+          <span class="card-read">Read Full Article →</span>
+        </div>
+      </article>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- 2. SCROLL-LIT MANIFESTO -->
-<section class="manifesto-sec" id="vision">
-  <p class="manifesto-text" id="manifestoText">
-    <span>Ordinary</span> <span>websites</span> <span>fade</span> <span>away.</span>
-    <span>We</span> <span>engineer</span> <span class="gold-word">bespoke</span> <span class="gold-word">digital</span> <span class="gold-word">flagships</span>
-    <span>and</span> <span>turnkey</span> <span>commerce</span> <span>systems</span>
-    <span>built</span> <span>for</span> <span>speed,</span> <span>prestige,</span> <span>and</span> <span>0%</span> <span>platform</span> <span>fees.</span>
-  </p>
-</section>
-
-<!-- 3. REAL-TIME FIRESTORE DIGITAL STORE -->
-<section class="store-sec" id="store">
-  <div class="sec-header">
-    <div class="eyebrow">MS Prime Digital Store</div>
-    <h2>Turnkey Websites, POS & Tech Packages</h2>
-    <p>Select ready-made systems or setup packages below. Live pricing and availability updated in real time.</p>
-  </div>
-
-  <div class="store-filters">
-    <button class="s-filter active" onclick="setStoreFilter('All', this)">All Solutions</button>
-    <button class="s-filter" onclick="setStoreFilter('Web Templates', this)">Website Templates</button>
-    <button class="s-filter" onclick="setStoreFilter('POS & Apps', this)">POS & Web Apps</button>
-    <button class="s-filter" onclick="setStoreFilter('Setup & Add-Ons', this)">Setup & Add-Ons</button>
-  </div>
-
-  <div class="store-grid" id="storeGrid">
-    <p style="text-align:center; color:var(--gold); grid-column:1/-1;">Loading live catalog...</p>
-  </div>
-</section>
-
-<!-- 4. SELECTED DEPLOYMENTS -->
-<section class="showcase-sec" id="showcase">
-  <div class="sec-header">
-    <div class="eyebrow">Selected Deployments</div>
-    <h2>Built for Real UAE Businesses</h2>
-    <p>Custom cloud applications and zero-commission platforms engineered for speed and daily reliability.</p>
-  </div>
-  <div class="deploy-grid">
-    <div class="h-card">
-      <div class="h-num">01</div>
-      <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" alt="Residential Directory">
-      <div class="h-card-grad"></div>
-      <div class="h-content">
-        <span class="eyebrow">Cloud Portal</span>
-        <h3 style="font-size:21px; margin:6px 0 8px;">272-Unit Tower Directory</h3>
-        <p style="font-size:13px; color:#cbd5e1;">Real-time Firebase directory with role-based permissions and instant search across 27 floors.</p>
-      </div>
-    </div>
-
-    <div class="h-card">
-      <div class="h-num">02</div>
-      <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80" alt="Restaurant POS">
-      <div class="h-card-grad"></div>
-      <div class="h-content">
-        <span class="eyebrow">0% Commission POS</span>
-        <h3 style="font-size:21px; margin:6px 0 8px;">Direct Ordering & Kitchen Engine</h3>
-        <p style="font-size:13px; color:#cbd5e1;">Automated weekly schedules, thermal receipt printing, and anti-prank security controls.</p>
-      </div>
-    </div>
-
-    <div class="h-card">
-      <div class="h-num">03</div>
-      <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80" alt="Real Estate">
-      <div class="h-card-grad"></div>
-      <div class="h-content">
-        <span class="eyebrow">Luxury Real Estate</span>
-        <h3 style="font-size:21px; margin:6px 0 8px;">Interactive Property Flagships</h3>
-        <p style="font-size:13px; color:#cbd5e1;">High-converting visual showcases for Dubai property brokers and developers.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. CUSTOM PROJECT INQUIRY -->
-<section class="concierge-sec" id="contact">
-  <div>
-    <div class="eyebrow">Private Concierge</div>
-    <h2 class="concierge-title">Need Something 100% Custom?</h2>
-    <p style="color:var(--muted); font-size:14px;">Tell us your vision. Inquiries transmit directly to our official inbox for immediate consultation.</p>
-
-    <div class="c-detail">
-      <small>Direct Dubai Line</small>
-      <a href="tel:+971506745272"><strong>+971 50 674 5272</strong></a>
-    </div>
-    <div class="c-detail">
-      <small>Official Inquiries Email</small>
-      <a href="mailto:shabanashfaq7@gmail.com"><strong>shabanashfaq7@gmail.com</strong></a>
-    </div>
-    <div class="c-detail">
-      <small>Location</small>
-      <strong>Jumeirah Lakes Towers (JLT), Dubai, UAE</strong>
-    </div>
-  </div>
-
-  <div>
-    <form id="luxInquiryForm" onsubmit="handleLuxSubmit(event)">
-      <div class="lux-form">
-        <input type="text" id="lName" class="lux-input" placeholder="Your Full Name *" required>
-        <input type="email" id="lEmail" class="lux-input" placeholder="Your Email Address *" required>
-        <input type="tel" id="lPhone" class="lux-input" placeholder="Phone Number (+971...) *" required>
-        <select id="lScope" class="lux-input">
-          <option value="Bespoke Luxury Website">Bespoke Luxury Website</option>
-          <option value="Custom Web Application / Portal">Custom Web Application / Portal</option>
-          <option value="Restaurant / E-Commerce POS">Restaurant / E-Commerce POS</option>
-          <option value="Real Estate / Booking System">Real Estate / Booking System</option>
-        </select>
-        <textarea id="lNote" class="lux-input full" rows="4" placeholder="Describe your business and required features..." required></textarea>
-      </div>
-      <button type="submit" id="lBtn" class="btn-luxury" style="width:100%; margin-top:18px; padding:15px;">
-        Transmit Project Inquiry →
-      </button>
-      <div id="lStatus" style="display:none; margin-top:14px; padding:12px; border-radius:10px; border:1px solid var(--gold); color:var(--gold-light); font-size:13px;"></div>
-    </form>
-  </div>
-</section>
-
-<footer>
-  © 2026 <strong>MS Prime Technologies</strong> • Dubai, UAE • <a href="mailto:shabanashfaq7@gmail.com" style="color:var(--gold); text-decoration:none;">shabanashfaq7@gmail.com</a> • +971 50 674 5272
-</footer>
-
-<!-- ================= SHOPPING CART & ORDER DRAWER ================= -->
-<div class="drawer-backdrop" id="cartDrawer">
-  <div class="drawer-panel">
-    <div>
-      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:16px;">
-        <h3 style="font-family:'Cormorant Garamond',serif; font-size:28px; color:var(--gold);">Your Order</h3>
-        <button onclick="toggleCart(false)" style="background:none; border:none; color:#fff; font-size:22px; cursor:pointer;">✕</button>
-      </div>
-      <div id="cartItemsList"></div>
-    </div>
-
-    <div style="margin-top:20px; border-top:1px solid var(--border); padding-top:16px;">
-      <div style="display:flex; justify-content:space-between; font-size:18px; font-weight:800; margin-bottom:16px;">
-        <span>Total Amount</span>
-        <span style="color:var(--gold);" id="cartTotal">AED 0</span>
+  <!-- Q&A Section -->
+  <section class="qa-section" id="qa">
+    <div class="qa-container">
+      <div class="qa-header">
+        <span>Frequently Asked</span>
+        <h2>Historical Archive &amp; Channel Q&amp;A</h2>
       </div>
 
-      <form id="checkoutForm" onsubmit="submitStoreOrder(event)" style="display:flex; flex-direction:column; gap:10px;">
-        <input type="text" id="oName" class="lux-input" placeholder="Your Full Name *" required>
-        <input type="email" id="oEmail" class="lux-input" placeholder="Your Email Address *" required>
-        <input type="tel" id="oPhone" class="lux-input" placeholder="Phone Number (+971...) *" required>
-        <textarea id="oNotes" class="lux-input" rows="2" placeholder="Any specific requirement (Optional)"></textarea>
-
-        <button type="submit" id="orderSubmitBtn" class="btn-luxury" style="width:100%; padding:14px; margin-top:6px;">
-          Place Order →
+      <div class="faq-item active">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Are the stories featured on MS Prime Chronicles based on real historical records?</span>
+          <span class="icon">−</span>
         </button>
-      </form>
-
-      <div id="orderConfirmMsg" style="display:none; margin-top:14px; padding:14px; border-radius:12px; background:rgba(16,185,129,0.16); border:1px solid var(--emerald); color:#34d399; font-size:13px; line-height:1.55;"></div>
-      <button type="button" id="clientPdfBtn" class="btn-luxury" style="display:none; width:100%; margin-top:10px; padding:12px;" onclick="downloadLastClientInvoice()">
-        📄 Download Official PDF Invoice
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- ================= PRODUCTION OWNER PORTAL (?admin=1) ================= -->
-<div id="ownerAdminModal">
-  <!-- Clean Production Login Box -->
-  <div class="login-card" id="adminLoginBox">
-    <div style="text-align:center; margin-bottom:24px;">
-      <div class="logo-monogram" style="margin:0 auto 12px; width:46px; height:46px; font-size:20px;">MS</div>
-      <div class="eyebrow" style="margin-bottom:6px;">Restricted Access</div>
-      <h2 style="font-family:'Cormorant Garamond',serif; font-size:30px;">Executive Control Portal</h2>
-    </div>
-    <form onsubmit="verifyAdminLogin(event)" style="display:flex; flex-direction:column; gap:14px;">
-      <input type="text" id="loginUser" class="lux-input" placeholder="Username" required autocomplete="off">
-      <input type="password" id="loginPass" class="lux-input" placeholder="Password" required>
-      <button type="submit" class="btn-luxury" style="width:100%; padding:14px;">Sign In →</button>
-    </form>
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px; font-size:12.5px;">
-      <button type="button" onclick="sendForgotCredentials()" style="background:none; border:none; color:var(--gold); cursor:pointer; text-decoration:underline;">Forgot Username / Password?</button>
-      <a href="#" onclick="window.location.href=window.location.pathname; return false;" style="color:var(--muted); text-decoration:none;">← Back to Site</a>
-    </div>
-    <div id="loginFeedback" style="display:none; margin-top:14px; padding:11px; border-radius:10px; font-size:12.5px; line-height:1.5;"></div>
-  </div>
-
-  <!-- Authenticated Admin Dashboard -->
-  <div class="admin-box" id="adminDashboardBox">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--border);">
-      <div>
-        <span class="eyebrow" style="margin:0;">MS Prime Technologies</span>
-        <h2 style="font-family:'Cormorant Garamond',serif; font-size:32px;">Operations, Orders & Store Control</h2>
-      </div>
-      <button class="btn-luxury" onclick="window.location.href=window.location.pathname">Sign Out</button>
-    </div>
-
-    <!-- Live Order Statistics -->
-    <div class="stats-bar">
-      <div class="stat-card">
-        <small>Total Orders Received</small>
-        <strong style="color:#fff;" id="statTotalOrders">0</strong>
-      </div>
-      <div class="stat-card">
-        <small>Pending Orders</small>
-        <strong style="color:var(--amber);" id="statPendingOrders">0</strong>
-      </div>
-      <div class="stat-card">
-        <small>Delivered Orders</small>
-        <strong style="color:var(--emerald);" id="statDeliveredOrders">0</strong>
-      </div>
-    </div>
-
-    <!-- Client Orders Management & PDF Invoice -->
-    <div style="background:#040711; border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:24px;">
-      <h4 style="color:var(--gold); margin-bottom:12px;">Client Orders (Status Control & PDF Invoices)</h4>
-      <div id="adminOrdersList">
-        <p style="color:var(--muted); font-size:13px;">Loading orders...</p>
-      </div>
-    </div>
-
-    <!-- Add New Product -->
-    <div style="background:#040711; border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:24px;">
-      <h4 style="color:var(--gold); margin-bottom:12px;">+ Add New Product / Service Package</h4>
-      <div class="lux-form">
-        <input type="text" id="newTitle" class="lux-input" placeholder="Product Title (e.g. Luxury Real Estate Website)">
-        <select id="newCat" class="lux-input">
-          <option value="Web Templates">Web Templates</option>
-          <option value="POS & Apps">POS & Apps</option>
-          <option value="Setup & Add-Ons">Setup & Add-Ons</option>
-        </select>
-        <input type="number" id="newPrice" class="lux-input" placeholder="Selling Price in AED (e.g. 599)">
-        <input type="number" id="newOldPrice" class="lux-input" placeholder="Original Price in AED (Optional, e.g. 999)">
-        <input type="text" id="newImg" class="lux-input full" placeholder="Product Image URL (Optional)">
-        <input type="text" id="newDesc" class="lux-input full" placeholder="Short description of what client gets">
-      </div>
-      <button class="btn-luxury" style="margin-top:14px;" onclick="addCloudProduct()">Publish Product Live</button>
-    </div>
-
-    <!-- Live Product Inventory & Price Control -->
-    <div style="background:#040711; border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:24px;">
-      <h4 style="color:var(--gold); margin-bottom:12px;">Live Store Inventory (Edit AED Price or Out of Stock)</h4>
-      <div id="adminProductsList"></div>
-    </div>
-
-    <!-- Admin Username & Password Settings -->
-    <div style="background:#040711; border:1px solid var(--border); border-radius:16px; padding:18px;">
-      <h4 style="color:var(--gold); margin-bottom:10px;">Security: Change Admin Username & Password</h4>
-      <div class="lux-form">
-        <input type="text" id="updAdminUser" class="lux-input" placeholder="New Username">
-        <input type="password" id="updAdminPass" class="lux-input" placeholder="New Password">
-      </div>
-      <button class="btn-luxury" style="margin-top:12px;" onclick="updateAdminCredentials()">Update Credentials</button>
-    </div>
-  </div>
-</div>
-
-<!-- FIREBASE SDK + APP LOGIC -->
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import {
-    getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc,
-    onSnapshot, getDocs
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyCL7DVfUmr61n5TikllW5GDDySeLjvBGIY",
-    authDomain: "msprime-store.firebaseapp.com",
-    projectId: "msprime-store",
-    storageBucket: "msprime-store.firebasestorage.app",
-    messagingSenderId: "372878008446",
-    appId: "1:372878008446:web:7e4e11fd3ebd35136b382f",
-    measurementId: "G-9CPDSGV20K"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-
-  let products = [];
-  let allOrders = [];
-  let cart = [];
-  let activeStoreCat = 'All';
-  let lastPlacedOrder = null;
-  let adminCreds = { username: "shaban", password: "msprime2026" };
-
-  const defaultCatalog = [
-    {
-      title: "0% Commission Restaurant & Cafe POS System",
-      category: "POS & Apps",
-      price: 799,
-      oldPrice: 1299,
-      inStock: true,
-      img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80",
-      desc: "Complete online ordering website + live kitchen POS, thermal receipt printing, automated timings, and full admin control.",
-      createdAt: 1700000006
-    },
-    {
-      title: "Ultra-Luxury Corporate & Agency Website",
-      category: "Web Templates",
-      price: 699,
-      oldPrice: 1100,
-      inStock: true,
-      img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80",
-      desc: "High-speed scrollytelling website with interactive animations, custom domain setup, SSL security, and direct email inquiry.",
-      createdAt: 1700000005
-    },
-    {
-      title: "Real Estate & Residential Directory Portal",
-      category: "POS & Apps",
-      price: 999,
-      oldPrice: 1500,
-      inStock: true,
-      img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
-      desc: "Cloud-powered property or building directory with instant apartment/unit search, staff access roles, and mobile PWA.",
-      createdAt: 1700000004
-    },
-    {
-      title: "Salon, Clinic & Service Booking Website",
-      category: "Web Templates",
-      price: 499,
-      oldPrice: 850,
-      inStock: true,
-      img: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80",
-      desc: "Sleek service showcase website with appointment booking form, service price list, and Google Maps integration.",
-      createdAt: 1700000003
-    },
-    {
-      title: "Custom Domain + SSL + Hosting Complete Setup",
-      category: "Setup & Add-Ons",
-      price: 199,
-      oldPrice: 350,
-      inStock: true,
-      img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80",
-      desc: "Full DNS configuration, HTTPS SSL certificate activation, and fast cloud hosting deployment within 24 hours.",
-      createdAt: 1700000002
-    },
-    {
-      title: "Firebase Real-Time Cloud & Admin Dashboard",
-      category: "Setup & Add-Ons",
-      price: 299,
-      oldPrice: 500,
-      inStock: true,
-      img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
-      desc: "Connect your website to a live cloud database so you can update prices, stock, and content from your phone anytime.",
-      createdAt: 1700000001
-    }
-  ];
-
-  // ================= OFFICIAL BRANDED PDF INVOICE GENERATOR =================
-  window.generatePDFInvoice = (order) => {
-    const { jsPDF } = window.jspdf;
-    const docPdf = new jsPDF();
-
-    docPdf.setFillColor(11, 17, 32);
-    docPdf.rect(0, 0, 210, 44, "F");
-
-    docPdf.setTextColor(212, 175, 55);
-    docPdf.setFont("helvetica", "bold");
-    docPdf.setFontSize(20);
-    docPdf.text("MS PRIME TECHNOLOGIES", 16, 20);
-
-    docPdf.setTextColor(203, 213, 225);
-    docPdf.setFont("helvetica", "normal");
-    docPdf.setFontSize(9.5);
-    docPdf.text("Bespoke Web Architecture & Digital Systems • JLT, Dubai, UAE", 16, 28);
-    docPdf.text("Email: shabanashfaq7@gmail.com  |  Tel: +971 50 674 5272  |  msprime.online", 16, 35);
-
-    docPdf.setTextColor(15, 23, 42);
-    docPdf.setFont("helvetica", "bold");
-    docPdf.setFontSize(16);
-    docPdf.text("OFFICIAL INVOICE", 16, 58);
-
-    const invNo = order.invoiceNo || ("MSP-" + String(order.createdAt || Date.now()).slice(-6));
-    const dateStr = new Date(order.createdAt || Date.now()).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
-    const statusText = (order.status || "Pending").toUpperCase();
-
-    docPdf.setFontSize(10);
-    docPdf.setFont("helvetica", "normal");
-    docPdf.text(`Invoice Number: ${invNo}`, 132, 54);
-    docPdf.text(`Issue Date: ${dateStr}`, 132, 60);
-    docPdf.setFont("helvetica", "bold");
-    docPdf.text(`Status: ${statusText}`, 132, 66);
-
-    docPdf.setDrawColor(212, 175, 55);
-    docPdf.setFillColor(248, 250, 252);
-    docPdf.roundedRect(16, 74, 178, 30, 3, 3, "FD");
-
-    docPdf.setTextColor(100, 116, 139);
-    docPdf.setFontSize(8.5);
-    docPdf.text("BILLED TO CLIENT", 22, 81);
-
-    docPdf.setTextColor(15, 23, 42);
-    docPdf.setFontSize(11);
-    docPdf.setFont("helvetica", "bold");
-    docPdf.text(order.customerName || "Client", 22, 88);
-
-    docPdf.setFont("helvetica", "normal");
-    docPdf.setFontSize(9.5);
-    docPdf.text(`Email: ${order.customerEmail || "-"}   |   Phone: ${order.customerPhone || "-"}`, 22, 95);
-    if (order.notes) {
-      docPdf.text(`Notes: ${String(order.notes).slice(0, 80)}`, 22, 101);
-    }
-
-    let y = 116;
-    docPdf.setFillColor(15, 23, 42);
-    docPdf.rect(16, y, 178, 10, "F");
-    docPdf.setTextColor(255, 255, 255);
-    docPdf.setFont("helvetica", "bold");
-    docPdf.setFontSize(9.5);
-    docPdf.text("DESCRIPTION", 20, y + 6.5);
-    docPdf.text("QTY", 136, y + 6.5);
-    docPdf.text("AMOUNT (AED)", 160, y + 6.5);
-
-    y += 16;
-    docPdf.setTextColor(30, 41, 59);
-    docPdf.setFont("helvetica", "normal");
-
-    const lineItems = Array.isArray(order.lineItems) && order.lineItems.length
-      ? order.lineItems
-      : [{ title: order.items || "Digital Solution Package", qty: 1, subtotal: order.totalAED || 0 }];
-
-    lineItems.forEach((item) => {
-      const titleLines = docPdf.splitTextToSize(item.title, 108);
-      docPdf.text(titleLines, 20, y);
-      docPdf.text(String(item.qty || 1), 138, y);
-      docPdf.text(`AED ${Number(item.subtotal || item.price || 0).toFixed(2)}`, 160, y);
-      y += Math.max(10, titleLines.length * 6 + 4);
-      docPdf.setDrawColor(226, 232, 240);
-      docPdf.line(16, y - 3, 194, y - 3);
-    });
-
-    y += 6;
-    docPdf.setFillColor(254, 249, 235);
-    docPdf.setDrawColor(212, 175, 55);
-    docPdf.roundedRect(120, y, 74, 16, 2, 2, "FD");
-    docPdf.setTextColor(15, 23, 42);
-    docPdf.setFont("helvetica", "bold");
-    docPdf.setFontSize(12);
-    docPdf.text(`TOTAL: AED ${Number(order.totalAED || 0).toFixed(2)}`, 126, y + 10.5);
-
-    y += 32;
-    docPdf.setTextColor(100, 116, 139);
-    docPdf.setFont("helvetica", "normal");
-    docPdf.setFontSize(9);
-    docPdf.text("Thank you for choosing MS Prime Technologies.", 16, y);
-    docPdf.text("Payment & deployment instructions will be coordinated directly via shabanashfaq7@gmail.com.", 16, y + 6);
-
-    docPdf.save(`${invNo}_MSPrime_Invoice.pdf`);
-  };
-
-  window.downloadLastClientInvoice = () => {
-    if (lastPlacedOrder) window.generatePDFInvoice(lastPlacedOrder);
-  };
-
-  window.downloadAdminOrderPDF = (orderId) => {
-    const found = allOrders.find(o => o.id === orderId);
-    if (found) window.generatePDFInvoice(found);
-  };
-
-  // ================= INIT FIRESTORE DATA =================
-  async function initStoreData() {
-    const prodCol = collection(db, "products");
-    try {
-      const snap = await getDocs(prodCol);
-      if (snap.empty) {
-        for (const item of defaultCatalog) {
-          await addDoc(prodCol, item);
-        }
-      }
-    } catch (e) {
-      products = defaultCatalog.map((d, idx) => ({ id: "local_" + idx, ...d }));
-      renderStore();
-    }
-
-    onSnapshot(prodCol, (snapshot) => {
-      products = snapshot.docs
-        .map(d => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      renderStore();
-      renderAdminProducts();
-    }, () => {
-      products = defaultCatalog.map((d, idx) => ({ id: "local_" + idx, ...d }));
-      renderStore();
-    });
-  }
-
-  function renderStore() {
-    const grid = document.getElementById("storeGrid");
-    const list = activeStoreCat === "All" ? products : products.filter(p => p.category === activeStoreCat);
-    if (!list.length) {
-      grid.innerHTML = `<p style="text-align:center; color:var(--muted); grid-column:1/-1;">No items in this category yet.</p>`;
-      return;
-    }
-    grid.innerHTML = list.map(p => `
-      <div class="prod-card">
-        <div class="prod-img-wrap">
-          <img src="${p.img || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80'}" alt="${p.title}">
-          <span class="stock-badge ${p.inStock ? 'in-stock' : 'out-stock'}">
-            ${p.inStock ? '● In Stock' : '✕ Out of Stock'}
-          </span>
-        </div>
-        <div class="prod-body">
-          <div>
-            <div class="prod-cat">${p.category}</div>
-            <h3>${p.title}</h3>
-            <p>${p.desc || ''}</p>
-          </div>
-          <div class="prod-footer">
-            <div class="price-tag">
-              <strong>AED ${p.price}</strong>
-              ${p.oldPrice ? `<s>AED ${p.oldPrice}</s>` : ''}
-            </div>
-            <button class="btn-luxury" ${!p.inStock ? 'disabled' : ''} onclick="addToCart('${p.id}')">
-              ${p.inStock ? '+ Add to Cart' : 'Unavailable'}
-            </button>
-          </div>
+        <div class="faq-answer">
+          Yes. Every chronicle published on MS Prime Chronicles is researched from documented civic archives, maritime logs, expedition reports, and peer-reviewed historical analyses. Where an event remains unsolved, we clearly separate confirmed facts from leading scientific and historical theories.
         </div>
       </div>
-    `).join("");
-  }
 
-  window.setStoreFilter = (cat, btn) => {
-    activeStoreCat = cat;
-    document.querySelectorAll(".s-filter").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderStore();
-  };
-
-  window.addToCart = (id) => {
-    const item = products.find(p => p.id === id);
-    if (!item || !item.inStock) return;
-    const existing = cart.find(c => c.id === id);
-    if (existing) existing.qty += 1;
-    else cart.push({ ...item, qty: 1 });
-    updateCartUI();
-    toggleCart(true);
-  };
-
-  window.removeCartItem = (id) => {
-    cart = cart.filter(c => c.id !== id);
-    updateCartUI();
-  };
-
-  function updateCartUI() {
-    document.getElementById("cartCount").innerText = cart.reduce((sum, i) => sum + i.qty, 0);
-    const listEl = document.getElementById("cartItemsList");
-    if (!cart.length) {
-      listEl.innerHTML = `<p style="color:var(--muted); font-size:14px; padding:24px 0;">Your cart is empty. Add any digital solution or package from the store.</p>`;
-      document.getElementById("cartTotal").innerText = "AED 0";
-      return;
-    }
-    let total = 0;
-    listEl.innerHTML = cart.map(item => {
-      total += item.price * item.qty;
-      return `
-        <div class="cart-item-row">
-          <div>
-            <strong>${item.title}</strong>
-            <div style="color:var(--gold); font-size:12px;">AED ${item.price} × ${item.qty}</div>
-          </div>
-          <button onclick="removeCartItem('${item.id}')" style="background:none; border:none; color:#f87171; cursor:pointer; font-size:13px;">Remove</button>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>How often are new historical mysteries and short documentaries released?</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          New bite-sized visual documentaries are published regularly on the official MS Prime Chronicles YouTube channel, paired with expanded long-form written articles right here on msprime.online.
         </div>
-      `;
-    }).join("");
-    document.getElementById("cartTotal").innerText = `AED ${total}`;
-  }
+      </div>
 
-  window.toggleCart = (open) => {
-    document.getElementById("cartDrawer").style.display = open ? "flex" : "none";
-  };
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Can readers suggest a forgotten historical mystery or unsolved event?</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Absolutely. If there is a little-known historical disappearance, ancient enigma, or archived case you want us to investigate, send the topic directly to our official editorial email listed below.
+        </div>
+      </div>
 
-  // ================= 1-SECOND FAST STORE ORDER SUBMISSION =================
-  window.submitStoreOrder = async (e) => {
-    e.preventDefault();
-    if (!cart.length) return alert("Your cart is empty.");
-    const btn = document.getElementById("orderSubmitBtn");
-    const msg = document.getElementById("orderConfirmMsg");
-    const pdfBtn = document.getElementById("clientPdfBtn");
-    btn.disabled = true;
-    btn.innerText = "Confirming...";
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Can educators or researchers reference articles from msprime.online?</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Yes, students, educators, and history enthusiasts are welcome to cite or share links to our articles for educational and non-commercial reference with proper attribution to MS Prime Chronicles.
+        </div>
+      </div>
+    </div>
+  </section>
 
-    const now = Date.now();
-    const invNo = "MSP-" + String(now).slice(-6);
-    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-    const lineItems = cart.map(i => ({ title: i.title, qty: i.qty, price: i.price, subtotal: i.price * i.qty }));
-    const itemsSummary = lineItems.map(i => `${i.title} (x${i.qty}) - AED ${i.subtotal}`).join(" | ");
+  <!-- Contact Section (Strictly Email & Address Only) -->
+  <section class="contact-section" id="contact">
+    <div class="contact-box">
+      <h3>Official Email</h3>
+      <p>For editorial inquiries, historical topic submissions, or media correspondence:</p>
+      <p style="margin-top: 10px;"><a href="mailto:shabanashfaq7@gmail.com">shabanashfaq7@gmail.com</a></p>
+    </div>
 
-    const orderData = {
-      invoiceNo: invNo,
-      customerName: document.getElementById("oName").value,
-      customerEmail: document.getElementById("oEmail").value,
-      customerPhone: document.getElementById("oPhone").value,
-      notes: document.getElementById("oNotes").value,
-      lineItems,
-      items: itemsSummary,
-      totalAED: total,
-      status: "Pending",
-      createdAt: now
+    <div class="contact-box">
+      <h3>Location Address</h3>
+      <p>MS Prime Chronicles Digital Publishing</p>
+      <p style="margin-top: 10px;">Jumeirah Lakes Towers (JLT), Dubai, United Arab Emirates</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="legal-links">
+      <a href="#chronicles">Archives</a>
+      <a href="#qa">Q&amp;A</a>
+      <a href="#contact">Contact</a>
+      <a href="javascript:void(0)" onclick="openArticle('privacy')">Privacy Policy</a>
+    </div>
+    <p>&copy; 2026 MS Prime Chronicles (msprime.online). All Rights Reserved.</p>
+  </footer>
+
+  <!-- Full Article Reader Modal -->
+  <div class="modal-overlay" id="articleModal" onclick="closeModalOnBg(event)">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal()">Close ✕</button>
+      <div class="article-content" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const articles = {
+      'dancing-plague': `
+        <h2>The Terrifying Mystery of the 1518 Dancing Plague: When Hundreds Danced Until Death</h2>
+        <p><strong>Location:</strong> Strasbourg, Alsace (Holy Roman Empire) &nbsp;|&nbsp; <strong>Date:</strong> July – September 1518</p>
+        <p>In the scorching summer of July 1518, one of the strangest and most terrifying medical mysteries in human history unfolded in the city of Strasbourg. There was no music playing in the cobblestone squares, no festival underway, and no reason for celebration. Yet, one woman stepped out into the street and began to dance—and she did not stop. Within a month, hundreds of people had been swept into a relentless choreomania that left dozens dead from sheer exhaustion, strokes, and heart attacks.</p>
+        <h3>How the Outbreak Began</h3>
+        <p>The event started on July 14, 1518, when a local woman named <strong>Frau Troffea</strong> walked out of her home onto a narrow street in Strasbourg and began twisting, turning, and hopping in silence. Hours turned into days, and Frau Troffea kept moving despite bruised feet, dehydration, and severe fatigue. Within a week, 34 other townspeople had joined her. Within a month, civic records and physician notes confirm that roughly <strong>400 citizens</strong> were caught in the compulsive frenzy.</p>
+        <h3>A Fatal Misjudgment by Authorities</h3>
+        <p>Local physicians concluded that victims suffered from "hot blood" overheating the brain and advised civic leaders that sufferers could only recover by dancing the fever out of their systems. Authorities constructed a wooden stage, hired drummers and pipers to play around the clock, and paid strong men to hold up collapsing dancers. The strategy backfired—drawing more distressed citizens into the trance until exhausted victims collapsed on the stones.</p>
+        <h3>Leading Historical & Medical Theories</h3>
+        <ul>
+          <li><strong>Ergot Poisoning:</strong> Contaminated rye bread containing toxic mold (<em>Claviceps purpurea</em>) can cause spasms and hallucinations, though historians note ergot usually restricts blood flow and prevents prolonged coordinated movement.</li>
+          <li><strong>Mass Psychogenic Illness:</strong> Modern historians like John Waller attribute the outbreak to extreme stress caused by famine, smallpox, syphilis, and deep religious fear of Saint Vitus's curse, triggering a contagious dissociative trance.</li>
+        </ul>
+      `,
+      'roanoke': `
+        <h2>The Vanished Colony of Roanoke: One Word Left Behind</h2>
+        <p><strong>Location:</strong> Roanoke Island, North Carolina &nbsp;|&nbsp; <strong>Date:</strong> August 1590</p>
+        <p>In 1587, over 115 English men, women, and children arrived on Roanoke Island to establish a permanent settlement in the New World. Later that year, Governor John White sailed back to England for vital supplies, intending to return within months. Delayed by naval conflict with the Spanish Armada, White could not return until August 18, 1590.</p>
+        <h3>An Empty Settlement</h3>
+        <p>When White stepped ashore, the settlement was completely deserted. The houses had been carefully dismantled rather than burned, indicating the colonists were not attacked in a sudden raid. No bodies or graves were found. Carved into a wooden palisade post were the letters <strong>"CROATOAN"</strong>, and on a nearby tree, the letters <strong>"CRO"</strong>.</p>
+        <h3>What Happened to the Colonists?</h3>
+        <p>Before departing in 1587, White had instructed the settlers to carve a Maltese cross if they left under duress—no cross was ever found. Leading archaeological and historical evidence suggests the colonists split into smaller groups and assimilated with friendly local Croatoan and Hatteras Native American communities on nearby Hatteras Island to survive severe drought and food shortages.</p>
+      `,
+      'mary-celeste': `
+        <h2>The Ghost Ship Mary Celeste: Found Adrift With Cargo Intact</h2>
+        <p><strong>Location:</strong> Strait of Gibraltar / Azores &nbsp;|&nbsp; <strong>Date:</strong> December 4, 1872</p>
+        <p>On December 4, 1872, the British brigantine <em>Dei Gratia</em> spotted an American merchant ship drifting erratically in the Atlantic Ocean near the Azores. Boarding the vessel, sailors discovered it was the <strong>Mary Celeste</strong>—completely abandoned, yet eerily intact.</p>
+        <h3>Clues Left Onboard</h3>
+        <ul>
+          <li>Six months of food and fresh water remained untouched in the hold.</li>
+          <li>The crew's personal belongings, boots, and pipes were still neatly stored in their quarters.</li>
+          <li>The ship's single lifeboat was missing, along with the captain's navigation instruments and ship's register.</li>
+          <li>Nine of the 1,701 barrels of industrial alcohol in the cargo hold were found empty—made of porous red oak rather than white oak.</li>
+        </ul>
+        <p>Modern maritime investigators believe leaking alcohol fumes may have triggered a sudden pressure-wave flash explosion without scorching the wood, convincing Captain Benjamin Briggs that the ship was about to blow up and prompting an immediate evacuation into the lifeboat—which was subsequently lost in rough seas.</p>
+      `,
+      'dyatlov': `
+        <h2>The Dyatlov Pass Incident: Why Nine Hikers Fled Into Freezing Night</h2>
+        <p><strong>Location:</strong> Northern Ural Mountains, Soviet Union &nbsp;|&nbsp; <strong>Date:</strong> February 1959</p>
+        <p>In late January 1959, nine experienced ski hikers led by Igor Dyatlov set out on a winter expedition across the northern Ural Mountains. When they failed to send a scheduled telegraph on February 12, search teams tracked their camp to the eastern slope of Kholat Syakhl.</p>
+        <h3>The Discovery</h3>
+        <p>Rescuers found the expedition's tent half-buried in snow and <strong>sliced open from the inside</strong>. Footprints showed the nine hikers had fled downhill toward a nearby forest in the dark—several wearing only socks or a single boot in temperatures near −25°C (−13°F). All nine perished from hypothermia or severe blunt-force trauma.</p>
+        <p>Decades later, advanced snow-mechanics simulations demonstrated that a rare, localized <strong>slab avalanche</strong>—triggered hours after the hikers cut into the snowy slope to pitch their tent—crushed the tent in the middle of the night, forcing the panicked survivors to cut their way out and flee before a second slide struck.</p>
+      `,
+      'privacy': `
+        <h2>Privacy Policy — MS Prime Chronicles</h2>
+        <p><strong>Effective Date:</strong> December 2026</p>
+        <p>At MS Prime Chronicles (<strong>msprime.online</strong>), accessible from https://msprime.online, the privacy of our visitors is a top priority. This Privacy Policy document outlines the types of information collected and recorded by MS Prime Chronicles and how we use it.</p>
+        <h3>Log Files &amp; Cookies</h3>
+        <p>MS Prime Chronicles follows a standard procedure of using log files and standard browser cookies to analyze trends, administer the site, and improve reader experience. Third-party vendors, including Google AdSense, may use cookies to serve ads based on a user's prior visits to this website or other websites on the internet.</p>
+        <h3>Contact Information</h3>
+        <p>If you have any questions about our Privacy Policy or content, you may contact us via email at <strong>shabanashfaq7@gmail.com</strong> or by mail at Jumeirah Lakes Towers (JLT), Dubai, United Arab Emirates.</p>
+      `
     };
 
-    try {
-      await addDoc(collection(db, "orders"), orderData);
-
-      fetch("https://formsubmit.co/ajax/shabanashfaq7@gmail.com", {
-        method: "POST",
-        keepalive: true,
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          Invoice_No: invNo,
-          Customer_Name: orderData.customerName,
-          Customer_Email: orderData.customerEmail,
-          Customer_Phone: orderData.customerPhone,
-          Ordered_Items: orderData.items,
-          Total_Amount: `AED ${total}`,
-          Client_Notes: orderData.notes || "None",
-          _subject: `NEW ORDER ${invNo} (AED ${total}) — MS Prime Technologies`,
-          _captcha: "false",
-          _template: "table"
-        })
-      }).catch(() => {});
-
-      lastPlacedOrder = orderData;
-      msg.style.display = "block";
-      msg.innerHTML = `✔ <strong>Thank you for your order (${invNo})!</strong> We will get in touch with you very soon via email to share payment and delivery details.`;
-      pdfBtn.style.display = "inline-flex";
-      cart = [];
-      updateCartUI();
-      document.getElementById("checkoutForm").reset();
-    } catch (err) {
-      alert("Error placing order: " + err.message);
-    } finally {
-      btn.disabled = false;
-      btn.innerText = "Place Order →";
+    function openArticle(id) {
+      const modal = document.getElementById('articleModal');
+      const body = document.getElementById('modalBody');
+      body.innerHTML = articles[id] || '';
+      modal.style.display = 'block';
+      document.body.style.overflow = 'hidden';
     }
-  };
 
-  // ================= PRODUCTION OWNER LOGIN & DASHBOARD (?admin=1) =================
-  async function loadAdminCreds() {
-    try {
-      const snap = await getDoc(doc(db, "settings", "adminAuth"));
-      if (snap.exists() && snap.data().username && snap.data().password) {
-        adminCreds = snap.data();
-      } else {
-        await setDoc(doc(db, "settings", "adminAuth"), adminCreds);
+    function closeModal() {
+      document.getElementById('articleModal').style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    function closeModalOnBg(e) {
+      if (e.target.id === 'articleModal') closeModal();
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const icon = btn.querySelector('.icon');
+      const isOpen = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(el => {
+        el.classList.remove('active');
+        el.querySelector('.icon').textContent = '+';
+      });
+      if (!isOpen) {
+        item.classList.add('active');
+        icon.textContent = '−';
       }
-    } catch (e) {}
-  }
-
-  if (new URLSearchParams(window.location.search).get("admin") === "1") {
-    document.getElementById("ownerAdminModal").style.display = "block";
-    loadAdminCreds();
-  }
-
-  window.verifyAdminLogin = async (e) => {
-    e.preventDefault();
-    await loadAdminCreds();
-    const u = document.getElementById("loginUser").value.trim();
-    const p = document.getElementById("loginPass").value;
-    const fb = document.getElementById("loginFeedback");
-
-    if (u === adminCreds.username && p === adminCreds.password) {
-      document.getElementById("adminLoginBox").style.display = "none";
-      document.getElementById("adminDashboardBox").style.display = "block";
-      document.getElementById("updAdminUser").value = adminCreds.username;
-      subscribeAdminOrders();
-    } else {
-      fb.style.display = "block";
-      fb.style.background = "rgba(239, 68, 68, 0.16)";
-      fb.style.border = "1px solid #ef4444";
-      fb.style.color = "#fca5a5";
-      fb.innerText = "Invalid username or password.";
     }
-  };
-
-  window.sendForgotCredentials = async () => {
-    await loadAdminCreds();
-    const fb = document.getElementById("loginFeedback");
-    fb.style.display = "block";
-    fb.style.background = "rgba(212, 175, 55, 0.15)";
-    fb.style.border = "1px solid var(--gold)";
-    fb.style.color = "var(--gold-light)";
-    fb.innerText = "Sending recovery email to shabanashfaq7@gmail.com...";
-
-    fetch("https://formsubmit.co/ajax/shabanashfaq7@gmail.com", {
-      method: "POST",
-      keepalive: true,
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        Portal: "MS Prime Technologies Executive Control",
-        Current_Username: adminCreds.username,
-        Current_Password: adminCreds.password,
-        _subject: "Admin Login Recovery — MS Prime Technologies",
-        _captcha: "false",
-        _template: "table"
-      })
-    }).catch(() => {});
-
-    fb.innerText = "✔ Recovery email dispatched to shabanashfaq7@gmail.com. Check your inbox.";
-  };
-
-  window.updateAdminCredentials = async () => {
-    const newU = document.getElementById("updAdminUser").value.trim();
-    const newP = document.getElementById("updAdminPass").value.trim();
-    if (!newU || newP.length < 4) return alert("Enter a valid username and password (min 4 characters).");
-    adminCreds = { username: newU, password: newP };
-    await setDoc(doc(db, "settings", "adminAuth"), adminCreds);
-    document.getElementById("updAdminPass").value = "";
-    alert("Admin username & password updated successfully!");
-  };
-
-  function subscribeAdminOrders() {
-    onSnapshot(collection(db, "orders"), (snap) => {
-      allOrders = snap.docs
-        .map(d => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
-      const totalCount = allOrders.length;
-      const deliveredCount = allOrders.filter(o => o.status === "Delivered").length;
-      const pendingCount = totalCount - deliveredCount;
-
-      document.getElementById("statTotalOrders").innerText = totalCount;
-      document.getElementById("statPendingOrders").innerText = pendingCount;
-      document.getElementById("statDeliveredOrders").innerText = deliveredCount;
-
-      const ordersEl = document.getElementById("adminOrdersList");
-      if (!allOrders.length) {
-        ordersEl.innerHTML = `<p style="color:var(--muted); font-size:13px;">No orders received yet.</p>`;
-        return;
-      }
-
-      ordersEl.innerHTML = allOrders.map(o => {
-        const isDelivered = o.status === "Delivered";
-        return `
-          <div class="admin-row">
-            <div style="flex:1; min-width:240px; font-size:13px; line-height:1.55;">
-              <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-                <strong style="font-size:14.5px; color:#fff;">${o.invoiceNo || 'ORDER'} — ${o.customerName}</strong>
-                <span class="status-pill ${isDelivered ? 'st-delivered' : 'st-pending'}">${isDelivered ? 'Delivered' : 'Pending'}</span>
-              </div>
-              <div style="color:var(--muted);">${o.customerEmail} • ${o.customerPhone}</div>
-              <div style="color:var(--gold); margin-top:3px;">${o.items} — <strong>AED ${o.totalAED}</strong></div>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn-luxury" style="padding:8px 14px;" onclick="downloadAdminOrderPDF('${o.id}')">📄 PDF Invoice</button>
-              <button class="btn-luxury" style="padding:8px 14px; border-color:${isDelivered ? '#f59e0b' : '#10b981'};" onclick="toggleOrderStatus('${o.id}', '${isDelivered ? 'Pending' : 'Delivered'}')">
-                ${isDelivered ? 'Mark Pending' : '✔ Mark Delivered'}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    });
-  }
-
-  window.toggleOrderStatus = async (orderId, newStatus) => {
-    await updateDoc(doc(db, "orders", orderId), { status: newStatus });
-  };
-
-  window.addCloudProduct = async () => {
-    const title = document.getElementById("newTitle").value.trim();
-    const category = document.getElementById("newCat").value;
-    const price = Number(document.getElementById("newPrice").value);
-    const oldPrice = Number(document.getElementById("newOldPrice").value) || null;
-    const img = document.getElementById("newImg").value.trim();
-    const desc = document.getElementById("newDesc").value.trim();
-    if (!title || !price) return alert("Enter product title and price in AED.");
-
-    await addDoc(collection(db, "products"), {
-      title, category, price, oldPrice, img, desc, inStock: true, createdAt: Date.now()
-    });
-    ["newTitle", "newPrice", "newOldPrice", "newImg", "newDesc"].forEach(id => document.getElementById(id).value = "");
-    alert("Product published live to store!");
-  };
-
-  function renderAdminProducts() {
-    const el = document.getElementById("adminProductsList");
-    if (!el) return;
-    el.innerHTML = products.map(p => `
-      <div class="admin-row">
-        <div style="flex:1; min-width:220px;">
-          <strong>${p.title}</strong> <span style="color:var(--gold); font-size:12px;">(${p.category})</span>
-          <div style="font-size:12px; color:${p.inStock ? '#34d399' : '#f87171'};">
-            Status: ${p.inStock ? 'IN STOCK' : 'OUT OF STOCK'}
-          </div>
-        </div>
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <input type="number" id="price_${p.id}" value="${p.price}" class="lux-input" style="width:110px; padding:8px 10px;">
-          <button class="btn-luxury" style="padding:8px 14px;" onclick="updatePrice('${p.id}')">Update AED</button>
-          <button class="btn-luxury" style="padding:8px 14px; border-color:${p.inStock ? '#ef4444' : '#10b981'};" onclick="toggleStock('${p.id}', ${!p.inStock})">
-            ${p.inStock ? 'Mark Out of Stock' : 'Mark In Stock'}
-          </button>
-          <button onclick="deleteProduct('${p.id}')" style="background:none; border:1px solid #7f1d1d; color:#f87171; padding:8px 12px; border-radius:99px; cursor:pointer; font-size:12px;">Delete</button>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  window.updatePrice = async (id) => {
-    const newVal = Number(document.getElementById(`price_${id}`).value);
-    if (!newVal || newVal < 1) return alert("Enter valid AED price.");
-    await updateDoc(doc(db, "products", id), { price: newVal });
-    alert("Price updated live for all visitors!");
-  };
-
-  window.toggleStock = async (id, status) => {
-    await updateDoc(doc(db, "products", id), { inStock: status });
-  };
-
-  window.deleteProduct = async (id) => {
-    if (confirm("Delete this product permanently?")) {
-      await deleteDoc(doc(db, "products", id));
-    }
-  };
-
-  // ================= 1-SECOND FAST CUSTOM INQUIRY SUBMISSION =================
-  window.handleLuxSubmit = (e) => {
-    e.preventDefault();
-    const status = document.getElementById("lStatus");
-
-    const payload = {
-      Name: document.getElementById("lName").value,
-      Email: document.getElementById("lEmail").value,
-      Phone: document.getElementById("lPhone").value,
-      Project_Scope: document.getElementById("lScope").value,
-      Brief: document.getElementById("lNote").value,
-      _subject: "Custom Website Inquiry — MS Prime Technologies",
-      _captcha: "false",
-      _template: "table"
-    };
-
-    fetch("https://formsubmit.co/ajax/shabanashfaq7@gmail.com", {
-      method: "POST",
-      keepalive: true,
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(payload)
-    }).catch(() => {});
-
-    status.style.display = "block";
-    status.innerText = "✔ Inquiry transmitted directly to shabanashfaq7@gmail.com! Our team will contact you shortly.";
-    document.getElementById("luxInquiryForm").reset();
-  };
-
-  initStoreData();
-  updateCartUI();
-</script>
-
-<!-- GSAP & PARTICLE ANIMATIONS -->
-<script>
-  gsap.registerPlugin(ScrollTrigger);
-
-  const ring = document.getElementById('cursorRing');
-  window.addEventListener('mousemove', e => {
-    gsap.to(ring, { x: e.clientX, y: e.clientY, duration: 0.18, ease: 'power2.out' });
-  });
-
-  const canvas = document.getElementById('luxuryCanvas');
-  const ctx = canvas.getContext('2d');
-  let w, h, particles = [];
-  function resizeCanvas() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
-  window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
-
-  for (let i = 0; i < 50; i++) {
-    particles.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35, r: Math.random() * 1.8 + 0.5 });
-  }
-  function animateParticles() {
-    ctx.clearRect(0, 0, w, h);
-    particles.forEach((p, idx) => {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > w) p.vx *= -1;
-      if (p.y < 0 || p.y > h) p.vy *= -1;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(212, 175, 55, 0.5)'; ctx.fill();
-      for (let j = idx + 1; j < particles.length; j++) {
-        const p2 = particles[j], dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-        if (dist < 120) {
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(212, 175, 55, ${0.1 * (1 - dist / 120)})`; ctx.stroke();
-        }
-      }
-    });
-    requestAnimationFrame(animateParticles);
-  }
-  animateParticles();
-
-  gsap.timeline({ scrollTrigger: { trigger: "#heroPortal", start: "top top", end: "bottom bottom", scrub: 1 } })
-    .to("#portalFrame", { width: "100vw", height: "100vh", borderRadius: "0px", ease: "none" }, 0)
-    .to("#portalDay", { scale: 1.18, ease: "none" }, 0)
-    .to("#portalNight", { opacity: 1, scale: 1.05, ease: "none" }, 0.35);
-
-  const words = document.querySelectorAll("#manifestoText span");
-  ScrollTrigger.create({
-    trigger: "#vision", start: "top 80%", end: "bottom 40%", scrub: true,
-    onUpdate: self => {
-      const lit = Math.floor(self.progress * words.length);
-      words.forEach((word, i) => word.classList.toggle("lit", i <= lit));
-    }
-  });
-</script>
+  </script>
 </body>
 </html>
