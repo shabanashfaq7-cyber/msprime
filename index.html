@@ -3,828 +3,1062 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MS Prime Chronicles | Unsolved Mysteries & Dark History Archives</title>
-  <meta name="description" content="Deep-dive historical investigations, unsolved disappearances, ancient enigmas, and dark true chronicles." />
+  <title>MS Prime Chronicles — Global Historical Archive (1000 AD – 2026)</title>
+  <meta name="description" content="An objective, neutral historical archive documenting major wars, unsolved mysteries, dark history, and human chronicles from 1000 AD to the modern era." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #060608;
-      --surface: #0e0e13;
-      --surface-2: #15151d;
-      --gold: #e2b842;
-      --gold-soft: rgba(226, 184, 66, 0.14);
-      --crimson: #c83e37;
-      --text: #f5f3ee;
-      --muted: #9c988e;
-      --border: rgba(226, 184, 66, 0.2);
+      --bg-main: #09090c;
+      --bg-card: #121218;
+      --bg-elevated: #181822;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --gold-border: rgba(212, 175, 55, 0.28);
+      --text-primary: #f2f2f5;
+      --text-secondary: #a1a1b0;
+      --text-muted: #6e6e80;
+      --danger: #d9534f;
+      --success: #2ea043;
+      --warning: #e0a800;
+      --border: rgba(255, 255, 255, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
       line-height: 1.65;
       overflow-x: hidden;
     }
 
     /* Reading Progress Bar */
-    #progressBar {
+    #progress-bar {
       position: fixed;
-      top: 0; left: 0;
+      top: 0;
+      left: 0;
       height: 3px;
       width: 0%;
-      background: linear-gradient(90deg, var(--crimson), var(--gold));
-      z-index: 2000;
-      transition: width 0.1s;
+      background: linear-gradient(90deg, #b8860b, #f5d061);
+      z-index: 9999;
+      transition: width 0.1s ease;
     }
 
-    /* Header */
+    /* Header & Navbar */
     header {
-      position: fixed;
-      top: 0; width: 100%;
-      z-index: 100;
-      padding: 16px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(6, 6, 8, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(9, 9, 12, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
-
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      cursor: pointer;
       text-decoration: none;
-      color: var(--text);
     }
-
-    .brand-badge {
-      width: 38px; height: 38px;
-      border-radius: 50%;
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
       border: 1.5px solid var(--gold);
+      border-radius: 8px;
       display: grid;
       place-items: center;
       font-family: 'Cinzel', serif;
       font-weight: 800;
       color: var(--gold);
-      box-shadow: 0 0 18px rgba(226, 184, 66, 0.25);
+      font-size: 14px;
+      background: var(--gold-soft);
     }
-
     .brand-title {
       font-family: 'Cinzel', serif;
+      font-size: 18px;
       font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-primary);
+    }
+    .brand-sub {
+      font-size: 10px;
+      text-transform: uppercase;
       letter-spacing: 2px;
-      font-size: 15px;
-      color: #fff;
+      color: var(--gold);
+      display: block;
     }
 
-    nav { display: flex; gap: 26px; align-items: center; }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      transition: color 0.2s;
-    }
-    nav a:hover { color: var(--gold); }
-
-    /* High-Impact Magazine Hero */
-    .hero {
-      position: relative;
-      min-height: 86vh;
-      padding: 130px 6% 70px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
+    .nav-right {
+      display: flex;
       align-items: center;
-      background:
-        radial-gradient(circle at 80% 35%, rgba(200, 62, 55, 0.16), transparent 42%),
-        radial-gradient(circle at 65% 65%, rgba(226, 184, 66, 0.14), transparent 45%),
-        linear-gradient(180deg, #060608 0%, #0a0a0f 100%);
-      border-bottom: 1px solid rgba(255,255,255,0.07);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      position: relative;
+      width: 260px;
+    }
+    .search-box input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 9px 14px 9px 36px;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+      transition: border 0.2s;
+    }
+    .search-box input:focus { border-color: var(--gold); }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 13px;
     }
 
-    .eyebrow {
+    .rank-badge {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 36px 20px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .policy-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid var(--border);
-      color: var(--gold);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 18px;
+      background: rgba(46, 160, 67, 0.12);
+      border: 1px solid rgba(46, 160, 67, 0.35);
+      color: #6ee787;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
     }
-
     .hero h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(2.3rem, 4.6vw, 3.9rem);
-      line-height: 1.12;
-      font-weight: 800;
-      margin-bottom: 18px;
-      background: linear-gradient(135deg, #ffffff 35%, #e2b842 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4.5vw, 46px);
+      line-height: 1.18;
+      margin-bottom: 12px;
+      color: #ffffff;
     }
-
+    .hero h1 span { color: var(--gold); }
     .hero p {
-      color: #c8c3b8;
-      font-size: 16.5px;
-      max-width: 560px;
-      margin-bottom: 28px;
-    }
-
-    /* Search Bar inside Hero */
-    .search-wrap {
-      display: flex;
-      max-width: 560px;
-      background: var(--surface-2);
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      padding: 6px;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+      max-width: 780px;
+      color: var(--text-secondary);
+      font-size: 15px;
       margin-bottom: 22px;
     }
 
-    .search-wrap input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #fff;
-      padding: 12px 14px;
-      font-size: 15px;
-      font-family: inherit;
-    }
-
-    .search-wrap button {
-      background: var(--gold);
-      color: #09090b;
-      border: none;
-      padding: 0 22px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .search-wrap button:hover { background: #f3ca52; }
-
-    .hero-stats {
-      display: flex;
-      gap: 28px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .hero-stats strong { color: #fff; font-size: 16px; display: block; }
-
-    /* Hero Spotlight Card */
-    .spotlight-card {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.85);
-      cursor: pointer;
-      transition: transform 0.35s;
-    }
-    .spotlight-card:hover { transform: translateY(-6px); }
-    .spotlight-card img {
-      width: 100%;
-      height: 360px;
-      object-fit: cover;
-      display: block;
-      filter: brightness(0.82) contrast(1.1);
-    }
-    .spotlight-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, #060608 12%, rgba(6,6,8,0.35) 60%, transparent 100%);
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-    }
-    .spotlight-pill {
-      align-self: flex-start;
-      background: var(--crimson);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 4px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .spotlight-overlay h2 {
-      font-family: 'Cinzel', serif;
-      font-size: 22px;
-      line-height: 1.3;
-      margin-bottom: 8px;
-    }
-    .spotlight-overlay span {
-      color: var(--gold);
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    /* Archives Section */
-    .archives { padding: 75px 6%; }
-    .bar-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 32px;
-    }
-    .bar-top h2 {
-      font-family: 'Cinzel', serif;
-      font-size: 28px;
-    }
-
-    .filters { display: flex; flex-wrap: wrap; gap: 10px; }
-    .filter-btn {
-      background: var(--surface);
-      border: 1px solid rgba(255,255,255,0.1);
-      color: var(--muted);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .grid {
+    .stats-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 26px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
     }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-      display: flex;
-      flex-direction: column;
-    }
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: var(--gold);
-      box-shadow: 0 18px 40px rgba(0,0,0,0.65);
-    }
-    .card-thumb {
-      position: relative;
-      height: 195px;
-      overflow: hidden;
-    }
-    .card-thumb img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s;
-    }
-    .card:hover .card-thumb img { transform: scale(1.06); }
-    .read-time {
-      position: absolute;
-      bottom: 10px; right: 10px;
-      background: rgba(6,6,8,0.85);
+    .stat-box {
+      background: var(--bg-card);
       border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 10px;
+    }
+    .stat-box strong {
+      display: block;
       color: var(--gold);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 4px;
-    }
-
-    .card-content {
-      padding: 20px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .card-cat {
-      font-size: 11px;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .card h3 {
       font-family: 'Cinzel', serif;
       font-size: 18px;
-      line-height: 1.35;
-      margin-bottom: 10px;
-      color: #fff;
     }
-    .card p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 16px;
+    .stat-box span {
+      font-size: 12px;
+      color: var(--text-secondary);
     }
-    .card-footer {
+
+    /* Controls: Era Timeline & Categories */
+    .controls-wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 20px 10px;
+    }
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .era-bar, .cat-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: thin;
+    }
+    .chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .chip:hover { border-color: var(--gold-border); color: var(--text-primary); }
+    .chip.active {
+      background: var(--gold);
+      color: #09090c;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* AdSense Placeholder Slot */
+    .ad-slot {
+      max-width: 1280px;
+      margin: 16px auto;
+      padding: 0 20px;
+    }
+    .ad-box {
+      background: repeating-linear-gradient(
+        45deg,
+        #101016,
+        #101016 10px,
+        #14141c 10px,
+        #14141c 20px
+      );
+      border: 1px dashed rgba(212, 175, 55, 0.25);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Archive Grid */
+    .archive-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 20px 50px;
+    }
+    .grid-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .grid-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      color: var(--text-primary);
+    }
+    .count-tag {
       font-size: 13px;
-      font-weight: 700;
       color: var(--gold);
-      border-top: 1px solid rgba(255,255,255,0.06);
-      padding-top: 12px;
     }
 
-    /* Full Long-Form Illustrated Reader Modal */
-    .reader-modal {
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .story-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+      cursor: pointer;
+    }
+    .story-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-border);
+    }
+    .card-banner {
+      padding: 18px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(212,175,55,0.06) 0%, rgba(18,18,24,0) 100%);
+    }
+    .card-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .era-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+    .cat-tag {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+    .story-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      line-height: 1.3;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .story-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-footer {
+      padding: 12px 18px;
+      background: rgba(0,0,0,0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    .verdict-pill {
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 11px;
+    }
+    .verdict-confirmed { background: rgba(46, 160, 67, 0.15); color: #6ee787; }
+    .verdict-disputed { background: rgba(224, 168, 0, 0.16); color: #ffd43b; }
+    .read-link {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Full Case-File Reader View */
+    #reader-view {
+      display: none;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    .back-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .reader-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.22;
+      margin: 10px 0 14px;
+    }
+    .fact-dossier {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 20px 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .dossier-item span {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+    .dossier-item strong {
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .article-body {
+      font-size: 16.5px;
+      color: #dcdce2;
+      line-height: 1.85;
+    }
+    .article-body h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 20px;
+      margin: 26px 0 10px;
+    }
+    .article-body p { margin-bottom: 16px; }
+
+    .evidence-box {
+      background: var(--bg-elevated);
+      border-left: 3px solid var(--gold);
+      padding: 16px 18px;
+      border-radius: 0 10px 10px 0;
+      margin: 22px 0;
+    }
+    .evidence-box h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    /* Interactive Poll */
+    .poll-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 28px 0;
+    }
+    .poll-box h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 17px;
+      margin-bottom: 12px;
+      color: var(--gold);
+    }
+    .poll-option {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 9px;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      transition: border 0.2s;
+    }
+    .poll-option:hover { border-color: var(--gold); }
+
+    /* Legal Modal */
+    .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(4, 4, 6, 0.94);
-      z-index: 1500;
+      background: rgba(0,0,0,0.82);
+      z-index: 5000;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      max-width: 680px;
+      width: 100%;
+      max-height: 82vh;
       overflow-y: auto;
-      padding: 36px 16px 80px;
+      border-radius: 12px;
+      padding: 24px;
     }
-    .reader-container {
-      max-width: 840px;
-      margin: 0 auto;
-      background: #0c0c10;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 42px 44px;
-      position: relative;
-    }
-    .reader-close {
-      position: sticky;
-      top: 12px;
-      float: right;
-      background: var(--crimson);
-      color: #fff;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-weight: 700;
-      cursor: pointer;
-      z-index: 10;
-    }
-    .article-body {
-      font-family: 'Lora', serif;
-      font-size: 18px;
-      line-height: 1.85;
-      color: #e2dfd7;
-    }
-    .article-body h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-      line-height: 1.25;
-      color: #fff;
-      margin-bottom: 14px;
-    }
-    .article-meta-bar {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13px;
-      color: var(--gold);
-      padding-bottom: 20px;
-      margin-bottom: 26px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-    .article-body h2 {
-      font-family: 'Cinzel', serif;
-      font-size: 23px;
-      color: var(--gold);
-      margin: 36px 0 14px;
-    }
-    .article-body p { margin-bottom: 20px; }
-    .article-figure {
-      margin: 30px 0;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #070709;
-    }
-    .article-figure img {
-      width: 100%;
-      max-height: 430px;
-      object-fit: cover;
-      display: block;
-    }
-    .article-figure figcaption {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13px;
-      color: var(--muted);
-      padding: 12px 16px;
-      border-top: 1px solid rgba(255,255,255,0.06);
-    }
-    .evidence-box {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--surface-2);
-      border-left: 4px solid var(--gold);
-      padding: 20px 22px;
-      border-radius: 0 8px 8px 0;
-      margin: 28px 0;
-      font-size: 15px;
-    }
-
-    /* Q&A Section */
-    .qa-section {
-      padding: 75px 6%;
-      background: #09090d;
-      border-top: 1px solid rgba(255,255,255,0.06);
-    }
-    .qa-wrap { max-width: 880px; margin: 0 auto; }
-    .qa-wrap h2 {
-      font-family: 'Cinzel', serif;
-      font-size: 28px;
-      margin-bottom: 26px;
-    }
-    .faq-item {
-      background: var(--surface);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 8px;
-      margin-bottom: 12px;
-    }
-    .faq-btn {
-      width: 100%;
-      background: none;
-      border: none;
-      color: #fff;
-      padding: 18px 22px;
-      text-align: left;
-      font-size: 15.5px;
-      font-weight: 600;
-      cursor: pointer;
+    .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: inherit;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
     }
-    .faq-ans {
-      display: none;
-      padding: 0 22px 18px;
-      color: var(--muted);
-      font-size: 14.5px;
-      border-top: 1px solid rgba(255,255,255,0.05);
-      padding-top: 12px;
-    }
-    .faq-item.open .faq-ans { display: block; }
-
-    /* Contact (Only Email & Address) */
-    .contact-grid {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 65px 6% 45px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-    }
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 26px;
-      border-radius: 10px;
-    }
-    .info-card h3 {
-      font-family: 'Cinzel', serif;
-      color: var(--gold);
-      font-size: 17px;
-      margin-bottom: 8px;
-    }
-    .info-card a, .info-card p {
-      color: #e6e3db;
-      text-decoration: none;
-      font-size: 15px;
+    .modal-header h3 { font-family: 'Cinzel', serif; color: var(--gold); }
+    .close-modal {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 22px;
+      cursor: pointer;
     }
 
+    /* Footer */
     footer {
+      border-top: 1px solid var(--border);
+      background: #060608;
+      padding: 34px 20px;
       text-align: center;
-      padding: 26px 6% 40px;
-      color: var(--muted);
+      color: var(--text-secondary);
       font-size: 13px;
-      border-top: 1px solid rgba(255,255,255,0.06);
     }
-
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; padding-top: 110px; }
-      nav { display: none; }
-      .reader-container { padding: 26px 20px; }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--gold);
+      cursor: pointer;
+      font-size: 13px;
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
-  <div id="progressBar"></div>
 
+  <div id="progress-bar"></div>
+
+  <!-- HEADER -->
   <header>
-    <a href="#" class="brand">
-      <div class="brand-badge">MS</div>
-      <div class="brand-title">MS PRIME CHRONICLES</div>
-    </a>
-    <nav>
-      <a href="#archives">Archives</a>
-      <a href="#qa">Q&amp;A</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="nav-container">
+      <div class="brand" onclick="closeReader()">
+        <div class="brand-emblem">MS</div>
+        <div>
+          <span class="brand-title">MS PRIME CHRONICLES</span>
+          <span class="brand-sub">Neutral World Archive • 1000 AD – 2026</span>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search wars, mysteries, years..." oninput="filterStories()" />
+        </div>
+        <div class="rank-badge" id="rankBadge">📜 Reader: Novice Historian</div>
+      </div>
+    </div>
   </header>
 
-  <section class="hero">
-    <div>
-      <div class="eyebrow">Verified Historical Dossiers</div>
-      <h1>Uncover History They Left In The Dark</h1>
-      <p>Long-form illustrated investigations into forgotten plagues, vanished expeditions, ancient enigmas, and true unsolved mysteries.</p>
+  <!-- MAIN ARCHIVE VIEW -->
+  <main id="home-view">
+    <section class="hero">
+      <div class="policy-pill">🛡️ STRICTLY NEUTRAL & FACT-VERIFIED • UAE COMPLIANT EDITORIAL POLICY</div>
+      <h1>Every Major Event From <span>1000 AD to 2026</span> — Without Bias.</h1>
+      <p>
+        An objective historical encyclopedia documenting world wars, confirmed victories, disputed conflicts, unsolved disappearances, dark history, and timeless human tragedies. No political agenda. No taking sides. Only documented historical records.
+      </p>
 
-      <div class="search-wrap">
-        <input type="text" id="searchInput" placeholder="Search mysteries (e.g. 1518, Roanoke, Dyatlov, Ghost Ship)..." oninput="filterArticles()" />
-        <button onclick="filterArticles()">Search</button>
+      <div class="stats-bar">
+        <div class="stat-box">
+          <strong>1000 – 2026</strong>
+          <span>11 Centuries Indexed</span>
+        </div>
+        <div class="stat-box">
+          <strong>5 Core Archives</strong>
+          <span>Wars • Mysteries • Horror • Romance • Eras</span>
+        </div>
+        <div class="stat-box">
+          <strong>100% Neutral</strong>
+          <span>Fact-Checked & Unbiased Reporting</span>
+        </div>
+        <div class="stat-box">
+          <strong id="readCountStat">0 Files Read</strong>
+          <span>Your Investigation Progress</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTERS -->
+    <section class="controls-wrapper">
+      <div class="section-label">1. Filter By Historical Era (1000 AD – Present)</div>
+      <div class="era-bar" id="eraBar">
+        <button class="chip active" onclick="setEra('ALL', this)">All Eras (1000–2026)</button>
+        <button class="chip" onclick="setEra('1000-1499', this)">1000 – 1499 (Medieval)</button>
+        <button class="chip" onclick="setEra('1500-1799', this)">1500 – 1799 (Early Modern)</button>
+        <button class="chip" onclick="setEra('1800-1945', this)">1800 – 1945 (Industrial & World Wars)</button>
+        <button class="chip" onclick="setEra('1946-2026', this)">1946 – 2026 (Modern Era)</button>
       </div>
 
-      <div class="hero-stats">
-        <div><strong>Deep-Dive</strong>Illustrated Cases</div>
-        <div><strong>Primary</strong>Archival Sources</div>
-        <div><strong>Weekly</strong>New Dossiers</div>
+      <div class="section-label" style="margin-top: 10px;">2. Filter By Chronicle Category</div>
+      <div class="cat-bar" id="catBar">
+        <button class="chip active" onclick="setCategory('ALL', this)">All Categories</button>
+        <button class="chip" onclick="setCategory('Wars & Battles', this)">⚔️ Wars & Battles</button>
+        <button class="chip" onclick="setCategory('Unsolved Mysteries', this)">🕵️ Unsolved Mysteries</button>
+        <button class="chip" onclick="setCategory('Dark & Horror', this)">🕯️ Dark & Horror Events</button>
+        <button class="chip" onclick="setCategory('Great Love & Tragedies', this)">🥀 Great Love & Tragedies</button>
+        <button class="chip" onclick="setCategory('Turning Points', this)">🌍 Turning Points & Empires</button>
       </div>
+    </section>
+
+    <!-- TOP ADSENSE SLOT -->
+    <div class="ad-slot">
+      <div class="ad-box">Advertisement Space — Google AdSense Leaderboard (728x90 / Responsive)</div>
     </div>
 
-    <div class="spotlight-card" onclick="openDossier('dancing-plague')">
-      <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=1000&q=80" alt="Dancing Plague of 1518">
-      <div class="spotlight-overlay">
-        <span class="spotlight-pill">Featured Investigation</span>
-        <h2>The Terrifying Mystery of the 1518 Dancing Plague</h2>
-        <span>Read Full Illustrated Case File →</span>
+    <!-- STORIES GRID -->
+    <section class="archive-container">
+      <div class="grid-header">
+        <h2>Declassified Historical Case Files</h2>
+        <span class="count-tag" id="resultCount">Showing 8 Chronicles</span>
       </div>
-    </div>
+      <div class="stories-grid" id="storiesGrid"></div>
+    </section>
+  </main>
+
+  <!-- CASE FILE READER VIEW -->
+  <section id="reader-view">
+    <button class="back-btn" onclick="closeReader()">← Back to All Historical Archives</button>
+    <div id="readerContent"></div>
   </section>
 
-  <section class="archives" id="archives">
-    <div class="bar-top">
-      <h2>Chronicle Archives</h2>
-      <div class="filters">
-        <button class="filter-btn active" onclick="setCategory('all', this)">All Cases</button>
-        <button class="filter-btn" onclick="setCategory('plagues', this)">Dark History</button>
-        <button class="filter-btn" onclick="setCategory('disappearances', this)">Disappearances</button>
-        <button class="filter-btn" onclick="setCategory('expeditions', this)">Expeditions</button>
+  <!-- LEGAL / POLICY MODAL -->
+  <div class="modal-backdrop" id="legalModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Editorial Policy</h3>
+        <button class="close-modal" onclick="closeModal()">×</button>
       </div>
-    </div>
-
-    <div class="grid" id="articlesGrid"></div>
-  </section>
-
-  <section class="qa-section" id="qa">
-    <div class="qa-wrap">
-      <h2>Questions &amp; Answers (Q&amp;A)</h2>
-
-      <div class="faq-item open">
-        <button class="faq-btn" onclick="toggleFaq(this)">
-          <span>Are these historical cases documented in real archives?</span>
-          <span>−</span>
-        </button>
-        <div class="faq-ans">Yes. Every case file on MS Prime Chronicles is compiled from municipal records, maritime inquiries, expedition logs, and peer-reviewed historical research, separating verified facts from competing theories.</div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-btn" onclick="toggleFaq(this)">
-          <span>How often are new long-form articles added to msprime.online?</span>
-          <span>+</span>
-        </button>
-        <div class="faq-ans">New illustrated dossiers and companion short documentaries are published every week. Use the search bar above to filter cases by year, location, or mystery type.</div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-btn" onclick="toggleFaq(this)">
-          <span>How can I suggest a historical mystery for investigation?</span>
-          <span>+</span>
-        </button>
-        <div class="faq-ans">Send the name, date, or historical event directly to our editorial email address listed below.</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact-grid" id="contact">
-    <div class="info-card">
-      <h3>Editorial Email</h3>
-      <p><a href="mailto:shabanashfaq7@gmail.com">shabanashfaq7@gmail.com</a></p>
-    </div>
-    <div class="info-card">
-      <h3>Address</h3>
-      <p>Jumeirah Lakes Towers (JLT), Dubai, United Arab Emirates</p>
-    </div>
-  </section>
-
-  <footer>
-    &copy; 2026 MS Prime Chronicles (msprime.online). All Rights Reserved.
-  </footer>
-
-  <!-- Full Illustrated Article Modal -->
-  <div class="reader-modal" id="readerModal" onscroll="updateProgress()">
-    <div class="reader-container">
-      <button class="reader-close" onclick="closeDossier()">Close ✕</button>
-      <div class="article-body" id="readerBody"></div>
+      <div id="modalBody" style="color: var(--text-secondary); font-size: 14px; line-height: 1.75;"></div>
     </div>
   </div>
 
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <button onclick="openLegal('about')">About MS Prime Chronicles</button>
+      <button onclick="openLegal('editorial')">Neutrality & UAE Compliance Policy</button>
+      <button onclick="openLegal('privacy')">Privacy Policy</button>
+      <button onclick="openLegal('terms')">Terms of Use</button>
+      <button onclick="openLegal('contact')">Contact & Corrections</button>
+    </div>
+    <p>© 2026 MS Prime Chronicles (msprime.online) — Independent Historical Documentation Archive. All rights reserved.</p>
+  </footer>
+
   <script>
-    const dossiers = [
+    const CHRONICLES = [
       {
-        id: 'dancing-plague',
-        category: 'plagues',
-        title: 'The Terrifying Mystery of the 1518 Dancing Plague',
-        date: 'July 1518 • Strasbourg, Alsace',
-        readTime: '14 Min Deep-Dive',
-        cover: 'https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=900&q=80',
-        excerpt: 'Over 400 citizens began dancing uncontrollably without music—and dozens danced until heart failure.',
-        html: `
-          <h1>The Terrifying Mystery of the 1518 Dancing Plague</h1>
-          <div class="article-meta-bar">Case #001 &nbsp;•&nbsp; Strasbourg, Holy Roman Empire (July – September 1518)</div>
-          <p>In mid-July 1518, beneath a blistering summer sky in the Alsatian city of Strasbourg, a woman named Frau Troffea stepped out of her timber-framed home onto a narrow cobblestone lane and began to dance. There were no minstrels playing, no church bells ringing for a feast day, and no sign of joy on her face. Witnesses watched in confusion as she twisted, leaped, and stumbled hour after hour until she collapsed from exhaustion—only to rise at dawn and resume the exact same compulsive motion.</p>
-          <figure class="article-figure">
-            <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=1100&q=80" alt="Medieval European Street">
-            <figcaption>Figure 1: Cobblestone streets of 16th-century Alsace where the choreomania outbreak began in July 1518.</figcaption>
-          </figure>
-          <h2>Part I: Contagion Across the City</h2>
-          <p>Within seven days, thirty-four townspeople had joined Frau Troffea in the streets. By mid-August, contemporary municipal council minutes, physician notes, and cathedral chronicles recorded that roughly four hundred men and women were trapped in the relentless frenzy. Victims begged onlookers for help, crying out in terror even as their legs continued kicking and spinning day and night.</p>
-          <div class="evidence-box">
-            <strong>Primary Archival Record (Strasbourg Council Minutes, 1518):</strong> Civic authorities authorized payments to guildhall carpenters and municipal musicians in an attempt to "cure the afflicted through continuous rhythm."
-          </div>
-          <figure class="article-figure">
-            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1100&q=80" alt="Historic Stone Architecture">
-            <figcaption>Figure 2: Civic plazas were converted into open wooden stages after physicians misdiagnosed the condition as "overheated blood."</figcaption>
-          </figure>
-          <h2>Part II: The Fatal Medical Miscalculation</h2>
-          <p>Guided by Galenic humoral theory, local physicians ruled that the dancers suffered from "hot blood" boiling inside the brain. Rather than enforcing rest and quiet isolation, city leaders built a massive wooden stage in the grain market and hired drummers, pipers, and horn players to perform nonstop—believing the illness could only be danced out. The loud music drew hundreds more distressed residents into the trance, leading to fatal strokes, dehydration, and heart attacks before authorities finally banned public music and transported survivors to the mountain shrine of Saint Vitus.</p>
-          <figure class="article-figure">
-            <img src="https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=1100&q=80" alt="Ancient Manuscripts">
-            <figcaption>Figure 3: Surviving 16th-century chronicles document both religious penance rituals and early medical debates surrounding the outbreak.</figcaption>
-          </figure>
-          <h2>Part III: Ergot Mold vs. Mass Psychogenic Illness</h2>
-          <p>Modern researchers have weighed two primary hypotheses: ergotism caused by toxic mold (<em>Claviceps purpurea</em>) on damp rye bread, and mass psychogenic illness triggered by extreme famine, smallpox, syphilis, and deep religious dread of Saint Vitus's wrath. Because ergot restricts blood flow to limbs—making weeks of sustained dancing physically impossible—historians largely conclude that extreme collective psychological trauma overrode the human body's normal pain and fatigue limits.</p>
-        `
+        id: "dancing-plague-1518",
+        year: 1518,
+        era: "1500-1799",
+        category: "Dark & Horror",
+        title: "The 1518 Dancing Plague of Strasbourg",
+        location: "Strasbourg, Alsace (Modern-Day France)",
+        parties: "Hundreds of Townsfolk vs. Civic & Medical Authorities",
+        outcomeType: "Confirmed",
+        outcomeLabel: "Outcome: Documented Medical & Civic Crisis",
+        summary: "In July 1518, a woman named Frau Troffea stepped into a street in Strasbourg and began dancing uncontrollably. Within weeks, up to 400 residents joined her in a lethal frenzy.",
+        evidence: "Municipal council minutes, physician notes, and cathedral sermons from July–September 1518 confirm city authorities built a wooden stage and hired musicians before halting the event.",
+        body: [
+          "In mid-July 1518, during a period of severe famine and disease in Strasbourg, a woman known in historical records as Frau Troffea began dancing silently in a narrow street. She continued for days without rest, music, or apparent joy.",
+          "By the end of the first week, over thirty people had joined her. By August, civic chronicles estimate that nearly 400 citizens were caught in the compulsion. Contemporary chroniclers noted that many collapsed from exhaustion, strokes, or heart failure.",
+          "Local physicians ruled out astrological and supernatural causes, diagnosing the condition as 'hot blood.' Ironically, city officials initially believed the afflicted could only recover by dancing it out—hiring professional musicians and clearing guildhalls. When fatalities mounted, the council banned public music and transported the afflicted to a mountain shrine."
+        ],
+        pollQuestion: "Which historical explanation aligns best with the surviving 1518 records?",
+        pollOptions: [
+          "Mass psychogenic illness triggered by extreme famine and stress",
+          "Ergot mold poisoning from contaminated rye bread",
+          "Undocumented neurological epidemic"
+        ]
       },
       {
-        id: 'roanoke',
-        category: 'disappearances',
-        title: 'The Vanished Colony of Roanoke: One Word Left Behind',
-        date: 'August 1590 • Roanoke Island',
-        readTime: '12 Min Deep-Dive',
-        cover: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80',
-        excerpt: '115 English settlers vanished without signs of struggle, leaving only "CROATOAN" carved into a post.',
-        html: `
-          <h1>The Vanished Colony of Roanoke</h1>
-          <div class="article-meta-bar">Case #002 &nbsp;•&nbsp; Outer Banks, North Carolina (1587 – 1590)</div>
-          <p>When Governor John White returned to Roanoke Island in August 1590 after a three-year supply delay caused by the Spanish Armada, he expected to find a thriving settlement of 115 English colonists. Instead, he stepped into complete silence.</p>
-          <figure class="article-figure">
-            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1100&q=80" alt="Fortified Palisade">
-            <figcaption>Figure 1: The fortified perimeter stood intact with no evidence of battle or burned structures.</figcaption>
-          </figure>
-          <h2>The Clue Carved in Wood</h2>
-          <p>The settlement houses had been carefully dismantled, and carved neatly into a wooden palisade post was a single word: <strong>CROATOAN</strong>—with no Maltese cross, the prearranged distress signal that would have indicated forced evacuation. Tree-ring climate data later revealed that Roanoke suffered the worst regional drought in 800 years between 1587 and 1589, supporting archaeological evidence that the colonists relocated and assimilated with neighboring Croatoan communities on Hatteras Island.</p>
-        `
+        id: "mary-celeste-1872",
+        year: 1872,
+        era: "1800-1945",
+        category: "Unsolved Mysteries",
+        title: "The Ghost Ship Mary Celeste: Complete Crew Disappearance",
+        location: "Azores Islands, Atlantic Ocean",
+        parties: "Captain Benjamin Briggs & 9 Crew/Passengers",
+        outcomeType: "Disputed",
+        outcomeLabel: "Outcome: Officially Unsolved Maritime Mystery",
+        summary: "Found adrift in the Atlantic on December 4, 1872, the merchant brigantine Mary Celeste had intact cargo and six months of supplies—yet every single person aboard had vanished.",
+        evidence: "Admiralty Court transcripts in Gibraltar (1873) confirmed the ship's lifeboat was missing, while personal belongings, captain's navigation instruments, and 1,701 barrels of industrial alcohol remained untouched.",
+        body: [
+          "On November 7, 1872, the American brigantine Mary Celeste departed New York bound for Genoa, Italy, carrying commercial alcohol. Aboard were Captain Benjamin Briggs, his wife Sarah, their two-year-old daughter, and seven experienced crew members.",
+          "Nearly a month later, the British ship Dei Gratia spotted the Mary Celeste drifting erratically near the Azores. Boarding parties found the sails partially set, water in the hold, and the single lifeboat gone—but no signs of violence, piracy, or struggle.",
+          "The final entry in the captain's logbook was dated November 25, 1872, placing the vessel near Santa Maria Island. Despite exhaustive inquiry by the Vice Admiralty Court in Gibraltar, no trace of the ten individuals was ever recovered."
+        ],
+        pollQuestion: "What most likely caused an experienced captain to abandon a seaworthy ship?",
+        pollOptions: [
+          "Fear of an alcohol vapor explosion inside the cargo hold",
+          "Faulty sounding pump readings suggesting the ship was sinking",
+          "Sudden waterspout or seaquake panic near the Azores"
+        ]
       },
       {
-        id: 'mary-celeste',
-        category: 'disappearances',
-        title: 'The Ghost Ship Mary Celeste: Found Adrift With Cargo Intact',
-        date: 'December 1872 • Atlantic Ocean',
-        readTime: '13 Min Deep-Dive',
-        cover: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80',
-        excerpt: 'Spotted drifting near the Azores with six months of provisions onboard—yet not a single soul remained.',
-        html: `
-          <h1>The Ghost Ship Mary Celeste</h1>
-          <div class="article-meta-bar">Case #003 &nbsp;•&nbsp; North Atlantic Ocean (December 4, 1872)</div>
-          <p>Discovered under partial sail by the British brigantine <em>Dei Gratia</em>, the American merchant vessel <em>Mary Celeste</em> carried six months of untouched food and water, intact personal belongings, and 1,701 barrels of industrial alcohol—yet all ten people aboard had vanished along with the ship's single lifeboat.</p>
-          <figure class="article-figure">
-            <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1100&q=80" alt="Open Atlantic Ocean">
-            <figcaption>Figure 1: Waters east of the Azores where the Mary Celeste was boarded on December 4, 1872.</figcaption>
-          </figure>
-          <h2>Nine Empty Red-Oak Barrels</h2>
-          <p>Admiralty investigators discovered that nine barrels constructed from porous red oak had leaked alcohol vapor into the hold. Modern forensic experiments demonstrated that a spark could ignite an invisible pressure-wave flash explosion—blowing open the hatch covers without leaving burn marks, convincing Captain Benjamin Briggs to order an immediate evacuation into the lifeboat.</p>
-        `
+        id: "roanoke-colony-1590",
+        year: 1590,
+        era: "1500-1799",
+        category: "Unsolved Mysteries",
+        title: "The Vanished Colony of Roanoke & The Word 'CROATOAN'",
+        location: "Roanoke Island, North Carolina",
+        parties: "115 English Settlers vs. Unknown Fate",
+        outcomeType: "Disputed",
+        outcomeLabel: "Outcome: Unconfirmed / No Definitive Proof",
+        summary: "When Governor John White returned to Roanoke Island in 1590 after a supply delay in England, 115 colonists had disappeared without a struggle—leaving only a single word carved into a post.",
+        evidence: "John White's 1590 expedition journal documents the dismantled fort, buried chests, and the letters 'CROATOAN' carved without the pre-agreed Maltese cross distress symbol.",
+        body: [
+          "Established in 1587, the Roanoke Colony was intended to be England's first permanent settlement in North America. Shortly after arrival, Governor John White sailed back to England for urgently needed supplies, but war with the Spanish Armada delayed his return for three years.",
+          "Upon landing on August 18, 1590, White found the settlement deserted. Houses had been carefully dismantled rather than burned, indicating an orderly departure rather than a sudden raid.",
+          "Carved into a wooden palisade post was the word 'CROATOAN'—the name of a nearby island inhabited by a friendly Indigenous tribe. Severe storms prevented White from searching Croatoan Island, leaving the settlers' fate one of history's enduring open questions."
+        ],
+        pollQuestion: "Based on the absence of a distress cross, what happened to the colonists?",
+        pollOptions: [
+          "Peaceful integration with the neighboring Croatoan community",
+          "Split into smaller groups that assimilated inland",
+          "Lost at sea while attempting to sail back toward England"
+        ]
       },
       {
-        id: 'dyatlov',
-        category: 'expeditions',
-        title: 'The Dyatlov Pass Incident: Why Nine Hikers Fled Into Freezing Night',
-        date: 'February 1959 • Ural Mountains',
-        readTime: '15 Min Deep-Dive',
-        cover: 'https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=900&q=80',
-        excerpt: 'Veteran mountaineers cut their tent open from the inside and ran barefoot into −25°C snowstorms.',
-        html: `
-          <h1>The Dyatlov Pass Incident</h1>
-          <div class="article-meta-bar">Case #004 &nbsp;•&nbsp; Kholat Syakhl, Northern Urals (February 1959)</div>
-          <p>When searchers reached the camp of Igor Dyatlov's nine-person winter ski expedition, they found the canvas tent half-buried in snow and sliced open from the inside with a knife. Footprints showed the hikers had walked downhill toward the tree line in socks or bare feet at −25°C.</p>
-          <figure class="article-figure">
-            <img src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=1100&q=80" alt="Snowy Mountain Ridge">
-            <figcaption>Figure 1: Exposed wind-swept slopes of Kholat Syakhl where the expedition pitched camp on February 1, 1959.</figcaption>
-          </figure>
-          <h2>Delayed Slab Avalanche Mechanics</h2>
-          <p>Cutting a shelf into the snowpack destabilized a dense upper snow slab. Hours later, katabatic winds loaded extra snow onto the slope until the slab fractured—crushing the tent in darkness and forcing the injured survivors to cut their way out before hypothermia claimed them.</p>
-        `
+        id: "battle-of-hastings-1066",
+        year: 1066,
+        era: "1000-1499",
+        category: "Wars & Battles",
+        title: "The Battle of Hastings (1066): Conquest of England",
+        location: "Senlac Hill, near Hastings, England",
+        parties: "Norman-French Army (William) vs. Anglo-Saxon Army (Harold II)",
+        outcomeType: "Confirmed",
+        outcomeLabel: "Winner: William, Duke of Normandy (Confirmed)",
+        summary: "A decisive day-long battle on October 14, 1066, that ended Anglo-Saxon rule in England, killed King Harold II, and reshaped European law, language, and monarchy.",
+        evidence: "The Bayeux Tapestry, Anglo-Saxon Chronicle, and Norman chronicler William of Poitiers independently verify the shield-wall tactics, feigned retreats, and King Harold's death.",
+        body: [
+          "Following the death of childless King Edward the Confessor in January 1066, a succession crisis erupted between Harold Godwinson of England and William, Duke of Normandy.",
+          "After marching south from defeating a separate Viking invasion at Stamford Bridge, Harold's exhausted army formed a dense shield wall atop Senlac Hill. For hours, Norman cavalry and infantry failed to break the English line.",
+          "Late in the afternoon, feigned Norman retreats drew segments of the Anglo-Saxon line down the hill, breaking their formation. King Harold II was killed during the final assault, securing the English throne for William the Conqueror."
+        ],
+        pollQuestion: "What was the single decisive factor in the Battle of Hastings?",
+        pollOptions: [
+          "Exhaustion of Harold's army after marching from Stamford Bridge",
+          "Norman feigned-retreat cavalry tactics breaking the shield wall",
+          "Superior Norman archers in the final phase"
+        ]
+      },
+      {
+        id: "battle-of-jutland-1916",
+        year: 1916,
+        era: "1800-1945",
+        category: "Wars & Battles",
+        title: "The Battle of Jutland (1916): Largest Clash of Battleships",
+        location: "North Sea, off Jutland Peninsula, Denmark",
+        parties: "British Royal Navy Grand Fleet vs. Imperial German High Seas Fleet",
+        outcomeType: "Disputed",
+        outcomeLabel: "Outcome: Tactically & Strategically Disputed",
+        summary: "Over 250 warships clashed in the North Sea during World War I. Germany sank more British ships, yet Britain retained total naval blockade control—making the victor disputed for over a century.",
+        evidence: "Official Admiralty and German Naval Archives confirm Britain lost 14 ships (6,094 sailors) while Germany lost 11 ships (2,551 sailors), yet the German fleet never challenged the North Sea blockade again.",
+        body: [
+          "Between May 31 and June 1, 1916, the British Grand Fleet under Admiral Sir John Jellicoe and the German High Seas Fleet under Vice-Admiral Reinhard Scheer fought the largest dreadnought battleship engagement in history.",
+          "In the opening battlecruiser action, superior German gunnery and British ammunition handling flaws caused three British battlecruisers to explode catastrophically.",
+          "However, when Jellicoe maneuvered the main British fleet across the German line ('crossing the T'), Scheer executed emergency turns under cover of darkness to escape back to port. Both nations claimed victory—Germany for heavier losses inflicted, Britain for maintaining strategic control of the seas."
+        ],
+        pollQuestion: "How should historians classify the outcome of the Battle of Jutland?",
+        pollOptions: [
+          "Strategic British victory (the naval blockade held until 1918)",
+          "Tactical German victory (fewer ships and sailors lost)",
+          "Strategic stalemate with no decisive fleet annihilation"
+        ]
+      },
+      {
+        id: "taj-mahal-chronicle-1632",
+        year: 1632,
+        era: "1500-1799",
+        category: "Great Love & Tragedies",
+        title: "Mumtaz Mahal & The Construction of the Taj Mahal (1632–1653)",
+        location: "Agra, Mughal Empire (India)",
+        parties: "Emperor Shah Jahan & Imperial Architects (Ustad Ahmad Lahori)",
+        outcomeType: "Confirmed",
+        outcomeLabel: "Outcome: Completed Architectural Monument (1653)",
+        summary: "Following the death of Empress Mumtaz Mahal in 1631 during childbirth, Emperor Shah Jahan commissioned a white marble mausoleum employing over 20,000 artisans across two decades.",
+        evidence: "Contemporary court chronicles (Padshahnama) and surviving imperial farmans document marble shipments from Makrana, artisan wages, and completion dates—while debunking myths that workers' hands were cut off.",
+        body: [
+          "Arjumand Banu Begum, titled Mumtaz Mahal, married Prince Khurram (later Emperor Shah Jahan) in 1612. Contemporary court historians record an unusually close partnership in both personal life and state affairs.",
+          "In June 1631, Mumtaz Mahal died in Burhanpur following complications after the birth of their fourteenth child. Grief-stricken, Shah Jahan initiated the construction of a monumental mausoleum along the Yamuna River in Agra in 1632.",
+          "Combining Persian, Islamic, and Indian architectural traditions, the main mausoleum was completed around 1648, with surrounding gardens and structures finished in 1653. Primary historical records confirm artisans were paid and settled in nearby Taj Ganj, contradicting later folklore of mutilation."
+        ],
+        pollQuestion: "What makes the Taj Mahal historically unique among imperial monuments?",
+        pollOptions: [
+          "Precision symmetry and acoustic engineering in white Makrana marble",
+          "Detailed surviving court records documenting wages and materials",
+          "Dedication as a personal mausoleum rather than a military fortress"
+        ]
+      },
+      {
+        id: "dyatlov-pass-1959",
+        year: 1959,
+        era: "1946-2026",
+        category: "Dark & Horror",
+        title: "The Dyatlov Pass Incident (1959): Nine Hikers in the Ural Mountains",
+        location: "Kholat Syakhl, Northern Ural Mountains",
+        parties: "Igor Dyatlov & 8 Experienced Ski Hikers",
+        outcomeType: "Disputed",
+        outcomeLabel: "Outcome: Cause Still Debated by Researchers",
+        summary: "Nine experienced Soviet hikers cut their tent open from the inside in sub-zero darkness and fled barefoot into the snow. Six died of hypothermia; three suffered severe internal trauma.",
+        evidence: "Declassified 1959 inquest files confirm the tent was slashed from within, while a 2020–2021 scientific study modeled a delayed slab avalanche as a plausible physical trigger.",
+        body: [
+          "In late January 1959, a group of nine skilled ski hikers led by Igor Dyatlov set out across the Northern Urals. On the night of February 1, they pitched camp on the eastern slope of Kholat Syakhl.",
+          "When the group failed to send a scheduled telegraph, search teams located their tent on February 26. It had been cut open from the inside, with boots, coats, and supplies left behind in temperatures around -25°C.",
+          "Bodies were recovered over several months—some near a cedar tree where they tried to build a fire, and four in a deep ravine with unexplained chest and skull fractures but no external wounds. While modern physics models point to a localized slab avalanche, debates continue."
+        ],
+        pollQuestion: "Which factor best explains why experienced hikers cut their own tent from inside?",
+        pollOptions: [
+          "Sudden localized slab avalanche pressing down on the tent",
+          "Katabatic wind roar or stove smoke panic in pitch darkness",
+          "Multiple combined environmental factors yet to be fully proven"
+        ]
+      },
+      {
+        id: "apollo-11-1969",
+        year: 1969,
+        era: "1946-2026",
+        category: "Turning Points",
+        title: "Apollo 11 (1969): First Crewed Lunar Landing",
+        location: "Sea of Tranquility, The Moon",
+        parties: "NASA Crew (Armstrong, Aldrin, Collins) & 400,000 Engineers",
+        outcomeType: "Confirmed",
+        outcomeLabel: "Outcome: Verified Scientific & Historical Milestone",
+        summary: "On July 20, 1969, humanity landed on another celestial body for the first time, returning 21.5 kilograms of lunar samples and transforming global science and telecommunications.",
+        evidence: "Independent radio tracking by observatories worldwide (including Jodrell Bank), Lunar Reconnaissance Orbiter imagery of landing hardware, and physical moon rocks distributed globally verify the mission.",
+        body: [
+          "Launched atop a Saturn V rocket from Kennedy Space Center on July 16, 1969, Apollo 11 carried Commander Neil Armstrong, Lunar Module Pilot Edwin 'Buzz' Aldrin, and Command Module Pilot Michael Collins.",
+          "During descent on July 20, Armstrong manually piloted the Lunar Module Eagle past a boulder-strewn crater with less than 30 seconds of landing fuel remaining, touching down at Tranquility Base.",
+          "Over 650 million people watched the live television broadcast as Armstrong and Aldrin collected lunar core samples and deployed scientific instruments still used for laser-ranging measurements today."
+        ],
+        pollQuestion: "What was the most lasting real-world impact of the Apollo program?",
+        pollOptions: [
+          "Advancements in microchips, computing, and satellite communications",
+          "Geologic proof of the Moon's shared origin with Earth",
+          "Demonstrating large-scale peaceful international scientific coordination"
+        ]
       }
     ];
 
-    let activeCat = 'all';
+    let selectedEra = "ALL";
+    let selectedCategory = "ALL";
+    let readStories = JSON.parse(localStorage.getItem("msprime_read_stories") || "[]");
+    let votedPolls = JSON.parse(localStorage.getItem("msprime_voted_polls") || "{}");
 
-    function renderGrid(list) {
-      const grid = document.getElementById('articlesGrid');
-      if (!list.length) {
-        grid.innerHTML = '<p style="color:#9c988e;">No matching chronicle found. Try another keyword.</p>';
-        return;
-      }
-      grid.innerHTML = list.map(item => `
-        <article class="card" onclick="openDossier('${item.id}')">
-          <div class="card-thumb">
-            <img src="${item.cover}" alt="${item.title}">
-            <span class="read-time">${item.readTime}</span>
-          </div>
-          <div class="card-content">
-            <div>
-              <div class="card-cat">${item.date}</div>
-              <h3>${item.title}</h3>
-              <p>${item.excerpt}</p>
-            </div>
-            <div class="card-footer">
-              <span>Open Full Illustrated Dossier</span>
-              <span>→</span>
-            </div>
-          </div>
-        </article>
-      `).join('');
+    function updateRankUI() {
+      const count = readStories.length;
+      document.getElementById("readCountStat").textContent = `${count} File${count === 1 ? "" : "s"} Read`;
+      let rank = "Novice Historian";
+      if (count >= 2 && count < 5) rank = "Field Investigator";
+      else if (count >= 5 && count < 8) rank = "Senior Archivist";
+      else if (count >= 8) rank = "Master Chronicler";
+      document.getElementById("rankBadge").textContent = `📜 Rank: ${rank}`;
     }
 
-    function filterArticles() {
-      const q = document.getElementById('searchInput').value.toLowerCase().trim();
-      const filtered = dossiers.filter(d => {
-        const matchCat = activeCat === 'all' || d.category === activeCat;
-        const matchText = d.title.toLowerCase().includes(q) || d.excerpt.toLowerCase().includes(q) || d.date.toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
-      renderGrid(filtered);
+    function setEra(era, btn) {
+      selectedEra = era;
+      document.querySelectorAll("#eraBar .chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      filterStories();
     }
 
     function setCategory(cat, btn) {
-      activeCat = cat;
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      filterArticles();
+      selectedCategory = cat;
+      document.querySelectorAll("#catBar .chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      filterStories();
     }
 
-    function openDossier(id) {
-      const item = dossiers.find(d => d.id === id);
-      if (!item) return;
-      document.getElementById('readerBody').innerHTML = item.html;
-      const modal = document.getElementById('readerModal');
-      modal.style.display = 'block';
-      modal.scrollTop = 0;
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeDossier() {
-      document.getElementById('readerModal').style.display = 'none';
-      document.getElementById('progressBar').style.width = '0%';
-      document.body.style.overflow = 'auto';
-    }
-
-    function updateProgress() {
-      const modal = document.getElementById('readerModal');
-      const scrolled = modal.scrollTop;
-      const max = modal.scrollHeight - modal.clientHeight;
-      const pct = max > 0 ? (scrolled / max) * 100 : 0;
-      document.getElementById('progressBar').style.width = pct + '%';
-    }
-
-    function toggleFaq(btn) {
-      const item = btn.parentElement;
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(el => {
-        el.classList.remove('open');
-        el.querySelector('span:last-child').textContent = '+';
+    function filterStories() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const filtered = CHRONICLES.filter(item => {
+        const matchEra = selectedEra === "ALL" || item.era === selectedEra;
+        const matchCat = selectedCategory === "ALL" || item.category === selectedCategory;
+        const matchQuery = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          item.location.toLowerCase().includes(q) ||
+          String(item.year).includes(q);
+        return matchEra && matchCat && matchQuery;
       });
-      if (!isOpen) {
-        item.classList.add('open');
-        btn.querySelector('span:last-child').textContent = '−';
+
+      document.getElementById("resultCount").textContent = `Showing ${filtered.length} Chronicle${filtered.length === 1 ? "" : "s"}`;
+      const grid = document.getElementById("storiesGrid");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:40px; color:var(--text-secondary);">No archived records match your current filter. Try resetting Era or Category.</div>`;
+        return;
       }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="story-card" onclick="openStory('${item.id}')">
+          <div class="card-banner">
+            <div class="card-meta-top">
+              <span class="era-tag">${item.year} AD</span>
+              <span class="cat-tag">${item.category}</span>
+            </div>
+            <h3>${item.title}</h3>
+            <p>${item.summary}</p>
+          </div>
+          <div class="card-footer">
+            <span class="verdict-pill ${item.outcomeType === 'Confirmed' ? 'verdict-confirmed' : 'verdict-disputed'}">
+              ${item.outcomeLabel}
+            </span>
+            <span class="read-link">Open File →</span>
+          </div>
+        </article>
+      `).join("");
     }
 
-    renderGrid(dossiers);
+    function openStory(id) {
+      const story = CHRONICLES.find(s => s.id === id);
+      if (!story) return;
+
+      if (!readStories.includes(id)) {
+        readStories.push(id);
+        localStorage.setItem("msprime_read_stories", JSON.stringify(readStories));
+        updateRankUI();
+      }
+
+      const related = CHRONICLES.filter(s => s.id !== id).slice(0, 3);
+      const userVote = votedPolls[id];
+
+      document.getElementById("readerContent").innerHTML = `
+        <div class="reader-header">
+          <span class="era-tag">${story.year} AD • ${story.category}</span>
+          <h1>${story.title}</h1>
+          <span class="verdict-pill ${story.outcomeType === 'Confirmed' ? 'verdict-confirmed' : 'verdict-disputed'}">
+            ${story.outcomeLabel}
+          </span>
+        </div>
+
+        <div class="fact-dossier">
+          <div class="dossier-item"><span>Year / Era</span><strong>${story.year} AD (${story.era})</strong></div>
+          <div class="dossier-item"><span>Location</span><strong>${story.location}</strong></div>
+          <div class="dossier-item"><span>Key Parties</span><strong>${story.parties}</strong></div>
+          <div class="dossier-item"><span>Editorial Status</span><strong>Fact-Checked • Neutral Record</strong></div>
+        </div>
+
+        <div class="ad-box" style="margin: 18px 0;">In-Article AdSense Slot (Responsive Display Ad)</div>
+
+        <div class="article-body">
+          <h3>Historical Record & Timeline</h3>
+          ${story.body.map(p => `<p>${p}</p>`).join("")}
+
+          <div class="evidence-box">
+            <h4>📂 Primary Archive & Documentary Evidence</h4>
+            <p style="margin:0; font-size:14.5px;">${story.evidence}</p>
+          </div>
+        </div>
+
+        <div class="poll-box">
+          <h4>Reader Historical Analysis Poll</h4>
+          <p style="font-size:14px; color:var(--text-secondary); margin-bottom:12px;">${story.pollQuestion}</p>
+          <div id="pollOptionsContainer">
+            ${story.pollOptions.map((opt, idx) => {
+              const pct = userVote !== undefined ? (userVote === idx ? "54% (Your Analysis)" : idx === 0 ? "28%" : "18%") : "";
+              return `
+                <button class="poll-option" onclick="castVote('${story.id}', ${idx})">
+                  <span>${opt}</span>
+                  <strong style="color:var(--gold);">${pct}</strong>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <h3 style="font-family:'Cinzel', serif; margin: 30px 0 14px; color:var(--gold);">Continue Exploring Related Archives</h3>
+        <div class="stories-grid">
+          ${related.map(r => `
+            <div class="story-card" onclick="openStory('${r.id}')">
+              <div class="card-banner">
+                <div class="card-meta-top">
+                  <span class="era-tag">${r.year} AD</span>
+                  <span class="cat-tag">${r.category}</span>
+                </div>
+                <h3 style="font-size:17px;">${r.title}</h3>
+              </div>
+              <div class="card-footer">
+                <span class="read-link">Read Case File →</span>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      document.getElementById("home-view").style.display = "none";
+      document.getElementById("reader-view").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function castVote(storyId, optionIndex) {
+      votedPolls[storyId] = optionIndex;
+      localStorage.setItem("msprime_voted_polls", JSON.stringify(votedPolls));
+      openStory(storyId);
+    }
+
+    function closeReader() {
+      document.getElementById("reader-view").style.display = "none";
+      document.getElementById("home-view").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openLegal(type) {
+      const titles = {
+        about: "About MS Prime Chronicles",
+        editorial: "Neutrality & UAE Compliance Policy",
+        privacy: "Privacy Policy",
+        terms: "Terms of Use",
+        contact: "Contact & Historical Corrections"
+      };
+      const content = {
+        about: "<p>MS Prime Chronicles (msprime.online) is an independent educational and historical documentation platform indexing documented global events from 1000 AD to the modern era.</p>",
+        editorial: "<p>All articles published on MS Prime Chronicles adhere strictly to objective, neutral historiography. We do not endorse political movements, take sides in modern conflicts, or publish hate speech, defamation, or unverified rumors. Historical outcomes are labeled strictly as 'Confirmed' where primary consensus exists or 'Disputed' where historians differ.</p>",
+        privacy: "<p>We respect user privacy. Reading progress and poll selections are stored locally in your browser via LocalStorage. Standard third-party advertising partners (such as Google AdSense) may use cookies to serve relevant ads in compliance with international data protection standards.</p>",
+        terms: "<p>All content is provided for educational and informational purposes. Reproduction without attribution to MS Prime Chronicles is prohibited.</p>",
+        contact: "<p>For archival inquiries, source submissions, or factual corrections, reach our editorial desk at: <strong>editorial@msprime.online</strong></p>"
+      };
+      document.getElementById("modalTitle").textContent = titles[type];
+      document.getElementById("modalBody").innerHTML = content[type];
+      document.getElementById("legalModal").style.display = "grid";
+    }
+
+    function closeModal() {
+      document.getElementById("legalModal").style.display = "none";
+    }
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById("progress-bar").style.width = pct + "%";
+    });
+
+    updateRankUI();
+    filterStories();
   </script>
 </body>
 </html>
